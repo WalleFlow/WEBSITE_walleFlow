@@ -5,6 +5,7 @@
 
 # next.js
 /.next/
+/.next-*/
 /out/
 next-env.d.ts
 *.tsbuildinfo
@@ -38,3 +39,6 @@ CLAUDE.local.md
 Thumbs.db
 *.pem
 npm-debug.log*
+
+# generated UI messages index (scripts/messages-index.mjs)
+/src/messages/index.ts

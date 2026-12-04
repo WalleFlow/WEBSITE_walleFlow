@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "title": "Envíe un enlace.\nCobre el trabajo.",
+    "lead": "Los contratistas y negocios de servicios para el hogar usan Walle para cobrar anticipos y facturas con un enlace de pago, sin esperar a que se acrediten cheques o transferencias."
+  },
+  "uses": {
+    "items": [
+      {
+        "title": "Anticipos de obra.",
+        "body": "Pida el anticipo el mismo día en que se aprueba la cotización."
+      },
+      {
+        "title": "Trabajos pequeños y reparaciones.",
+        "body": "Cobre en el momento en que termina el trabajo."
+      },
+      {
+        "title": "Facturas.",
+        "body": "Agregue un enlace de pago o un código QR a cada factura y cotización."
+      }
+    ]
+  },
+  "mockup": {
+    "label": "Factura #1042 · Reparación de cocina",
+    "amount": "$1,850.00",
+    "tag": "Ejemplo",
+    "showQr": true
+  }
+}

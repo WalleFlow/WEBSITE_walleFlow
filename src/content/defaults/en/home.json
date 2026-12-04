@@ -1,0 +1,113 @@
+{
+  "hero": {
+    "title": "Card payments,\nsettled to a wallet\nyou control.",
+    "lead": "Your customers pay by card in US dollars. You receive USDC in your own wallet, typically within minutes. Walle never holds your funds.",
+    "primaryCta": { "label": "Request access", "route": "contact" },
+    "secondaryCta": { "label": "See how it works", "route": "how-it-works" },
+    "mockup": {
+      "concept": "Boat rental · Saturday, 9:00 AM",
+      "amount": "$240.00",
+      "payLabel": "Pay $240.00",
+      "note": "Sample checkout"
+    }
+  },
+  "wait": {
+    "title": "You made the sale.\nWhy wait days to get paid?",
+    "body": "With traditional card processing, funds usually reach your bank account two to five business days after the sale, and some processors hold back part of every sale as a reserve. That is money you have already earned, sitting where you can't use it.",
+    "compare": {
+      "traditional": { "label": "Traditional card settlement", "value": "2–5 business days" },
+      "walle": { "label": "With Walle", "value": "minutes after approval*" }
+    }
+  },
+  "how": {
+    "title": "From card to wallet,\nin three steps.",
+    "steps": [
+      {
+        "title": "Your customer pays by card.",
+        "body": "They check out on your website or open a payment link you sent, and pay in US dollars with their card, like any online purchase. They don't need a crypto wallet."
+      },
+      {
+        "title": "Walle orchestrates the payment.",
+        "body": "Our software routes the payment through licensed payment partners, who process the card and convert the amount to USDC. Every step is recorded."
+      },
+      {
+        "title": "USDC lands in your wallet.",
+        "body": "The funds arrive in the wallet you designated, a wallet only you control. You decide what comes next: keep them, send them or convert them to dollars with your provider."
+      }
+    ],
+    "nodes": ["Tap", "Approved", "Converted", "Settled"],
+    "definition": "USDC is a stablecoin: a digital dollar designed to hold a value of one US dollar. It is issued by a regulated third party, not by Walle.",
+    "link": { "label": "See the full process", "route": "how-it-works" }
+  },
+  "ways": {
+    "title": "One checkout,\nthree ways to get paid.",
+    "items": [
+      {
+        "key": "web",
+        "title": "On your website.",
+        "body": "Add Walle to your site's checkout. Customers pay by card on a secure, hosted payment page."
+      },
+      {
+        "key": "link",
+        "title": "With a payment link.",
+        "body": "Send it by text, email or WhatsApp. Made for deposits, invoices and bookings."
+      },
+      {
+        "key": "qr",
+        "title": "With a QR code.",
+        "body": "Add it to an invoice, a quote or a booking confirmation. Your customer scans it and pays from their phone."
+      }
+    ],
+    "dashboard": "And one place to follow every payment: its status, its settlement and its amount in US dollars."
+  },
+  "custody": {
+    "title": "Your money never\nsits with us.",
+    "body": "Walle is software, not a bank. We don't hold customer or merchant funds, and we never have access to your wallet's keys. Payments are processed by licensed partners and settle directly to the wallet you control.",
+    "points": [
+      { "title": "No custody.", "body": "We never hold customer or merchant funds." },
+      {
+        "title": "Your wallet, your keys.",
+        "body": "Settlement goes to a wallet you control. We never see or store its private keys."
+      },
+      {
+        "title": "Licensed partners.",
+        "body": "Card processing and conversion are handled by licensed payment partners."
+      },
+      {
+        "title": "A record of every step.",
+        "body": "Each payment leaves a clear trail, from approval to settlement."
+      }
+    ],
+    "link": { "label": "How we protect you", "route": "security" }
+  },
+  "solutions": {
+    "title": "Built for the way you sell.",
+    "items": [
+      {
+        "route": "rentals",
+        "title": "Boat and car rentals.",
+        "body": "Take booking deposits and full payments online, and see the funds in your wallet within minutes."
+      },
+      {
+        "route": "construction-home-services",
+        "title": "Construction and home services.",
+        "body": "Send a payment link for deposits, small jobs and invoices, without waiting for checks to clear."
+      },
+      {
+        "route": "restaurants-bars",
+        "title": "Restaurants and bars.",
+        "body": "Get paid for online orders, reservations, event tickets and private events."
+      }
+    ],
+    "linkLabel": "Explore"
+  },
+  "faq": {
+    "title": "Questions, answered.",
+    "allLink": { "label": "All questions", "route": "how-it-works", "hash": "faq" }
+  },
+  "cta": {
+    "title": "Join the Walle beta.",
+    "body": "We're onboarding a limited number of US businesses. Tell us how you sell and we'll reply within one business day.",
+    "cta": { "label": "Request access", "route": "contact" }
+  }
+}

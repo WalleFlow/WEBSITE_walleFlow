@@ -1,0 +1,119 @@
+{
+  "pages": {
+    "home": {
+      "title": "Pagos con tarjeta,\nliquidados en una billetera\nque usted controla.",
+      "lead": "Sus clientes pagan con tarjeta en dólares. Usted recibe USDC en su propia billetera, normalmente en minutos. Walle nunca retiene sus fondos.",
+      "seo": {
+        "title": "Walle: pagos con tarjeta liquidados en USDC",
+        "description": "Acepte pagos con tarjeta en dólares y reciba USDC en una billetera que usted controla, normalmente en minutos. Pagos no custodios en EE. UU."
+      }
+    },
+    "how-it-works": {
+      "title": "Cómo funciona Walle.",
+      "lead": "Un pago con tarjeta en un extremo, USDC en su billetera en el otro, y socios licenciados a cargo de los pasos regulados entre ambos.",
+      "seo": {
+        "title": "Cómo funciona",
+        "description": "Del pago con tarjeta al USDC en su billetera: lo que ve su cliente, dónde está el dinero en cada paso y cómo empezar."
+      }
+    },
+    "solutions": {
+      "title": "Soluciones",
+      "lead": "Walle está pensado para negocios independientes de EE. UU. que cobran depósitos, reservas y pedidos.",
+      "seo": {
+        "title": "Soluciones para negocios en EE. UU.",
+        "description": "Enlaces de pago, códigos QR y checkout web para alquileres, construcción y servicios para el hogar, y restaurantes y bares."
+      }
+    },
+    "rentals": {
+      "title": "Cobre cada reserva,\ndepósito incluido.",
+      "lead": "Los negocios de alquiler de botes y autos usan Walle para cobrar depósitos y pagos completos en línea y recibirlos en USDC, normalmente en minutos.",
+      "seo": {
+        "title": "Pagos para alquiler de botes y autos",
+        "description": "Cobre depósitos y reservas con tarjeta y reciba USDC en su propia billetera, normalmente en minutos."
+      }
+    },
+    "construction-home-services": {
+      "title": "Envíe un enlace.\nCobre el trabajo.",
+      "lead": "Los contratistas y negocios de servicios para el hogar usan Walle para cobrar anticipos y facturas con un enlace de pago, sin esperar a que se acrediten cheques o transferencias.",
+      "seo": {
+        "title": "Enlaces de pago para contratistas",
+        "description": "Cobre anticipos y facturas con tarjeta mediante un enlace de pago o código QR, y reciba USDC en una billetera que usted controla."
+      }
+    },
+    "restaurants-bars": {
+      "title": "Pedidos en línea, reservas\ny eventos, pagados con tarjeta.",
+      "lead": "Los restaurantes y bares usan Walle para sus ventas en línea: pedidos, depósitos de reserva, entradas para eventos y eventos privados.",
+      "seo": {
+        "title": "Pagos en línea para restaurantes y bares",
+        "description": "Reciba pagos con tarjeta por pedidos en línea, depósitos de reserva, entradas y eventos privados, liquidados en USDC."
+      }
+    },
+    "security": {
+      "title": "Seguridad y cumplimiento.",
+      "lead": "Walle está diseñado para que su dinero nunca tenga que pasar por nosotros.",
+      "seo": {
+        "title": "Seguridad y cumplimiento",
+        "description": "Walle es no custodio: nunca retenemos sus fondos ni las llaves de su billetera. Socios licenciados procesan las tarjetas y la conversión."
+      }
+    },
+    "about": {
+      "title": "Hecho en Miami para\nnegocios independientes.",
+      "lead": "Walle significa Worldwide Asset Liquidity & Ledger Exchange. Creamos software de pagos que da a los negocios una liquidación más rápida sin renunciar al control de su dinero.",
+      "seo": {
+        "title": "Sobre Walle",
+        "description": "Walle es una empresa de software de pagos con sede en Miami que crea liquidación rápida y no custodia para negocios de EE. UU."
+      }
+    },
+    "contact": {
+      "title": "Hable con el equipo de Walle.",
+      "lead": "Cuéntenos sobre su negocio y cómo vende. Respondemos en un día hábil.",
+      "seo": {
+        "title": "Solicitar acceso",
+        "description": "Cuéntenos sobre su negocio y cómo vende. El equipo de Walle responde en un día hábil."
+      }
+    },
+    "thank-you": {
+      "title": "Solicitud recibida.",
+      "lead": "Le responderemos por correo en un día hábil. Mientras tanto, vea cómo funciona Walle.",
+      "seo": {
+        "title": "Solicitud recibida",
+        "description": "Recibimos su solicitud y le responderemos en un día hábil."
+      }
+    },
+    "terms": {
+      "title": "Términos del servicio",
+      "seo": {
+        "title": "Términos del servicio",
+        "description": "Términos del servicio de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "seo": {
+        "title": "Política de privacidad",
+        "description": "Política de privacidad de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "seo": {
+        "title": "Política de cookies",
+        "description": "Política de cookies de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "acceptable-use": {
+      "title": "Uso aceptable",
+      "seo": {
+        "title": "Uso aceptable",
+        "description": "Uso aceptable de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "disclosures": {
+      "title": "Divulgaciones",
+      "seo": {
+        "title": "Divulgaciones",
+        "description": "Divulgaciones de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    }
+  }
+}

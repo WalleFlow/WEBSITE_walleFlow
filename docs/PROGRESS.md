@@ -6,7 +6,9 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 
 ## Estado actual
 
-**Fase 0 · Preparación — en curso (bloqueada por accesos).** Esperando respuesta del usuario al mensaje inicial (plan, pendientes y vacíos).
+**Fase 1 en curso en local** (rama `phase/01-scaffold`, plan en `docs/plans/fase-01.md`). Etapa A (andamiaje) delegada a un subagente; después sigue la etapa B (sistema de diseño y cromo).
+
+Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan.
 
 ## Fases
 
@@ -18,9 +20,9 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 - [x] `.claude/settings.json` creado desde `setup/claude-settings.json`; **no** se crea `.mcp.json` (instrucción del usuario)
 - [x] `docs/PROGRESS.md` y `docs/DECISIONS.md` creados
 - [x] `git init` + primer commit local en `main`
-- [ ] MCP de Supabase, Vercel y GitHub respondiendo en la sesión — **no están conectados** (solo artifacts, docs y scheduled-tasks)
-- [ ] Push a `WalleFlow/WEBSITE_walleFlow` — `gh` autenticado como `GocasAutomations` con permiso **READ**; el repo es **público** (la spec pide privado)
-- [ ] Confirmar proyecto de Supabase de Walle (listar proyectos cuando el MCP responda)
+- [x] Conectores de Supabase y Vercel respondiendo (2026-12-04). GitHub se opera con `gh` (cuenta `WalleFlow`, permiso ADMIN)
+- [x] Push de `main` a `WalleFlow/WEBSITE_walleFlow` (repo **público** por decisión temporal del usuario; pasarlo a privado más adelante)
+- [x] Proyecto de Supabase de Walle: `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, org "WalleFlow's Org"), único de la cuenta. Se conserva en `ca-central-1` aunque la spec pedía `us-east-1` (el usuario delegó la decisión el 2026-12-04; pendiente de anotar en `DECISIONS.md` como D-005 cuando termine la etapa A). Vercel: equipo `walle-flow`, sin proyecto aún
 
 ### Fase 1 · Base del proyecto y sistema de diseño
 - [ ] Next.js + TS strict + Tailwind v4 + ESLint/Prettier + scripts

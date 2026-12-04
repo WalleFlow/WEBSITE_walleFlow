@@ -1,0 +1,21 @@
+{
+  "product": "Product",
+  "company": "Company",
+  "legal": "Legal",
+  "terms": "Terms of service",
+  "privacy": "Privacy policy",
+  "cookies": "Cookie policy",
+  "acceptableUse": "Acceptable use",
+  "disclosures": "Disclosures",
+  "disclosure": "Walle is a software provider. Walle is not a bank and does not hold customer or merchant funds. Payment processing and conversion services are provided by licensed third-party partners, subject to their terms and eligibility requirements. USDC is a stablecoin issued by a third party; Walle does not issue stablecoins. Stablecoins are not legal tender and are not insured by the FDIC. Stablecoin transfers are generally irreversible.",
+  "copyright": "© {year} {legalName}, a Florida limited liability company. Miami, Florida.",
+  "label": "Footer",
+  "socials": "Social media",
+  "email": "Email",
+  "linkedin": "LinkedIn",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "x": "X",
+  "tiktok": "TikTok",
+  "youtube": "YouTube"
+}

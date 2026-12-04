@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "title": "Pedidos en línea, reservas\ny eventos, pagados con tarjeta.",
+    "lead": "Los restaurantes y bares usan Walle para sus ventas en línea: pedidos, depósitos de reserva, entradas para eventos y eventos privados."
+  },
+  "uses": {
+    "items": [
+      {
+        "title": "Pedidos en línea.",
+        "body": "Acepte pagos con tarjeta para pedidos para recoger y a domicilio."
+      },
+      {
+        "title": "Depósitos de reserva.",
+        "body": "Reduzca las ausencias cobrando un depósito al reservar la mesa."
+      },
+      {
+        "title": "Eventos y reservas privadas.",
+        "body": "Venda entradas y cobre depósitos para eventos privados."
+      }
+    ]
+  },
+  "mockup": {
+    "label": "Menú degustación del sábado · 2 personas",
+    "amount": "$180.00",
+    "tag": "Ejemplo",
+    "showQr": false
+  }
+}

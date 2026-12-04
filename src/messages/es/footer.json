@@ -1,0 +1,21 @@
+{
+  "product": "Producto",
+  "company": "Compañía",
+  "legal": "Legal",
+  "terms": "Términos del servicio",
+  "privacy": "Política de privacidad",
+  "cookies": "Política de cookies",
+  "acceptableUse": "Uso aceptable",
+  "disclosures": "Divulgaciones",
+  "disclosure": "Walle es un proveedor de software. Walle no es un banco y no retiene fondos de clientes ni de comercios. Los servicios de procesamiento de pagos y de conversión los prestan socios externos licenciados, sujetos a sus términos y requisitos de elegibilidad. El USDC es una stablecoin emitida por un tercero; Walle no emite stablecoins. Las stablecoins no son moneda de curso legal ni están aseguradas por la FDIC. Las transferencias de stablecoins por lo general son irreversibles.",
+  "copyright": "© {year} {legalName}, sociedad de responsabilidad limitada de Florida. Miami, Florida.",
+  "label": "Pie de página",
+  "socials": "Redes sociales",
+  "email": "Correo",
+  "linkedin": "LinkedIn",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "x": "X",
+  "tiktok": "TikTok",
+  "youtube": "YouTube"
+}

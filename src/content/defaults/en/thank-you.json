@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "title": "Request received.",
+    "body": "We'll reply to your email within one business day. Meanwhile, see how Walle works.",
+    "link": { "label": "See how Walle works", "route": "how-it-works" }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "title": "Solicitud recibida.",
+    "body": "Le responderemos por correo en un día hábil. Mientras tanto, vea cómo funciona Walle.",
+    "link": { "label": "Vea cómo funciona Walle", "route": "how-it-works" }
+  }
+}

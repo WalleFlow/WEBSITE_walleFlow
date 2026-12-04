@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "title": "Online orders, reservations\nand events, paid by card.",
+    "lead": "Restaurants and bars use Walle for their online sales: orders, reservation deposits, event tickets and private events."
+  },
+  "uses": {
+    "items": [
+      { "title": "Online orders.", "body": "Accept card payments for pickup and delivery orders." },
+      {
+        "title": "Reservation deposits.",
+        "body": "Reduce no-shows by taking a deposit when the table is booked."
+      },
+      {
+        "title": "Events and private bookings.",
+        "body": "Sell tickets and collect deposits for private events."
+      }
+    ]
+  },
+  "mockup": {
+    "label": "Saturday tasting menu · 2 guests",
+    "amount": "$180.00",
+    "tag": "Sample",
+    "showQr": false
+  }
+}

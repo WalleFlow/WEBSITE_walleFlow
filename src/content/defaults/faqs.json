@@ -1,0 +1,156 @@
+[
+  {
+    "translationKey": "customer-needs-crypto",
+    "sort": 1,
+    "showOnHome": true,
+    "pages": ["rentals", "restaurants-bars"],
+    "en": {
+      "question": "Does my customer need crypto or a crypto wallet?",
+      "answer": "No. Your customer pays by card in US dollars on a secure payment page. Depending on the payment, our partners may ask them to verify their identity."
+    },
+    "es": {
+      "question": "¿Mi cliente necesita cripto o una billetera cripto?",
+      "answer": "No. Su cliente paga con tarjeta en dólares en una página de pago segura. Según el pago, nuestros socios pueden pedirle verificar su identidad."
+    }
+  },
+  {
+    "translationKey": "what-is-usdc",
+    "sort": 2,
+    "showOnHome": true,
+    "pages": [],
+    "en": {
+      "question": "What is USDC?",
+      "answer": "A stablecoin: a digital dollar designed to hold a value of one US dollar. It is issued by a regulated third party, not by Walle, and can be kept, sent or converted to dollars with providers that support it."
+    },
+    "es": {
+      "question": "¿Qué es el USDC?",
+      "answer": "Una stablecoin: un dólar digital diseñado para mantener el valor de un dólar estadounidense. Lo emite un tercero regulado, no Walle, y se puede conservar, enviar o convertir a dólares con proveedores que lo admitan."
+    }
+  },
+  {
+    "translationKey": "does-walle-hold-money",
+    "sort": 3,
+    "showOnHome": true,
+    "pages": ["construction-home-services"],
+    "en": {
+      "question": "Does Walle hold my money?",
+      "answer": "No. Walle is software. Payments are processed and converted by licensed payment partners and settle directly to the wallet you designate. We never hold your funds or your wallet's keys."
+    },
+    "es": {
+      "question": "¿Walle retiene mi dinero?",
+      "answer": "No. Walle es software. Los pagos los procesan y convierten socios de pago licenciados y se liquidan directamente en la billetera que usted designa. Nunca retenemos sus fondos ni las llaves de su billetera."
+    }
+  },
+  {
+    "translationKey": "settlement-speed",
+    "sort": 4,
+    "showOnHome": true,
+    "pages": ["rentals", "construction-home-services", "restaurants-bars"],
+    "en": {
+      "question": "How fast is settlement?",
+      "answer": "Typically within minutes after a payment is approved. Times depend on the payment method, identity verification and network conditions."
+    },
+    "es": {
+      "question": "¿Qué tan rápida es la liquidación?",
+      "answer": "Normalmente en minutos después de aprobado el pago. Los tiempos dependen del método de pago, la verificación de identidad y las condiciones de la red."
+    }
+  },
+  {
+    "translationKey": "getting-started",
+    "sort": 5,
+    "showOnHome": false,
+    "pages": [],
+    "en": {
+      "question": "What do I need to get started?",
+      "answer": "A business registered in the United States, a wallet that can receive USDC on a supported network (we can help you choose one) and a business verification completed with our partners."
+    },
+    "es": {
+      "question": "¿Qué necesito para empezar?",
+      "answer": "Un negocio registrado en Estados Unidos, una billetera que pueda recibir USDC en una red compatible (le ayudamos a elegirla) y una verificación de empresa completada con nuestros socios."
+    }
+  },
+  {
+    "translationKey": "pricing",
+    "sort": 6,
+    "showOnHome": true,
+    "pages": ["rentals"],
+    "en": {
+      "question": "How much does it cost?",
+      "answer": "During the beta, pricing is set for each business based on its volume and how it sells. You'll know exactly what you pay before you accept your first payment."
+    },
+    "es": {
+      "question": "¿Cuánto cuesta?",
+      "answer": "Durante la beta, el precio se define para cada negocio según su volumen y su forma de vender. Sabrá exactamente cuánto paga antes de aceptar su primer pago."
+    }
+  },
+  {
+    "translationKey": "refunds-disputes",
+    "sort": 7,
+    "showOnHome": false,
+    "pages": ["construction-home-services"],
+    "en": {
+      "question": "What about refunds and card disputes?",
+      "answer": "They are handled under our payment partners' policies, which we walk you through during onboarding. Keep in mind that a stablecoin transfer can't be reversed once it settles."
+    },
+    "es": {
+      "question": "¿Qué pasa con los reembolsos y las disputas con tarjeta?",
+      "answer": "Se gestionan según las políticas de nuestros socios de pago, que le explicamos durante la incorporación. Tenga en cuenta que una transferencia de stablecoin no se puede revertir una vez liquidada."
+    }
+  },
+  {
+    "translationKey": "usdc-to-dollars",
+    "sort": 8,
+    "showOnHome": false,
+    "pages": [],
+    "en": {
+      "question": "How do I turn USDC into dollars in my bank?",
+      "answer": "Through an exchange or provider of your choice that supports USDC. Walle doesn't perform that conversion."
+    },
+    "es": {
+      "question": "¿Cómo convierto el USDC en dólares en mi banco?",
+      "answer": "Con un exchange o proveedor de su elección que admita USDC. Walle no realiza esa conversión."
+    }
+  },
+  {
+    "translationKey": "accounting",
+    "sort": 9,
+    "showOnHome": false,
+    "pages": [],
+    "en": {
+      "question": "How should I account for payments received in USDC?",
+      "answer": "A sale is business income whatever form the payment takes. Talk to your accountant about how to record it; you'll have each payment's amount in US dollars to make that easier."
+    },
+    "es": {
+      "question": "¿Cómo debo registrar los pagos recibidos en USDC?",
+      "answer": "Una venta es ingreso del negocio, sin importar en qué forma llegue el pago. Consulte con su contador cómo registrarla; tendrá el monto de cada pago en dólares para facilitarlo."
+    }
+  },
+  {
+    "translationKey": "eligible-businesses",
+    "sort": 10,
+    "showOnHome": false,
+    "pages": ["restaurants-bars"],
+    "en": {
+      "question": "Which businesses can use Walle?",
+      "answer": "Legally operating businesses in the United States that sell legitimate goods and services. Some categories aren't supported; see our Acceptable use policy. Availability can vary by state."
+    },
+    "es": {
+      "question": "¿Qué negocios pueden usar Walle?",
+      "answer": "Negocios que operan legalmente en Estados Unidos y venden bienes y servicios legítimos. Algunas categorías no están admitidas; consulte nuestra Política de uso aceptable. La disponibilidad puede variar según el estado."
+    }
+  },
+  {
+    "translationKey": "outside-us",
+    "sort": 11,
+    "showOnHome": false,
+    "pages": [],
+    "en": {
+      "question": "Is Walle available outside the US?",
+      "answer": "Not yet. During the beta, Walle is available only to businesses in the United States."
+    },
+    "es": {
+      "question": "¿Walle está disponible fuera de EE. UU.?",
+      "answer": "Todavía no. Durante la beta, Walle está disponible solo para negocios en Estados Unidos."
+    }
+  }
+]

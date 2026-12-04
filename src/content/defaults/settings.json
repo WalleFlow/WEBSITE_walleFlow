@@ -1,0 +1,35 @@
+{
+  "siteName": "Walle",
+  "legalName": "Worldwide Asset Liquidity & Ledger Exchange LLC",
+  "address": { "text": "Miami, Florida", "show": false },
+  "emails": {
+    "general": "hello@walleflow.com",
+    "privacy": "privacy@walleflow.com",
+    "security": "security@walleflow.com"
+  },
+  "whatsapp": "",
+  "bookingUrl": "",
+  "socials": {
+    "linkedin": "",
+    "instagram": "",
+    "facebook": "",
+    "x": "",
+    "tiktok": "",
+    "youtube": ""
+  },
+  "features": { "floatingContact": false, "teamSection": false, "insights": false },
+  "responseTime": { "en": "one business day", "es": "un día hábil" },
+  "tracking": {
+    "testMode": false,
+    "consentMode": "opt-in",
+    "usPrivacyChoices": false,
+    "gtm": { "id": "", "enabled": false },
+    "ga4": { "id": "", "enabled": false },
+    "googleAds": { "id": "", "conversionLabel": "", "enabled": false },
+    "metaPixel": { "id": "", "enabled": false },
+    "tiktok": { "id": "", "enabled": false },
+    "linkedin": { "id": "", "enabled": false },
+    "clarity": { "id": "", "enabled": false }
+  },
+  "verification": { "google": "", "bing": "", "meta": "" }
+}

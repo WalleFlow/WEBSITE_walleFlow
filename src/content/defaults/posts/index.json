@@ -1,0 +1,50 @@
+[
+  {
+    "translationKey": "what-is-stablecoin-settlement",
+    "locale": "en",
+    "slug": "what-is-stablecoin-settlement",
+    "file": "en/what-is-stablecoin-settlement.md",
+    "title": "What is stablecoin settlement?",
+    "excerpt": "Settlement is when your money actually arrives. Here is how stablecoin settlement works, why some businesses consider it and what to keep in mind.",
+    "seoTitle": "What is stablecoin settlement? A plain guide",
+    "seoDescription": "How stablecoin settlement works for card payments, what changes for your business and the risks to understand before you start.",
+    "tags": ["stablecoins", "settlement", "USDC", "basics"],
+    "authorName": "Walle"
+  },
+  {
+    "translationKey": "what-is-stablecoin-settlement",
+    "locale": "es",
+    "slug": "que-es-la-liquidacion-en-stablecoins",
+    "file": "es/que-es-la-liquidacion-en-stablecoins.md",
+    "title": "¿Qué es la liquidación en stablecoins?",
+    "excerpt": "La liquidación es cuando su dinero llega de verdad. Así funciona la liquidación en stablecoins, por qué algunos negocios la consideran y qué tener en cuenta.",
+    "seoTitle": "¿Qué es la liquidación en stablecoins? Guía clara",
+    "seoDescription": "Cómo funciona la liquidación en stablecoins para pagos con tarjeta, qué cambia para su negocio y qué riesgos conviene entender antes de empezar.",
+    "tags": ["stablecoins", "liquidación", "USDC", "conceptos básicos"],
+    "authorName": "Walle"
+  },
+  {
+    "translationKey": "non-custodial-payments-explained",
+    "locale": "en",
+    "slug": "non-custodial-payments-explained",
+    "file": "en/non-custodial-payments-explained.md",
+    "title": "Non-custodial payments, explained",
+    "excerpt": "While your money is on its way to you, who is holding it? What custody means in payments and how a non-custodial model changes things for your business.",
+    "seoTitle": "Non-custodial payments, explained",
+    "seoDescription": "What custody means in payments, how a non-custodial payment flow works, and the control and responsibilities it gives your business.",
+    "tags": ["non-custodial", "wallets", "security", "basics"],
+    "authorName": "Walle"
+  },
+  {
+    "translationKey": "non-custodial-payments-explained",
+    "locale": "es",
+    "slug": "pagos-no-custodios-explicados",
+    "file": "es/pagos-no-custodios-explicados.md",
+    "title": "Pagos no custodios, explicados",
+    "excerpt": "Mientras su dinero va camino a usted, ¿quién lo tiene? Qué significa la custodia en los pagos y cómo un modelo no custodio cambia las cosas para su negocio.",
+    "seoTitle": "Pagos no custodios, explicados",
+    "seoDescription": "Qué significa la custodia en los pagos, cómo funciona un flujo de pago no custodio y qué control y responsabilidades le da a su negocio.",
+    "tags": ["no custodia", "billeteras", "seguridad", "conceptos básicos"],
+    "authorName": "Walle"
+  }
+]

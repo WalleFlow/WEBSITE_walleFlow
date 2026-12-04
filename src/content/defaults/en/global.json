@@ -1,0 +1,7 @@
+{
+  "tagline": { "text": "Instant settlement, full control of your money." },
+  "betaNote": { "text": "Now onboarding US businesses for our beta." },
+  "settlementFootnote": {
+    "text": "Typical settlement time once a payment is approved. Actual times depend on the payment method, identity verification and network conditions."
+  }
+}

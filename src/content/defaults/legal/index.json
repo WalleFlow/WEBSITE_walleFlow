@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "effectiveDate": "2026-12-04",
+  "documents": [
+    {
+      "key": "terms",
+      "title": { "en": "Terms of Service", "es": "Términos del servicio" },
+      "summary": {
+        "en": "The rules for using the Walle website and requesting access to the private beta.",
+        "es": "Las reglas para usar el sitio web de Walle y solicitar acceso a la beta privada."
+      }
+    },
+    {
+      "key": "privacy",
+      "title": { "en": "Privacy Policy", "es": "Política de privacidad" },
+      "summary": {
+        "en": "What personal information we collect, why, who we share it with, how long we keep it and how to exercise your rights.",
+        "es": "Qué información personal recogemos, por qué, con quién la compartimos, cuánto tiempo la conservamos y cómo ejercer sus derechos."
+      }
+    },
+    {
+      "key": "cookies",
+      "title": { "en": "Cookie Policy", "es": "Política de cookies" },
+      "summary": {
+        "en": "How this website uses cookies, what each category is for and how to change your choices at any time.",
+        "es": "Cómo este sitio web usa cookies, para qué sirve cada categoría y cómo cambiar sus opciones en cualquier momento."
+      }
+    },
+    {
+      "key": "acceptable-use",
+      "title": { "en": "Acceptable Use Policy", "es": "Política de uso aceptable" },
+      "summary": {
+        "en": "Which businesses and activities Walle can support, which are prohibited or restricted, and what happens if the rules are broken.",
+        "es": "Qué negocios y actividades puede admitir Walle, cuáles están prohibidos o restringidos y qué ocurre si se incumplen las reglas."
+      }
+    },
+    {
+      "key": "disclosures",
+      "title": { "en": "Disclosures", "es": "Divulgaciones" },
+      "summary": {
+        "en": "How Walle's non-custodial model works and the key risks of receiving payments in USDC, in plain language.",
+        "es": "Cómo funciona el modelo no custodio de Walle y los principales riesgos de recibir pagos en USDC, en lenguaje claro."
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "title": "How Walle works.",
+    "lead": "A card payment on one end, USDC in your wallet on the other, and licensed partners handling the regulated steps in between."
+  },
+  "sees": {
+    "title": "Two sides of the same payment",
+    "customer": {
+      "label": "What your customer sees:",
+      "items": [
+        "a payment page or link with your business name and the amount",
+        "payment by card in US dollars",
+        "an identity check when our partners require it",
+        "a confirmation when the payment is complete"
+      ]
+    },
+    "merchant": {
+      "label": "What you see:",
+      "items": [
+        "each payment's status as it moves",
+        "its settlement to your wallet",
+        "the amount in US dollars",
+        "your full payment history"
+      ]
+    }
+  },
+  "money": {
+    "title": "Where the money is at each step",
+    "columns": { "step": "Step", "what": "What happens", "who": "Who handles it" },
+    "rows": [
+      {
+        "step": "Payment",
+        "what": "The customer pays by card in USD.",
+        "who": "Licensed payment partner"
+      },
+      {
+        "step": "Conversion",
+        "what": "The amount is converted to USDC.",
+        "who": "Licensed payment partner"
+      },
+      {
+        "step": "Settlement",
+        "what": "USDC is sent to your wallet.",
+        "who": "Delivered to the wallet you control"
+      }
+    ],
+    "throughout": {
+      "step": "Throughout",
+      "what": "Walle coordinates the steps and records each event.",
+      "who": "Walle, as software. Never holds funds."
+    }
+  },
+  "start": {
+    "title": "Getting started",
+    "steps": [
+      { "title": "Request access.", "body": "Tell us about your business and how you sell." },
+      {
+        "title": "Verify your business.",
+        "body": "Complete a business verification (KYB) with our payment partners: company documents and the identity of its owners."
+      },
+      {
+        "title": "Connect your wallet.",
+        "body": "Add the address of a wallet that can receive USDC. If you don't have one yet, we'll help you choose one."
+      },
+      {
+        "title": "Start getting paid.",
+        "body": "Add the checkout to your website or send your first payment link."
+      }
+    ]
+  },
+  "glossary": {
+    "title": "Plain-language glossary",
+    "terms": [
+      {
+        "term": "Stablecoin",
+        "definition": "A digital currency designed to keep a stable value, usually one US dollar."
+      },
+      { "term": "USDC", "definition": "A dollar stablecoin issued by a regulated third party." },
+      {
+        "term": "Wallet",
+        "definition": "Where USDC is kept. Whoever controls its keys controls the funds."
+      },
+      { "term": "Settlement", "definition": "The moment the funds actually reach your wallet." },
+      {
+        "term": "KYB",
+        "definition": "\"Know your business\": the verification payment companies do before accepting a business."
+      },
+      { "term": "Non-custodial", "definition": "Walle never holds or controls your money." }
+    ]
+  }
+}

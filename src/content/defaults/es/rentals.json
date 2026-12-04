@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "title": "Cobre cada reserva,\ndepósito incluido.",
+    "lead": "Los negocios de alquiler de botes y autos usan Walle para cobrar depósitos y pagos completos en línea y recibirlos en USDC, normalmente en minutos."
+  },
+  "uses": {
+    "items": [
+      {
+        "title": "Depósitos de reserva.",
+        "body": "Envíe un enlace de pago en cuanto un cliente reserve una fecha."
+      },
+      {
+        "title": "Pago completo.",
+        "body": "Cobre el saldo antes del alquiler, en línea o con un código QR en la confirmación de la reserva."
+      },
+      {
+        "title": "Flujo de caja en temporada alta.",
+        "body": "Tenga fondos disponibles para mantenimiento, combustible y personal cuando la demanda sube."
+      }
+    ]
+  },
+  "mockup": {
+    "label": "Depósito de alquiler por día",
+    "amount": "$500.00",
+    "tag": "Ejemplo",
+    "showQr": false
+  }
+}

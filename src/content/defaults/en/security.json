@@ -1,0 +1,41 @@
+{
+  "hero": {
+    "title": "Security and compliance.",
+    "lead": "Walle is designed so your money never has to pass through us."
+  },
+  "points": {
+    "items": [
+      {
+        "key": "custody",
+        "title": "Non-custodial by design.",
+        "body": "Walle is software that coordinates payments. We don't hold customer or merchant funds and we have no access to your wallet's keys."
+      },
+      {
+        "key": "partners",
+        "title": "Licensed payment partners.",
+        "body": "Card processing, identity checks and conversion to USDC are performed by licensed partners under their own regulatory obligations."
+      },
+      {
+        "key": "kyb",
+        "title": "Verified businesses.",
+        "body": "Every business on Walle completes a business verification before it can accept payments."
+      },
+      {
+        "key": "data",
+        "title": "Your data.",
+        "body": "We don't store card numbers: card details are entered on our partners' secure payment pages. Data is encrypted in transit and at rest by our infrastructure providers, and staff access requires multi-factor authentication."
+      },
+      {
+        "key": "use",
+        "title": "Responsible use.",
+        "body": "Walle is not available for prohibited or restricted activities. See our Acceptable use policy.",
+        "link": { "label": "Acceptable use policy", "route": "acceptable-use" }
+      },
+      {
+        "key": "report",
+        "title": "Report a security issue.",
+        "body": "Write to security@walleflow.com. We acknowledge reports within two business days."
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "title": "Hecho en Miami para\nnegocios independientes.",
+    "lead": "Walle significa Worldwide Asset Liquidity & Ledger Exchange. Creamos software de pagos que da a los negocios una liquidación más rápida sin renunciar al control de su dinero."
+  },
+  "mission": {
+    "text": "Nuestra misión es dar a cada negocio independiente de Estados Unidos acceso a una liquidación rápida y estable en una billetera que controla."
+  },
+  "beliefs": {
+    "items": [
+      { "title": "Su dinero debe ser suyo, antes." },
+      {
+        "title": "Claridad ante todo.",
+        "body": "Explicamos comisiones, liquidación y custodia con palabras simples."
+      },
+      { "title": "Software, no custodia.", "body": "Coordinamos pagos; no los retenemos." }
+    ]
+  },
+  "team": {
+    "members": [
+      { "name": "César Emilio Castaño Marín", "role": "" },
+      { "name": "Jaime Orozco", "role": "" },
+      { "name": "María Alejandra Gómez", "role": "" }
+    ]
+  },
+  "company": {
+    "text": "Walle es operado por Worldwide Asset Liquidity & Ledger Exchange LLC, una sociedad de responsabilidad limitada de Florida con sede en Miami."
+  }
+}
