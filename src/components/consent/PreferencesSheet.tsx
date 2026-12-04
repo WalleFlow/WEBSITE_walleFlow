@@ -84,7 +84,18 @@ export function PreferencesSheet({ strings }: { strings: ConsentStrings }) {
     closePreferences();
     const target = opener.current;
     opener.current = null;
-    if (target?.isConnected) target.focus();
+    // The banner unmounts while the sheet is open (so the remembered opener is <body> or a removed
+    // node) and its "Choose" button is a new node once it comes back: wait for that render and
+    // focus the banner's opener instead of losing focus.
+    const restore = (frames: number) => {
+      const next =
+        target?.isConnected && target !== document.body
+          ? target
+          : document.querySelector<HTMLElement>('[data-consent-opener]');
+      if (next) next.focus();
+      else if (frames > 0) requestAnimationFrame(() => restore(frames - 1));
+    };
+    requestAnimationFrame(() => restore(30));
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {

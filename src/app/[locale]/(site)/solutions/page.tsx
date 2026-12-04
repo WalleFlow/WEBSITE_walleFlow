@@ -3,6 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { PageJsonLd } from '@/components/seo/PageJsonLd';
 import { CtaBand } from '@/components/site/CtaBand';
 import { PageHero } from '@/components/site/PageHero';
+import { SettlementFootnote, hasSettlementClaim } from '@/components/site/SettlementText';
 import { SolutionPanel } from '@/components/site/SolutionPanel';
 import { getSection } from '@/lib/content';
 import { resolveLocale } from '@/lib/i18n/locale';
@@ -21,8 +22,9 @@ export default async function Page({ params }: PageProps) {
   const locale = resolveLocale((await params).locale);
   setRequestLocale(locale);
 
-  const [hero, solutions, rentals, construction, restaurants] = await Promise.all([
+  const [hero, footnote, solutions, rentals, construction, restaurants] = await Promise.all([
     getSection('solutions', 'hero', locale),
+    getSection('global', 'settlementFootnote', locale),
     getSection('home', 'solutions', locale),
     getSection('rentals', 'mockup', locale),
     getSection('construction-home-services', 'mockup', locale),
@@ -36,7 +38,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <PageHero title={hero.title} lead={hero.lead} />
+      <PageHero title={hero.title} lead={hero.lead} tall />
       <section data-surface="cream" className="relative">
         <div className="container-site section-y">
           <div className="grid-site gap-y-[clamp(80px,10vw,144px)]">
@@ -53,6 +55,12 @@ export default async function Page({ params }: PageProps) {
                 headingLevel={2}
               />
             ))}
+            {solutions.items.some((item) => hasSettlementClaim(item.body)) ? (
+              <SettlementFootnote
+                text={footnote.text}
+                className="col-span-4 md:col-span-10 md:col-start-2 lg:col-span-9 lg:col-start-2"
+              />
+            ) : null}
           </div>
         </div>
       </section>

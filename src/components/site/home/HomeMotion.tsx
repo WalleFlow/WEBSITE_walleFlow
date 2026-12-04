@@ -20,6 +20,10 @@ const SCHEDULE = [0, 0.06, 0.28, 0.36, 0.46, 0.54, 0.76, 1] as const;
 const LIT_AT = { approved: 0.28, converted: 0.46, settled: 0.76 } as const;
 const STEP_AT = { two: 0.17, three: 0.65 } as const;
 
+/** Background crossfade window: starts when a seam reaches 55% of the viewport, lasts 10%. */
+const BLEND_START = 0.55;
+const BLEND_SPAN = 0.1;
+
 function dropFraction(s: number, f: readonly number[]): number {
   const stops = [f[0], f[0], f[1], f[1], f[2], f[2], f[3], f[3]] as number[];
   for (let i = 1; i < SCHEDULE.length; i += 1) {
@@ -94,6 +98,7 @@ function start(root: HTMLElement): () => void {
   let lastStep = '';
   let lastPhase = '';
   let settled: boolean | null = null;
+  let walletArmed = false;
   let countFrame = 0;
   let frame = 0;
 
@@ -162,10 +167,13 @@ function start(root: HTMLElement): () => void {
     const y = window.scrollY;
     const vh = window.innerHeight;
 
-    // 1. Background: the seam between two sections crosses from 60% to 40% of the viewport.
+    // 1. Background: a short, eased crossfade while the seam between two sections crosses the
+    //    middle of the viewport (55% → 45%). A long window lingered on the muddy sRGB midpoint
+    //    between forest and cream; this one reads as a deliberate change of page.
     let index = 0;
-    for (let i = 0; i < tops.length; i += 1) if (tops[i]! - y <= vh * 0.6) index = i;
-    const progress = index === 0 ? 1 : clamp((vh * 0.6 - (tops[index]! - y)) / (vh * 0.2));
+    for (let i = 0; i < tops.length; i += 1) if (tops[i]! - y <= vh * BLEND_START) index = i;
+    const linear = index === 0 ? 1 : clamp((vh * BLEND_START - (tops[index]! - y)) / (vh * BLEND_SPAN));
+    const progress = linear * linear * (3 - 2 * linear);
     const from = bases[Math.max(index - 1, 0)] ?? 'forest';
     const to = bases[index] ?? 'forest';
     const weight = { forest: 0, cream: 0, deep: 0 };
@@ -218,19 +226,26 @@ function start(root: HTMLElement): () => void {
     if (String(step) !== lastStep) root.dataset.step = lastStep = String(step);
     if (phase !== lastPhase) root.dataset.phase = lastPhase = phase;
 
+    // The wallet keeps its server value (+ 232.80) until the count-up is about to run: it only
+    // reads 0.00 once the drop has passed "Approved" and is on its way to "Settled". A visitor (or
+    // a capture) that never gets there sees the real figure, never 0.00.
     const isSettled = lit.has('settled');
-    if (isSettled !== settled) {
+    const armed = !isSettled && lit.has('approved');
+    if (isSettled !== settled || armed !== walletArmed) {
       const first = settled === null;
-      settled = isSettled;
       if (isSettled) {
-        root.dataset.settled = '';
-        if (first) setWallets(target);
-        else countUp();
+        if (settled !== true) {
+          root.dataset.settled = '';
+          if (first || !walletArmed) setWallets(target);
+          else countUp();
+        }
       } else {
         delete root.dataset.settled;
         cancelAnimationFrame(countFrame);
-        setWallets(0);
+        setWallets(armed ? 0 : target);
       }
+      settled = isSettled;
+      walletArmed = armed;
     }
   };
 

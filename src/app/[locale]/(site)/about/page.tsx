@@ -41,12 +41,12 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <PageHero title={about.hero.title} lead={about.hero.lead} />
+      <PageHero title={about.hero.title} lead={about.hero.lead} tall />
 
       <section data-surface="cream" className="relative">
         <div className="container-site section-y">
           <div className="grid-site gap-y-[clamp(72px,9vw,128px)]">
-            <p className="col-span-4 max-w-[28ch] text-[clamp(1.75rem,3vw,3rem)] leading-[1.2] font-light tracking-[-0.015em] text-fg-strong md:col-span-11 md:ledger-pad lg:col-span-9 md:col-start-2 lg:col-start-2">
+            <p className="col-span-4 max-w-[28ch] text-[clamp(1.75rem,3vw,3rem)] leading-[1.2] font-light tracking-[-0.015em] text-fg-strong ledger-pad md:col-span-11 lg:col-span-9 md:col-start-2 lg:col-start-2">
               {about.mission.text}
             </p>
             <ul className={`${bodyColumn} lg:col-span-10 lg:col-start-2 [&>li:last-child]:border-b`}>

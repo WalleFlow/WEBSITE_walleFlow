@@ -32,13 +32,16 @@ export function ConsentProvider({ config, testSettings = null, children }: Conse
       initConsent(config);
       return;
     }
-    // Test builds only: the zod parser of the override is loaded on demand.
+    // Test builds only: the zod parser of the override is loaded on demand, after zod's jitless
+    // setting (D-134; no longer in the root layout, D-160).
     let cancelled = false;
-    void import('@/lib/tracking/test-override').then(({ applyTrackingOverride }) => {
-      if (cancelled) return;
-      const tracking = applyTrackingOverride(testSettings, readCookie(TEST_OVERRIDE_COOKIE));
-      initConsent(toTrackingConfig(tracking, config.consentVersion));
-    });
+    void import('@/components/security/ZodJitless')
+      .then(() => import('@/lib/tracking/test-override'))
+      .then(({ applyTrackingOverride }) => {
+        if (cancelled) return;
+        const tracking = applyTrackingOverride(testSettings, readCookie(TEST_OVERRIDE_COOKIE));
+        initConsent(toTrackingConfig(tracking, config.consentVersion));
+      });
     return () => {
       cancelled = true;
     };

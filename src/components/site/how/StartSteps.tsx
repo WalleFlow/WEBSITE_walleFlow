@@ -10,15 +10,16 @@ interface StartStepsProps {
  */
 export function StartSteps({ steps }: StartStepsProps) {
   return (
-    <ol className="relative grid gap-y-12 pl-8 md:grid-cols-2 md:gap-x-10 md:pl-0 lg:grid-cols-4">
-      <span aria-hidden="true" className="absolute inset-y-1 left-[4px] w-px bg-hairline md:hidden" />
+    <ol className="relative grid gap-y-12 pl-(--ledger-pad) md:grid-cols-2 md:gap-x-10 md:pl-0 lg:grid-cols-4">
+      {/* Phones: the steps hang from a line in the ledger position (the gutter), text on the edge. */}
+      <span aria-hidden="true" className="absolute inset-y-1 left-0 w-px bg-hairline md:hidden" />
       <span aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-px bg-hairline lg:block" />
       {steps.map((step, index) => (
         <li key={step.title} className="relative md:border-t md:border-hairline md:pt-10 lg:border-t-0">
           <span
             aria-hidden="true"
             data-node="start"
-            className="ledger-node top-3 left-[calc(-2rem+4.5px)] md:top-0 md:left-[4.5px]"
+            className="ledger-node top-3 left-[calc(0.5px-var(--ledger-pad))] md:top-0 md:left-[4.5px]"
           />
           <p className="step-number text-[1.125rem]">{index + 1}</p>
           <h3 className="mt-3 text-h3 text-fg-strong">{step.title}</h3>

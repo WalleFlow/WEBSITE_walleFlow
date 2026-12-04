@@ -79,7 +79,7 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
                 <div className="relative col-start-2">
                   <span
                     data-panel-trail=""
-                    className="absolute top-0 left-0 h-full w-px origin-top bg-teal [transform:scaleY(0)]"
+                    className="absolute top-0 left-[-0.5px] h-full w-0.5 origin-top bg-teal [transform:scaleY(0)]"
                   />
                   {NODE_KEYS.map((key, index) => (
                     <span
@@ -99,7 +99,7 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
           </div>
 
           <div className="container-site h-full">
-            <ol className="grid-site gap-y-[clamp(40px,6vw,72px)] lg:gap-y-[clamp(72px,9vw,128px)] pinned:h-full pinned:grid-rows-3 pinned:gap-y-0 pinned:pt-[18vh] pinned:pb-[6vh]">
+            <ol className="grid-site gap-y-[clamp(40px,6vw,72px)] lg:gap-y-[clamp(72px,9vw,128px)] pinned:h-full pinned:grid-rows-[repeat(3,auto)] pinned:content-between pinned:gap-y-0 pinned:pt-[18vh] pinned:pb-[8vh]">
               {how.steps.map((step, index) => {
                 const nodeKey = STEP_NODE[index] ?? 'tap';
                 const nodeLabel = how.nodes[NODE_KEYS.indexOf(nodeKey)] ?? '';
@@ -142,7 +142,7 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
         </div>
       </div>
 
-      <div className="container-site pt-[clamp(56px,8vw,112px)] pb-[clamp(72px,11vw,176px)] pinned:pt-0">
+      <div className="container-site pt-[clamp(56px,8vw,112px)] pb-[clamp(72px,11vw,176px)] pinned:pt-[3vh]">
         <div className="grid-site">
           <div className="col-span-4 ledger-pad md:col-span-9 lg:col-span-6 md:col-start-2 lg:col-start-2">
             <p className="max-w-[60ch] text-small text-fg">{how.definition}</p>

@@ -12,6 +12,7 @@ import { SolutionMockup } from '@/components/site/mockups/SolutionMockup';
 import { PageHero } from '@/components/site/PageHero';
 import { bodyColumn } from '@/components/site/PageSection';
 import { RuledRows } from '@/components/site/RuledRows';
+import { SettlementFootnote, hasSettlementClaim } from '@/components/site/SettlementText';
 import { TrackViewSolution } from '@/components/tracking/TrackViewSolution';
 import { getFaqs, getPageContent, getSection } from '@/lib/content';
 import { resolveLocale } from '@/lib/i18n/locale';
@@ -43,8 +44,9 @@ export default async function Page({ params }: PageProps) {
   if (!isSolutionSlug(slug)) notFound();
   setRequestLocale(locale);
 
-  const [page, home, solutionsHero, faq, faqs, t] = await Promise.all([
+  const [page, footnote, home, solutionsHero, faq, faqs, t] = await Promise.all([
     getPageContent(slug, locale),
+    getSection('global', 'settlementFootnote', locale),
     getSection('home', 'hero', locale),
     getSection('solutions', 'hero', locale),
     getSection('home', 'faq', locale),
@@ -89,6 +91,9 @@ export default async function Page({ params }: PageProps) {
                   body: item.body,
                 }))}
               />
+              {hasSettlementClaim(page.hero.lead) ? (
+                <SettlementFootnote text={footnote.text} className="mt-[clamp(32px,4vw,48px)]" />
+              ) : null}
             </div>
           </div>
         </div>

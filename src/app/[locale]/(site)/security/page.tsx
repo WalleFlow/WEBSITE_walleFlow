@@ -40,7 +40,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <PageHero title={security.hero.title} lead={security.hero.lead} />
+      <PageHero title={security.hero.title} lead={security.hero.lead} tall />
 
       {statement ? (
         <section data-surface="deep" aria-labelledby="security-custody-title" className="relative">
@@ -48,11 +48,11 @@ export default async function Page({ params }: PageProps) {
             <div className="grid-site gap-y-8">
               <h2
                 id="security-custody-title"
-                className="col-span-4 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-black tracking-[-0.035em] text-fg-strong md:col-span-10 md:ledger-pad md:col-start-2"
+                className="col-span-4 text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-black tracking-[-0.035em] text-fg-strong ledger-pad md:col-span-10 md:col-start-2"
               >
                 {statement.title}
               </h2>
-              <p className="col-span-4 max-w-lead text-lead text-fg md:col-span-8 md:ledger-pad lg:col-span-6 md:col-start-2 lg:col-start-2">
+              <p className="col-span-4 max-w-lead text-lead text-fg ledger-pad md:col-span-8 lg:col-span-6 md:col-start-2 lg:col-start-2">
                 {statement.body}
               </p>
             </div>

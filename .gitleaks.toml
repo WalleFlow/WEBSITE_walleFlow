@@ -24,8 +24,8 @@ keywords = ["0x4"]
 [[allowlists]]
 description = "Known non-secret values"
 paths = [
-  '''^.env.example$''',
-  '''(^|/)package-lock.json$''',
+  '''^\.env\.example$''',
+  '''(^|/)package-lock\.json$''',
 ]
 regexes = [
   # Dummy publishable key used as a test stub in tests/unit/content-fetchers.test.ts

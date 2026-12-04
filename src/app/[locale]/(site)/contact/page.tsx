@@ -42,7 +42,7 @@ export default async function Page({ params }: PageProps) {
       <section data-surface="cream" aria-label={strings.formLabel}>
         <div className="container-site py-[clamp(56px,9vw,144px)]">
           <div className="grid-site gap-y-12 lg:gap-y-0">
-            <div className="col-span-4 md:col-span-10 lg:col-span-4 lg:col-start-2">
+            <div className="col-span-4 ledger-pad md:col-span-10 lg:col-span-4 md:col-start-2 lg:col-start-2">
               <ContactChannels
                 settings={settings}
                 emailPrompt={channels.emailPrompt}

@@ -2,6 +2,7 @@ import { ctaAttributes } from '@/lib/tracking/cta';
 import type { SolutionSlug } from '@/lib/routes';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
+import { SettlementText } from './SettlementText';
 import { SolutionMockup, type SolutionMockupData } from './mockups/SolutionMockup';
 
 interface SolutionPanelProps {
@@ -54,7 +55,9 @@ export function SolutionPanel({
           <Heading className="max-w-[18ch] text-[clamp(1.75rem,1.6vw+1.1rem,2.5rem)] leading-[1.08] font-black tracking-[-0.025em] text-fg-strong">
             {title}
           </Heading>
-          <p className="mt-5 max-w-[44ch] text-fg">{body}</p>
+          <p className="mt-5 max-w-[44ch] text-fg">
+            <SettlementText text={body} />
+          </p>
           <div className="mt-auto pt-6">
             <Button
               href={`/solutions/${slug}`}

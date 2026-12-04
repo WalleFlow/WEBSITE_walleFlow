@@ -51,6 +51,7 @@ export function ConsentBanner({ strings }: { strings: ConsentStrings }) {
           type="button"
           onClick={openPreferences}
           aria-haspopup="dialog"
+          data-consent-opener=""
           className="inline-flex min-h-11 items-center px-2 text-ui font-bold text-fg-strong underline decoration-[rgb(255_255_255/0.35)] underline-offset-[0.25em] transition-[text-decoration-color] hover:decoration-current"
         >
           {strings.banner.choose}

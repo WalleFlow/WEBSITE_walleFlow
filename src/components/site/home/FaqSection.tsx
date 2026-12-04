@@ -36,9 +36,8 @@ export function FaqSection({
   if (faqs.length === 0) return null;
   const all = showAllLink ? contentHref(faq.allLink) : null;
   const titleId = `${id ?? 'home'}-faq-title`;
-  // On the Home the ledger line runs through every section (also on phones); elsewhere the text
-  // only steps off the line from 768px up, like the other body columns.
-  const pad = home ? 'ledger-pad' : 'md:ledger-pad';
+  // Text steps off the ledger line at every width (on inner pages, the edge of their hero).
+  const pad = 'ledger-pad';
 
   return (
     <section

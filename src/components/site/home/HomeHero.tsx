@@ -6,6 +6,7 @@ import { Drop } from '../Drop';
 import { LedgerRail } from '../LedgerRail';
 import { Lines } from '../Lines';
 import { Magnetic } from '../Magnetic';
+import { SettlementText } from '../SettlementText';
 import { CheckoutSheet } from '../mockups/CheckoutSheet';
 import { longestLine } from './longestLine';
 
@@ -46,7 +47,9 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
           </div>
 
           <div className="col-span-4 mt-[clamp(24px,3.5vh,40px)] ledger-pad md:col-span-9 lg:col-span-5 md:col-start-2 lg:col-start-2">
-            <p className="max-w-lead text-lead text-fg">{hero.lead}</p>
+            <p className="max-w-lead text-lead text-fg">
+              <SettlementText text={hero.lead} />
+            </p>
             <div className="mt-[clamp(28px,4vh,40px)] flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
               {primary ? (
                 <Magnetic className="flex min-[480px]:inline-flex">
@@ -72,7 +75,7 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
             <p className="mt-5 text-base text-fg-muted">{betaNote}</p>
           </div>
 
-          <div className="relative z-10 col-span-4 mt-14 ledger-pad md:col-span-11 lg:col-span-5 lg:mt-[clamp(24px,3.5vh,40px)] lg:flex lg:items-end lg:justify-end lg:pl-0 md:col-start-2 lg:col-start-8">
+          <div className="relative z-10 col-span-4 mt-14 ledger-pad md:col-span-11 lg:col-span-5 lg:mt-[clamp(24px,3.5vh,40px)] lg:flex lg:items-end lg:justify-start lg:pl-0 md:col-start-2 lg:col-start-8">
             <CheckoutSheet
               note={hero.mockup.note}
               concept={hero.mockup.concept}
@@ -81,9 +84,11 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
             />
           </div>
 
-          {/* The drop's path: from the Pay button down, under the hero, into the ledger line. */}
+          {/* The drop's path: from the Pay button down, under the hero, into the ledger line. From
+              1024px the sheet hangs from the left edge of column 8 (close to the headline block),
+              so the Pay button's centre is 6 of the 11 columns of this box plus half the sheet. */}
           <div aria-hidden="true" className="relative col-span-4 h-14 md:col-span-11 md:col-start-2">
-            <div className="absolute top-[-54px] bottom-(--ledger-r) left-(--ledger-r) w-[calc(var(--ledger-pad)+min(360px,100%-var(--ledger-pad))/2-var(--ledger-r))] lg:right-[180px] lg:w-auto">
+            <div className="absolute top-[-54px] bottom-(--ledger-r) left-(--ledger-r) w-[calc(var(--ledger-pad)+min(360px,100%-var(--ledger-pad))/2-var(--ledger-r))] lg:w-[calc((100%+var(--grid-gap))*6/11+180px-var(--ledger-r))]">
               <span className="absolute inset-0 rounded-br-(--ledger-r) border-r border-b border-hairline" />
               <div data-hero-run="">
                 <div data-run="fall">

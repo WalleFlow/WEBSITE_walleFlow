@@ -1,5 +1,8 @@
 'use client';
 
+// First import on purpose: zod must be jitless before any schema below compiles (D-134), and this
+// form is the only public island that parses with zod.
+import '@/components/security/ZodJitless';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleAlert, LoaderCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';

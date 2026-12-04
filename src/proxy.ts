@@ -147,7 +147,22 @@ async function adminProxy(request: NextRequest): Promise<NextResponse> {
   return response;
 }
 
+/**
+ * Typical vulnerability-scan paths (docs/06). Answered here with an empty 404 so they never
+ * reach rendering, the redirect lookup or the database. Paths with a file extension
+ * (`/.env.bak`, `/xmlrpc.php`) skip the proxy and already get the static 404.
+ */
+const SCANNER_PATH =
+  /^\/(?:wp-admin|wp-login|wp-content|wp-includes|wp-json|wordpress|phpmyadmin|pma|cgi-bin|actuator|server-status|vendor|\.env|\.git|\.aws|\.ssh|\.svn)(?:\/|$)/i;
+
 export default async function proxy(request: NextRequest) {
+  if (SCANNER_PATH.test(request.nextUrl.pathname)) {
+    return new NextResponse(null, {
+      status: 404,
+      headers: { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' },
+    });
+  }
+
   if (isAdminPath(request.nextUrl.pathname)) return adminProxy(request);
 
   // --- Phase 7 (SEO): admin-managed redirects (`redirects` table), exact path, before i18n.

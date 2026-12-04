@@ -126,9 +126,10 @@
 
 /* Surface-aware colours, resolved per element by [data-surface] below. `inline` makes utilities
    reference var(--fg) directly instead of a :root copy that could not see the surface. */
-/* The pinned settlement journey: wide and tall enough screens that accept motion. Keep in sync with
-   PINNED_QUERY in src/components/site/home/journey.ts. */
-@custom-variant pinned (@media (width >= 64rem) and (height >= 43.75rem) and (prefers-reduced-motion: no-preference));
+/* The pinned settlement journey: wide and tall enough screens that accept motion and run scripts
+   (without JavaScript nothing would advance the pinned panel, so the steps stay a plain sequence
+   with every visual shown). Keep in sync with PINNED_QUERY in src/components/site/home/journey.ts. */
+@custom-variant pinned (@media (width >= 64rem) and (height >= 43.75rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
 
 @theme inline {
   --color-fg: var(--fg);
@@ -694,7 +695,7 @@ html.lenis body {
 }
 
 /* Stage of the pinned journey: one visual at a time. */
-@media (width >= 64rem) and (height >= 43.75rem) and (prefers-reduced-motion: no-preference) {
+@media (width >= 64rem) and (height >= 43.75rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   [data-stage] {
     opacity: 0;
     translate: 0 16px;

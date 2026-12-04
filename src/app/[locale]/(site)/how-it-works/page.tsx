@@ -7,7 +7,7 @@ import { MoneyTable } from '@/components/site/how/MoneyTable';
 import { OpenBook } from '@/components/site/how/OpenBook';
 import { StartSteps } from '@/components/site/how/StartSteps';
 import { PageHero } from '@/components/site/PageHero';
-import { bodyColumn, PageSection } from '@/components/site/PageSection';
+import { bodyColumn, bodyColumnFlush, PageSection } from '@/components/site/PageSection';
 import { getFaqs, getPageContent, getSection } from '@/lib/content';
 import { resolveLocale } from '@/lib/i18n/locale';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -33,10 +33,10 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <PageHero title={how.hero.title} lead={how.hero.lead} />
+      <PageHero title={how.hero.title} lead={how.hero.lead} tall />
 
       <PageSection titleId="how-sees-title" title={how.sees.title}>
-        <div className={bodyColumn}>
+        <div className={bodyColumnFlush}>
           <OpenBook sees={how.sees} />
         </div>
       </PageSection>
@@ -48,7 +48,7 @@ export default async function Page({ params }: PageProps) {
       </PageSection>
 
       <PageSection titleId="how-start-title" title={how.start.title} surface="forest">
-        <div className={bodyColumn}>
+        <div className={bodyColumnFlush}>
           <StartSteps steps={how.start.steps} />
         </div>
       </PageSection>

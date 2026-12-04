@@ -175,7 +175,8 @@ export const leadEnvelopeSchema = z.object({
   sourcePath: z
     .string()
     .max(2000)
-    .regex(/^\/[^\s]*$/)
+    // No whitespace and no control characters (a NUL would make the insert fail).
+    .regex(/^\/[^\s\u0000-\u001F\u007F]*$/)
     .optional(),
   landingSlug: z
     .string()

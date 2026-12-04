@@ -179,6 +179,7 @@ export function MobileMenu({ items, labels, langLabels, className }: MobileMenuP
                     href={item.href}
                     aria-current={state}
                     onClick={requestClose}
+                    {...(item.href === '/contact' ? ctaAttributes('contact', 'nav_mobile_list') : {})}
                     className={cn(
                       'flex min-h-14 items-center text-[2rem] leading-[1.1] font-black tracking-[-0.025em] transition-colors duration-200',
                       state ? 'text-fg-strong' : 'text-fg hover:text-fg-strong',

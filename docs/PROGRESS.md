@@ -74,7 +74,29 @@ Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, di
 - [ ] Metadatos, hreflang, sitemap, robots, JSON-LD, OG, llms.txt, security.txt, redirecciones
 
 ### Fase 8 · Rendimiento, accesibilidad y responsive
-- [ ] Lighthouse, capturas 8 anchos, axe, teclado, `npm run links`
+- [x] Lighthouse, capturas 8 anchos, axe, teclado, `npm run links` (2026-12-04, sin commit; decisiones D-150–D-164)
+
+Mediciones (build de producción local `next start`, carga de la máquina ~7 %, 3 corridas, mediana [rango]):
+
+| Página | Móvil perf · a11y · bp · seo | LCP móvil | TBT móvil | CLS | Escritorio (4 cat.) |
+|---|---|---|---|---|---|
+| `/` | 98 [98] · 100 · 100 · 100 | 1,22 s | 176 ms [159–179] | 0 | 100 · 100 · 100 · 100 (LCP 0,35 s) |
+| `/how-it-works` | 96 [96–98] · 100 · 100 · 100 | 1,22 s | 212 ms [151–225] | 0 | 100 × 4 |
+| `/solutions/rentals` | 99 [97–99] · 100 · 100 · 100 | 1,22 s | 116 ms [108–188] | 0 | 100 × 4 |
+| `/contact` | 95 [95–96] · 100 · 100 · 100 | 1,22 s | 245 ms [216–248] | 0 | 100 × 4 |
+| `/es` | 98 [90–98] · 100 · 100 · 100 | 1,22 s | 171 ms [145–425] | 0 | — |
+| `/legal/privacy` | 98 [98] · 100 · 100 · 100 | 1,22 s | 153 ms | 0 | — |
+
+- JS de primera carga (gzip): 257–259 KB en todas las páginas públicas, 307 KB en Contacto (zod + react-hook-form + Turnstile), 170 KB en el 404. zod ya no va en todas las páginas (D-160).
+- axe (WCAG 2.2 A/AA + buenas prácticas): 0 violaciones en todas las páginas EN/ES a 390 y 1440 y en los estados (menú móvil, FAQ abierta, banner, panel de preferencias, formulario con errores, recorrido fijado a 0,12/0,45/0,7 con pasos inactivos al 60 %).
+- Teclado: recorrido completo en Home EN/ES, Contacto y Privacidad a 390 y 1440: enlace de salto primero, anillo visible en cada parada, selector de idioma alcanzable, sin trampas; hojas modales atrapan el foco y lo devuelven (corregido en preferencias, D-161).
+- Movimiento reducido y sin JS: estados finales, `232.80` siempre, recorrido como secuencia vertical (D-159); FAQ nativas abren sin JS.
+- `npm run links`: 30 URLs, todas 200; sin `href="#"`, vacíos ni `javascript:`; ningún botón sin función. Selector de idioma conserva la página en todas las rutas.
+- Capturas: `scripts/shots-p8.*` → `test-results/shots-p8/` (antes: `test-results/shots-p8-before/`).
+
+Corregido: cartera en `0.00` (D-151), fundido de fondo (D-152), hueco tras el recorrido (D-153), rastro teal (D-154), composición del hero del Home (D-155), cabeceras interiores (D-156), borde izquierdo en móvil (D-157), «¿Por / qué» (D-158), recorrido sin JS (D-159), zod global (D-160), foco del panel de preferencias (D-161), 404 (D-162), textos (D-163), CTA del menú móvil (D-164).
+
+Pendiente: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por encima del indicador de 200 ms aunque el rendimiento es ≥ 95; el H1 del Home en inglés a 360–430 px sigue en cuatro líneas (D-158); el lead del hero del Home no lleva `*` (D-163); re-sembrar en Supabase los textos corregidos de `home.solutions` si la copia publicada coincide con los defaults.
 
 ### Fase 9 · Endurecimiento y auditoría
 - [ ] CSP aplicada, firewall, Auth, Dependabot, CodeQL, gitleaks
