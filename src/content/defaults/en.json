@@ -1,0 +1,119 @@
+{
+  "pages": {
+    "home": {
+      "title": "Card payments,\nsettled to a wallet\nyou control.",
+      "lead": "Your customers pay by card in US dollars. You receive USDC in your own wallet, typically within minutes. Walle never holds your funds.",
+      "seo": {
+        "title": "Walle: card payments settled in USDC to your wallet",
+        "description": "Accept card payments in US dollars and receive USDC in a wallet you control, typically within minutes. Non-custodial payments for US businesses."
+      }
+    },
+    "how-it-works": {
+      "title": "How Walle works.",
+      "lead": "A card payment on one end, USDC in your wallet on the other, and licensed partners handling the regulated steps in between.",
+      "seo": {
+        "title": "How it works",
+        "description": "From card payment to USDC in your wallet: what your customer sees, where the money is at each step and how to get started."
+      }
+    },
+    "solutions": {
+      "title": "Solutions",
+      "lead": "Walle is built for independent US businesses that take deposits, bookings and orders.",
+      "seo": {
+        "title": "Solutions for US businesses",
+        "description": "Payment links, QR codes and website checkout for rentals, construction and home services, and restaurants and bars."
+      }
+    },
+    "rentals": {
+      "title": "Get paid for every booking,\ndeposit included.",
+      "lead": "Boat and car rental businesses use Walle to take deposits and full payments online and receive them in USDC, typically within minutes.",
+      "seo": {
+        "title": "Payments for boat and car rentals",
+        "description": "Take booking deposits and full payments by card and receive USDC in your own wallet, typically within minutes."
+      }
+    },
+    "construction-home-services": {
+      "title": "Send a link.\nGet paid for the job.",
+      "lead": "Contractors and home service businesses use Walle to collect deposits and invoices with a payment link, without waiting for checks or transfers to clear.",
+      "seo": {
+        "title": "Payment links for contractors",
+        "description": "Collect deposits and invoices by card with a payment link or QR code, and receive USDC in a wallet you control."
+      }
+    },
+    "restaurants-bars": {
+      "title": "Online orders, reservations\nand events, paid by card.",
+      "lead": "Restaurants and bars use Walle for their online sales: orders, reservation deposits, event tickets and private events.",
+      "seo": {
+        "title": "Online payments for restaurants and bars",
+        "description": "Get paid by card for online orders, reservation deposits, event tickets and private events, settled in USDC."
+      }
+    },
+    "security": {
+      "title": "Security and compliance.",
+      "lead": "Walle is designed so your money never has to pass through us.",
+      "seo": {
+        "title": "Security and compliance",
+        "description": "Walle is non-custodial: we never hold your funds or your wallet keys. Licensed partners handle card processing and conversion."
+      }
+    },
+    "about": {
+      "title": "Built in Miami for\nindependent businesses.",
+      "lead": "Walle stands for Worldwide Asset Liquidity & Ledger Exchange. We build payment software that gives businesses faster settlement without giving up control of their money.",
+      "seo": {
+        "title": "About Walle",
+        "description": "Walle is a Miami-based payments software company building fast, non-custodial settlement for independent US businesses."
+      }
+    },
+    "contact": {
+      "title": "Talk to the Walle team.",
+      "lead": "Tell us about your business and how you sell. We reply within one business day.",
+      "seo": {
+        "title": "Request access",
+        "description": "Tell us about your business and how you sell. The Walle team replies within one business day."
+      }
+    },
+    "thank-you": {
+      "title": "Request received.",
+      "lead": "We'll reply to your email within one business day. Meanwhile, see how Walle works.",
+      "seo": {
+        "title": "Request received",
+        "description": "We received your request and will reply within one business day."
+      }
+    },
+    "terms": {
+      "title": "Terms of service",
+      "seo": {
+        "title": "Terms of service",
+        "description": "Terms of service of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "seo": {
+        "title": "Privacy policy",
+        "description": "Privacy policy of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "seo": {
+        "title": "Cookie policy",
+        "description": "Cookie policy of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "acceptable-use": {
+      "title": "Acceptable use",
+      "seo": {
+        "title": "Acceptable use",
+        "description": "Acceptable use of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    },
+    "disclosures": {
+      "title": "Disclosures",
+      "seo": {
+        "title": "Disclosures",
+        "description": "Disclosures of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC."
+      }
+    }
+  }
+}

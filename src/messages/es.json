@@ -1,0 +1,45 @@
+{
+  "common": {
+    "siteName": "Walle",
+    "tagline": "Liquidación instantánea, control total del dinero.",
+    "skipToContent": "Saltar al contenido",
+    "requestAccess": "Solicitar acceso",
+    "seeHowItWorks": "Ver cómo funciona",
+    "betaNote": "Estamos incorporando negocios en EE. UU. para nuestra beta.",
+    "settlementFootnote": "Tiempo habitual de liquidación una vez aprobado el pago. Los tiempos reales dependen del método de pago, la verificación de identidad y las condiciones de la red.",
+    "goHome": "Ir al inicio"
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "Inicio de Walle",
+    "howItWorks": "Cómo funciona",
+    "solutions": "Soluciones",
+    "security": "Seguridad",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "es": "Español"
+  },
+  "footer": {
+    "product": "Producto",
+    "company": "Compañía",
+    "legal": "Legal",
+    "terms": "Términos del servicio",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "acceptableUse": "Uso aceptable",
+    "disclosures": "Divulgaciones",
+    "disclosure": "Walle es un proveedor de software. Walle no es un banco y no retiene fondos de clientes ni de comercios. Los servicios de procesamiento de pagos y de conversión los prestan socios externos licenciados, sujetos a sus términos y requisitos de elegibilidad. El USDC es una stablecoin emitida por un tercero; Walle no emite stablecoins. Las stablecoins no son moneda de curso legal ni están aseguradas por la FDIC. Las transferencias de stablecoins por lo general son irreversibles.",
+    "copyright": "© {year} {legalName}, sociedad de responsabilidad limitada de Florida. Miami, Florida."
+  },
+  "notFound": {
+    "title": "Esta página no existe.",
+    "body": "Revise la dirección o vuelva al inicio.",
+    "cta": "Ir al inicio"
+  }
+}

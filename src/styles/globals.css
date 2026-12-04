@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+/* Minimal base for stage A. Design tokens and typography arrive in stage B. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
