@@ -21,15 +21,23 @@ description = "Cloudflare Turnstile secret key (0x4...)"
 regex = '''\b0x4[A-Za-z0-9_-]{30,}\b'''
 keywords = ["0x4"]
 
-[allowlist]
+[[allowlists]]
 description = "Known non-secret values"
 paths = [
-  '''^\.env\.example$''',
-  '''(^|/)package-lock\.json$''',
+  '''^.env.example$''',
+  '''(^|/)package-lock.json$''',
 ]
 regexes = [
   # Dummy publishable key used as a test stub in tests/unit/content-fetchers.test.ts
   '''sb_publishable_test_only''',
-  # Dummy idempotency UUID used as a fixture in tests/unit/turnstile-verify.test.ts
-  '''6f1c3c8e-3f7a-4c1e-9c39-2a8d4c1b7e10''',
+]
+
+# Test fixtures use random-looking UUIDs and dummy signing keys. Only the generic entropy rule is
+# relaxed under tests/; the provider-specific rules (Supabase, Resend, Turnstile, the defaults for
+# cloud keys, private keys, JWTs…) still apply there.
+[[allowlists]]
+description = "High-entropy fixtures in tests (generic rule only)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^tests/''',
 ]
