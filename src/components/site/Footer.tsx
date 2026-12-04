@@ -1,26 +1,40 @@
-import { useTranslations } from 'next-intl';
-import { settings } from '@/content/defaults';
+import { getLocale, getTranslations } from 'next-intl/server';
+import type { SiteSettingsData } from '@/content/schema/settings';
+import { FooterConsentLinks } from '@/components/consent/FooterConsentLinks';
+import { getPageContent, getSettings } from '@/lib/content';
 import { Link } from '@/lib/i18n/navigation';
-import type { AppPathname } from '@/lib/i18n/routing';
+import type { AppLocale, AppPathname } from '@/lib/i18n/routing';
 
-type SocialKey = keyof typeof settings.socials;
+type SocialKey = keyof SiteSettingsData['socials'];
 
 interface FooterColumn {
   title: string;
   links: { href: AppPathname; label: string }[];
+  /** Appends the consent entries (Cookie settings, Your privacy choices). */
+  consent?: boolean;
 }
 
-const linkClass = 'inline-flex min-h-11 items-center text-base text-fg transition-colors duration-200 hover:text-fg-strong';
+const linkClass =
+  'inline-flex min-h-11 items-center text-base text-fg transition-colors duration-200 hover:text-fg-strong';
 
 /**
  * Footer on the deep surface: large logotype and tagline, link columns, contact email, socials
- * (only those with a URL), the legal disclosure and the exact legal name. "Cookie settings" and
- * Insights join when they exist (phases 5 and 6).
+ * (only those with a URL), the legal disclosure and the exact legal name. The Legal column ends
+ * with "Cookie settings" (always) and "Your privacy choices" (US opt-out mode); Insights joins
+ * when it exists (phase 6).
  */
-export function Footer() {
-  const t = useTranslations('footer');
-  const nav = useTranslations('nav');
-  const common = useTranslations('common');
+export async function Footer() {
+  const locale = (await getLocale()) as AppLocale;
+  const [t, nav, common, settings, content] = await Promise.all([
+    getTranslations('footer'),
+    getTranslations('nav'),
+    getTranslations('common'),
+    getSettings(),
+    getPageContent('footer', locale),
+  ]);
+  const copyright = content.copyright.template
+    .replace('{year}', String(new Date().getFullYear()))
+    .replace('{legalName}', settings.legalName);
 
   const columns: FooterColumn[] = [
     {
@@ -47,6 +61,7 @@ export function Footer() {
         { href: '/legal/acceptable-use', label: t('acceptableUse') },
         { href: '/legal/disclosures', label: t('disclosures') },
       ],
+      consent: true,
     },
   ];
 
@@ -61,7 +76,7 @@ export function Footer() {
           <div className="col-span-4 md:col-span-12 lg:col-span-5">
             <p
               translate="no"
-              className="logotype -ml-[0.02em] text-[clamp(4rem,9vw,8.5rem)] text-fg-strong"
+              className="-ml-[0.02em] text-[clamp(4rem,9vw,8.5rem)] logotype text-fg-strong"
             >
               {common('logotype')}
             </p>
@@ -73,7 +88,10 @@ export function Footer() {
             className="col-span-4 grid grid-cols-2 gap-x-8 gap-y-12 md:col-span-12 md:grid-cols-3 lg:col-span-6 lg:col-start-7"
           >
             {columns.map((column) => (
-              <div key={column.title} className={column.links.length > 3 ? 'col-span-2 md:col-span-1' : undefined}>
+              <div
+                key={column.title}
+                className={column.links.length > 3 ? 'col-span-2 md:col-span-1' : undefined}
+              >
                 <h2 className="text-small font-bold text-fg-muted">{column.title}</h2>
                 <ul className="mt-3">
                   {column.links.map((link) => (
@@ -83,6 +101,14 @@ export function Footer() {
                       </Link>
                     </li>
                   ))}
+                  {column.consent ? (
+                    <FooterConsentLinks
+                      locale={locale}
+                      as="li"
+                      className={`${linkClass} cursor-pointer text-left`}
+                      labelClassName="link-underline"
+                    />
+                  ) : null}
                 </ul>
               </div>
             ))}
@@ -99,7 +125,12 @@ export function Footer() {
                 <ul aria-label={t('socials')} className="flex flex-wrap gap-x-6">
                   {socials.map(([key, url]) => (
                     <li key={key}>
-                      <a href={url} rel="me noopener noreferrer" target="_blank" className={linkClass}>
+                      <a
+                        href={url}
+                        rel="me noopener noreferrer"
+                        target="_blank"
+                        className={linkClass}
+                      >
                         <span className="link-underline">{t(key)}</span>
                       </a>
                     </li>
@@ -108,10 +139,8 @@ export function Footer() {
               ) : null}
             </div>
             <div className="col-span-4 md:col-span-12 lg:col-span-6 lg:col-start-7">
-              <p className="max-w-prose text-small text-fg">{t('disclosure')}</p>
-              <p className="mt-6 text-small text-fg-muted">
-                {t('copyright', { year: new Date().getFullYear(), legalName: settings.legalName })}
-              </p>
+              <p className="max-w-prose text-small text-fg">{content.disclosure.text}</p>
+              <p className="mt-6 text-base text-fg-muted">{copyright}</p>
             </div>
           </div>
         </div>

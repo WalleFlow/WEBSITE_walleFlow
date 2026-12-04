@@ -3,26 +3,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const isProd = process.env.NODE_ENV === 'production';
 
-/**
- * Base CSP, shipped in Report-Only mode until phase 9 (enforcement).
- * `upgrade-insecure-requests` is added in phase 9: browsers ignore it (and log a console
- * error) in a Report-Only policy.
- * `'unsafe-inline'` for scripts is temporary: statically rendered pages carry inline
- * bootstrap scripts, so phase 9 must move to hashes/nonce (see docs/DECISIONS.md).
+/*
+ * Content-Security-Policy: built per request by src/proxy.ts from the active integrations
+ * (src/lib/security/csp.ts, phase 5), still Report-Only until phase 9. Only the static headers
+ * stay here.
  */
-const cspDirectives = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? '' : " 'unsafe-eval'"}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-src 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-];
 
 const permissionsPolicy = [
   'accelerometer',
@@ -48,7 +33,6 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: permissionsPolicy },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-  { key: 'Content-Security-Policy-Report-Only', value: cspDirectives.join('; ') },
   ...(isProd
     ? [
         {
@@ -65,7 +49,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    // Phase 7: Vercel preview deployments are never indexed (docs/05; robots.ts disallows all).
+    const previewHeaders =
+      process.env.VERCEL_ENV === 'preview' ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : [];
+    return [{ source: '/:path*', headers: [...securityHeaders, ...previewHeaders] }];
   },
 };
 

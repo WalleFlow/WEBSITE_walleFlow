@@ -21,6 +21,8 @@ export default defineConfig({
     command: `npm run build && npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
+    // Lets the consent/tracking/lp suites inject fake integration IDs (D-081; ignored in production).
+    env: { ...process.env, NEXT_PUBLIC_WALLE_TEST_OVERRIDES: '1' } as Record<string, string>,
     timeout: 300_000,
   },
 });

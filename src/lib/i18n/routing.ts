@@ -40,3 +40,26 @@ export const routing = defineRouting({
 
 export type AppLocale = (typeof routing.locales)[number];
 export type AppPathname = keyof typeof pathnames;
+
+/**
+ * Campaign landings (docs/01: `/lp/[slug]` · `/es/lp/[slug]`, noindex by default). Kept out of
+ * `pathnames` on purpose: that table lists the static pages that the route tests, the link
+ * checker and the sitemap iterate, and a `[slug]` template is not a URL. next-intl serves an
+ * unlisted path unchanged, and the external path is identical in both languages.
+ */
+export const campaignPathnames = {
+  '/lp/[slug]': { en: '/lp/[slug]', es: '/lp/[slug]' },
+} as const;
+
+/** Browser path of a campaign landing, e.g. `/lp/boat-deposits` or `/es/lp/depositos-botes`. */
+export function landingPath(locale: AppLocale, slug: string): string {
+  const path = campaignPathnames['/lp/[slug]'][locale].replace('[slug]', encodeURIComponent(slug));
+  return locale === routing.defaultLocale ? path : `/${locale}${path}`;
+}
+
+/** Browser path of a static page in a locale, e.g. `/es/gracias`. */
+export function localizedPath(locale: AppLocale, pathname: AppPathname): string {
+  const path = pathnames[pathname][locale];
+  if (locale === routing.defaultLocale) return path;
+  return path === '/' ? `/${locale}` : `/${locale}${path}`;
+}

@@ -1,6 +1,18 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { StaticPage } from '@/components/site/StaticPage';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { PageJsonLd } from '@/components/seo/PageJsonLd';
+import { Breadcrumbs } from '@/components/site/Breadcrumbs';
+import { Button } from '@/components/site/Button';
+import { contentHref } from '@/components/site/contentLink';
+import { CtaBand } from '@/components/site/CtaBand';
+import { FaqSection } from '@/components/site/home/FaqSection';
+import { SolutionMockup } from '@/components/site/mockups/SolutionMockup';
+import { PageHero } from '@/components/site/PageHero';
+import { bodyColumn } from '@/components/site/PageSection';
+import { RuledRows } from '@/components/site/RuledRows';
+import { TrackViewSolution } from '@/components/tracking/TrackViewSolution';
+import { getFaqs, getPageContent, getSection } from '@/lib/content';
 import { resolveLocale } from '@/lib/i18n/locale';
 import { routing } from '@/lib/i18n/routing';
 import { isSolutionSlug, solutionSlugs } from '@/lib/routes';
@@ -23,9 +35,66 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata(locale, slug);
 }
 
+/** A vertical: breadcrumbs, H1 and its mockup, three uses as ruled rows, three FAQs, the CTA band. */
 export default async function Page({ params }: PageProps) {
   const { locale: rawLocale, slug } = await params;
   const locale = resolveLocale(rawLocale);
   if (!isSolutionSlug(slug)) notFound();
-  return <StaticPage locale={locale} pageKey={slug} />;
+  setRequestLocale(locale);
+
+  const [page, home, solutionsHero, faq, faqs, t] = await Promise.all([
+    getPageContent(slug, locale),
+    getSection('home', 'hero', locale),
+    getSection('solutions', 'hero', locale),
+    getSection('home', 'faq', locale),
+    getFaqs(locale, { scope: 'page', page: slug }),
+    getTranslations({ locale, namespace: 'pages' }),
+  ]);
+  const solutions = await getSection('home', 'solutions', locale);
+  const name = solutions.items.find((item) => item.route === slug)?.title.replace(/\.$/, '') ?? '';
+  const cta = contentHref(home.primaryCta);
+
+  return (
+    <>
+      <PageHero
+        title={page.hero.title}
+        lead={page.hero.lead}
+        breadcrumb={
+          <Breadcrumbs
+            label={t('breadcrumb')}
+            parent={{ href: '/solutions', label: solutionsHero.title }}
+            current={name}
+          />
+        }
+        aside={<SolutionMockup slug={slug} data={page.mockup} />}
+      >
+        {cta ? (
+          <div className="mt-[clamp(28px,4vh,40px)]">
+            <Button href={cta}>{home.primaryCta.label}</Button>
+          </div>
+        ) : null}
+      </PageHero>
+
+      <section data-surface="cream" aria-label={name} className="relative">
+        <div className="container-site section-y">
+          <div className="grid-site">
+            <div className={`${bodyColumn} lg:col-span-10 lg:col-start-2`}>
+              <RuledRows
+                rows={page.uses.items.map((item) => ({
+                  key: item.title,
+                  title: item.title,
+                  body: item.body,
+                }))}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection faq={faq} faqs={faqs.slice(0, 3)} locale={locale} id="faq" continued />
+      <CtaBand locale={locale} />
+      <TrackViewSolution vertical={slug} />
+      <PageJsonLd routeKey={slug} locale={locale} faqs={faqs.slice(0, 3)} name={name} />
+    </>
+  );
 }

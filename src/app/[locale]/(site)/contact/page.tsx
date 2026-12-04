@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { PageJsonLd } from '@/components/seo/PageJsonLd';
 import { ContactChannels } from '@/components/forms/ContactChannels';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { getContactFormStrings } from '@/components/forms/getContactFormStrings';
@@ -65,6 +66,7 @@ export default async function Page({ params }: PageProps) {
           </div>
         </div>
       </section>
+      <PageJsonLd routeKey="contact" locale={locale} />
     </>
   );
 }

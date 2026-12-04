@@ -35,7 +35,6 @@ export async function getContactFormStrings(locale: AppLocale): Promise<ContactF
       link: (chunks) => (
         <Link
           href="/legal/privacy"
-          locale={locale}
           target="_blank"
           rel="noopener"
           className="font-bold text-forest underline decoration-[color-mix(in_oklab,var(--color-forest)_35%,transparent)] underline-offset-[0.2em] transition-[text-decoration-color] hover:decoration-forest"

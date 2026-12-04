@@ -5,19 +5,27 @@ interface LinesProps {
 }
 
 /**
- * Renders a headline whose "\n" are intentional line breaks (docs/03). The breaks compose the
- * line from 768px up; on narrow screens the headline wraps naturally and stays balanced.
+ * Renders a headline whose "\n" are intentional line breaks (docs/03). From 768px up each line is
+ * its own block, so a line that still has to wrap is balanced on its own instead of leaving an
+ * orphan word; on narrow screens the headline wraps naturally and stays balanced.
  */
 export function Lines({ text }: LinesProps) {
   return text.split('\n').map((line, index) => (
     <Fragment key={index}>
-      {index > 0 ? (
-        <>
-          {' '}
-          <br className="max-md:hidden" />
-        </>
-      ) : null}
-      {line}
+      {index > 0 ? ' ' : null}
+      <span className="md:block">{line}</span>
     </Fragment>
+  ));
+}
+
+/** Same headline, one masked block per line, for the line-by-line reveal of the Statement. */
+export function RevealLines({ text }: LinesProps) {
+  return text.split('\n').map((line, index) => (
+    <span key={index} data-reveal-line="" style={{ '--line': index } as React.CSSProperties}>
+      <span>
+        {index > 0 ? ' ' : null}
+        {line}
+      </span>
+    </span>
   ));
 }

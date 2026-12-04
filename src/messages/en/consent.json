@@ -1,0 +1,100 @@
+{
+  "banner": {
+    "label": "Cookie notice",
+    "title": "Your privacy choices.",
+    "body": "We use cookies to keep this site working and, with your permission, to measure traffic and the performance of our ads.",
+    "acceptAll": "Accept all",
+    "reject": "Reject non-essential",
+    "choose": "Choose"
+  },
+  "preferences": {
+    "title": "Cookie settings",
+    "close": "Close",
+    "save": "Save choices",
+    "alwaysActive": "Always active",
+    "gpc": "Your browser sends a Global Privacy Control signal, so marketing stays off.",
+    "policy": "Cookie policy"
+  },
+  "categories": {
+    "necessary": {
+      "name": "Necessary",
+      "description": "Needed for the site to work and to remember your choices."
+    },
+    "analytics": {
+      "name": "Analytics",
+      "description": "Help us understand how the site is used."
+    },
+    "marketing": {
+      "name": "Marketing",
+      "description": "Let us measure our ads and show relevant ones on other platforms."
+    }
+  },
+  "footer": {
+    "cookieSettings": "Cookie settings",
+    "privacyChoices": "Your privacy choices"
+  },
+  "cookieTable": {
+    "caption": "Cookies used on this website",
+    "name": "Name",
+    "provider": "Provider",
+    "purpose": "Purpose",
+    "category": "Category",
+    "duration": "Duration",
+    "firstParty": "Walle (first party)",
+    "categories": {
+      "necessary": "Necessary",
+      "analytics": "Analytics",
+      "marketing": "Marketing"
+    },
+    "rows": {
+      "consent": {
+        "purpose": "Stores your cookie choices and the version of the Cookie Policy you saw.",
+        "duration": "180 days"
+      },
+      "locale": {
+        "purpose": "Remembers the language you chose for the website.",
+        "duration": "Session"
+      },
+      "geo": {
+        "purpose": "Stores the country of your connection for this visit, only to apply the privacy rules of your region.",
+        "duration": "Session"
+      },
+      "attribution": {
+        "purpose": "Records how you arrived at the website (referring site, first page and campaign parameters).",
+        "duration": "90 days"
+      },
+      "admin": {
+        "purpose": "Keeps team members signed in to the private admin area. Not set for public visitors.",
+        "duration": "Until sign-out (up to 400 days)"
+      },
+      "gtm": {
+        "purpose": "Loads the measurement tags configured by our team. Tags loaded through it follow your choices and may set the cookies listed for each tool.",
+        "duration": "Does not set cookies itself"
+      },
+      "ga4": {
+        "purpose": "Distinguishes visits and measures how the website is used.",
+        "duration": "Up to 2 years"
+      },
+      "googleAds": {
+        "purpose": "Measures which ads lead to a request for access.",
+        "duration": "90 days"
+      },
+      "metaPixel": {
+        "purpose": "Measures the performance of our ads on Meta platforms and links ad clicks to visits.",
+        "duration": "90 days"
+      },
+      "tiktok": {
+        "purpose": "Measures the performance of our ads on TikTok and links ad clicks to visits.",
+        "duration": "Up to 13 months"
+      },
+      "linkedin": {
+        "purpose": "Measures the performance of our ads on LinkedIn and links ad clicks to visits.",
+        "duration": "Up to 1 year"
+      },
+      "clarity": {
+        "purpose": "Records anonymised interactions (clicks, scrolling) to improve the website.",
+        "duration": "Up to 1 year"
+      }
+    }
+  }
+}

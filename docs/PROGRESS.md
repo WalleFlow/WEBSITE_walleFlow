@@ -8,7 +8,7 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 
 **Fases 0, 1 y 2 cerradas y fusionadas a `main`** (2026-12-04). Rama activa: `phase/03-site`.
 
-En curso, en paralelo y en la misma carpeta (cada subagente con su `NEXT_DIST_DIR` y puerto): Fase 3 (páginas públicas, `.next`/3000), Fase 4 (contacto y leads, `.next-p4`/3400), Fase 6 (admin, `.next-p6`/3600). Después: Fase 5, 7, 8, 9 y 10.
+Fases 3, 4 y 6 construidas (4 y 6 con commit local; la 3 revisada por la sesión principal con capturas a 390/1440 EN/ES, pendiente de commit junto con la 5). En curso, en paralelo y en la misma carpeta (cada subagente con su `NEXT_DIST_DIR` y puerto): integración de la Fase 5 (`.next-p5`/3500), Fase 7 SEO (`.next-p7`/3700) y archivos de CI/seguridad del repo (`.github/`). Después: Fase 8, auditoría de la 9 y Fase 10.
 
 Infraestructura:
 - GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`.
@@ -48,9 +48,11 @@ Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, di
 - [x] Advisors en verde
 
 ### Fase 3 · Páginas públicas
-- [ ] Home (concepto libro mayor líquido)
-- [ ] How it works, Solutions + 3 verticales, Security, About, Legal, Thank you
-- [ ] Revisión contra antipatrones de `docs/02`
+- [x] Home (concepto libro mayor líquido): 8 secciones, recorrido fijado de la gota, momento dorado en la liquidación
+- [x] How it works, Solutions + 3 verticales, Security, About, Legal (5), Thank you
+- [x] Revisión contra antipatrones de `docs/02` (capturas 390/1440 EN/ES revisadas; ajustes: contraste de pasos inactivos 35 % → 60 %, enlace de privacidad del formulario sin prefijo `/en`)
+- Verificación del subagente: build con 32 URLs estáticas, 167 pruebas unitarias, e2e de sitio 83/83, Lighthouse móvil Home 96–98/100/100/100, How it works 96/100/100/100, vertical 99/100/100/100 (LCP 0,9 s, CLS 0)
+- Pendiente visual menor (fase 8): héroes interiores algo cortos, mezcla de fondo crema↔verde a mitad de scroll, hueco tras el recorrido fijado
 
 ### Fase 4 · Contacto y leads
 - [ ] Formulario, Server Action, Turnstile, honeypot, rate limit

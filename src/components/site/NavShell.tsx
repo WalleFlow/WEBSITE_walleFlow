@@ -79,7 +79,7 @@ export function NavShell({ children }: NavShellProps) {
           'glass pointer-events-auto flex h-15 w-full max-w-full origin-top items-center rounded-pill ' +
           'pr-2 pl-5 lg:w-auto ' +
           '[transition:scale_var(--duration-spring-ui)_var(--ease-spring-ui),translate_320ms_var(--ease-ios),opacity_320ms_var(--ease-ios),background-color_320ms_var(--ease-ios)] ' +
-          'data-compact:scale-94 data-compact:[--glass-alpha:70%] ' +
+          '[--glass-alpha:84%] data-compact:scale-94 data-compact:[--glass-alpha:88%] ' +
           'data-hidden:-translate-y-[140%] data-hidden:opacity-0'
         }
       >

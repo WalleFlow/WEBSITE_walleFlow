@@ -5,9 +5,57 @@ import { decideAdminRedirect, isAdminPath } from '@/lib/auth/admin-routing';
 import { sessionCookieOptions } from '@/lib/auth/cookies';
 import { decideRootRedirect, LOCALE_COOKIE } from '@/lib/i18n/detect';
 import { routing } from '@/lib/i18n/routing';
+import { buildAdminCsp, buildCsp, CSP_HEADER, type CspOptions } from '@/lib/security/csp';
+import { getProxyTrackingSettings } from '@/lib/security/csp-settings';
+import { findRedirect } from '@/lib/seo/redirects';
+import { siteOrigin } from '@/lib/seo/site';
+import { TEST_OVERRIDE_COOKIE, testOverridesAllowed } from '@/lib/tracking/config';
+import { GEO_COOKIE, normalizeCountry } from '@/lib/tracking/consent';
+import { applyTrackingOverride } from '@/lib/tracking/test-override';
 import { readPublicSupabaseEnv } from '@/lib/validation/env';
 
 const handleI18nRouting = createMiddleware(routing);
+
+function cspOptions(): CspOptions {
+  return {
+    dev: process.env.NODE_ENV !== 'production',
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? null,
+    turnstile: Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()),
+  };
+}
+
+/**
+ * Public pages (phase 5): the CSP built from the active integrations (Report-Only until phase 9)
+ * and, in US opt-out mode only, the `walle_geo` session cookie with the visitor's country
+ * (`x-vercel-ip-country`), which the consent layer reads in the browser. Settings come from a
+ * 60 s in-memory cache; the e2e override cookie is honoured only in test builds.
+ */
+async function decoratePublicResponse(
+  request: NextRequest,
+  response: NextResponse,
+): Promise<NextResponse> {
+  let tracking = await getProxyTrackingSettings();
+  if (testOverridesAllowed()) {
+    tracking = applyTrackingOverride(tracking, request.cookies.get(TEST_OVERRIDE_COOKIE)?.value);
+  }
+  response.headers.set(CSP_HEADER, buildCsp(tracking, cspOptions()));
+
+  const current = request.cookies.get(GEO_COOKIE)?.value;
+  if (tracking.consentMode === 'us-opt-out') {
+    const country = normalizeCountry(request.headers.get('x-vercel-ip-country'));
+    if (country && country !== current) {
+      response.cookies.set(GEO_COOKIE, country, {
+        path: '/',
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        httpOnly: false,
+      });
+    }
+  } else if (current !== undefined) {
+    response.cookies.delete(GEO_COOKIE);
+  }
+  return response;
+}
 
 const adminHeaders: Record<string, string> = {
   'X-Robots-Tag': 'noindex, nofollow',
@@ -64,11 +112,21 @@ async function adminProxy(request: NextRequest): Promise<NextResponse> {
   for (const [key, value] of Object.entries({ ...adminHeaders, ...cookieHeaders })) {
     response.headers.set(key, value);
   }
+  // Stricter policy in the admin: no third party except Supabase and Turnstile.
+  response.headers.set(CSP_HEADER, buildAdminCsp(cspOptions()));
   return response;
 }
 
 export default async function proxy(request: NextRequest) {
   if (isAdminPath(request.nextUrl.pathname)) return adminProxy(request);
+
+  // --- Phase 7 (SEO): admin-managed redirects (`redirects` table), exact path, before i18n.
+  // Cached 60 s, never throws; destinations validated in src/lib/seo/redirects.ts.
+  const redirect = await findRedirect(request.nextUrl.pathname, siteOrigin());
+  if (redirect) {
+    return NextResponse.redirect(new URL(redirect.destination, request.url), redirect.status);
+  }
+  // --- End phase 7 block.
 
   const target = decideRootRedirect({
     pathname: request.nextUrl.pathname,
@@ -86,7 +144,7 @@ export default async function proxy(request: NextRequest) {
     return response;
   }
 
-  return handleI18nRouting(request);
+  return decoratePublicResponse(request, handleI18nRouting(request));
 }
 
 export const config = {

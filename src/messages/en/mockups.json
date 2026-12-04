@@ -1,0 +1,21 @@
+{
+  "sample": "Sample",
+  "card": "Card",
+  "pay": "Pay",
+  "payAmount": "Pay {amount}",
+  "paymentLink": "Payment link",
+  "invoice": "Invoice",
+  "total": "Total",
+  "scanToPay": "Scan to pay",
+  "paid": "Paid by card",
+  "deposit": "Deposit",
+  "walletLabel": "Business wallet",
+  "walletSign": "+",
+  "walletAmount": "232.80",
+  "walletCurrency": "USDC",
+  "netOfFees": "Sample · net of fees",
+  "recordTitle": "Payment record",
+  "recordApprovedValue": "$240.00",
+  "recordConvertedValue": "232.80 USDC",
+  "recordSettledValue": "Your wallet"
+}
