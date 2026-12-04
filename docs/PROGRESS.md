@@ -6,16 +6,19 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 
 ## Estado actual
 
-**Fases 0, 1 y 2 cerradas y fusionadas a `main`** (2026-12-04). Rama activa: `phase/03-site`.
+**Fases 0 a 9 cerradas y fusionadas a `main`** (2026-12-04, merge `6b9ca3b`). **Producción desplegada: https://walleflow.vercel.app** (EN) y `/es` (ES). Fase 10 en cierre: QA final independiente sobre la URL pública (`docs/QA_FINAL.md`) y entrega (`docs/HANDOFF.md`).
 
-Fases 3, 4 y 6 construidas (4 y 6 con commit local; la 3 revisada por la sesión principal con capturas a 390/1440 EN/ES, pendiente de commit junto con la 5). En curso, en paralelo y en la misma carpeta (cada subagente con su `NEXT_DIST_DIR` y puerto): integración de la Fase 5 (`.next-p5`/3500), Fase 7 SEO (`.next-p7`/3700) y archivos de CI/seguridad del repo (`.github/`). Después: Fase 8, auditoría de la 9 y Fase 10.
+Qué falta, y de quién depende:
+- **Del propietario** (detalle en `docs/HANDOFF.md`, sección 1): importar en Vercel las tres variables secretas (`SUPABASE_SECRET_KEY`, `CRON_SECRET`, `IP_HASH_SALT`; hay un archivo local listo, `.env.vercel-import`) y redesplegar; primer usuario del admin; ajustes de Supabase Auth; Turnstile; Resend; plan de Vercel; repo privado; decisiones de negocio; revisión legal; dominio.
+- **Sin las tres variables secretas** el formulario de producción no guarda leads y el latido responde 503. Todo lo demás del sitio público funciona.
 
 Infraestructura:
-- GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`.
-- Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, `ca-central-1`): 5 migraciones, RLS en todas las tablas, contenido sembrado, advisor de seguridad en 0.
-- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción. Dominio de producción: **https://walleflow.vercel.app** (también `walle-web-lac.vercel.app`). Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. **Faltan (las escribe el usuario)**: `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `IP_HASH_SALT`, y cuando existan `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`.
+- GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`. CI, CodeQL y Gitleaks en verde sobre `main`. Dependabot activo (PR abiertos de versiones mayores: ESLint 10 y TypeScript 7; no fusionar sin probar).
+- Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, `ca-central-1`): RLS en todas las tablas, contenido sembrado.
+- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción; los previews están protegidos con inicio de sesión de Vercel. Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. Opcionales cuando existan: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_VERCEL_INSIGHTS=1` (tras activar Web Analytics y Speed Insights en el panel de Vercel).
+- El conector de Vercel no puede modificar el Firewall (403) ni se usa la CLI local de Vercel (está en otra cuenta).
 
-Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan. El usuario autorizó terminar todas las fases y desplegar sin supervisión; notas para el handoff en `docs/plans/handoff-notas.md`.
+Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan. Las revisiones de seguridad y el QA final los hace un subagente que no escribió el código.
 
 ## Fases
 
@@ -55,23 +58,23 @@ Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, di
 - Pendiente visual menor (fase 8): héroes interiores algo cortos, mezcla de fondo crema↔verde a mitad de scroll, hueco tras el recorrido fijado
 
 ### Fase 4 · Contacto y leads
-- [ ] Formulario, Server Action, Turnstile, honeypot, rate limit
-- [ ] Correos Resend EN/ES
-- [ ] Canales alternativos
+- [x] Formulario (React Hook Form + zod), Server Action `submitLead`, Turnstile opcional, campo trampa, tiempo mínimo, límite de envíos atómico (IPv6 por /64)
+- [x] Correos Resend EN/ES (notificación interna y respuesta automática solo con Turnstile verificado, tope global de 30/h)
+- [x] Canales alternativos y botón flotante (apagado por defecto)
 
 ### Fase 5 · Consentimiento, medición y landings
-- [ ] Banner + Consent Mode v2 + GPC + modo EE. UU.
-- [ ] Capa de eventos, `/api/track`, CAPI, atribución
-- [ ] CSP por integraciones
-- [ ] `/lp/[slug]`
+- [x] Banner + Consent Mode v2 + GPC + modo EE. UU. (D-080–D-095)
+- [x] Capa de eventos, `/api/track` (ligado a cookie firmada), CAPI, atribución
+- [x] CSP por integraciones
+- [x] `/lp/[slug]`
 
 ### Fase 6 · Panel administrativo
-- [ ] Login + MFA + invitaciones + roles
-- [ ] Módulos de `docs/04`
-- [ ] Draft Mode + revalidación
+- [x] Login + MFA (TOTP, `aal2`) + invitaciones + roles
+- [x] 14 módulos de `docs/04`
+- [x] Draft Mode + revalidación por etiquetas
 
 ### Fase 7 · SEO
-- [ ] Metadatos, hreflang, sitemap, robots, JSON-LD, OG, llms.txt, security.txt, redirecciones
+- [x] Metadatos, hreflang, sitemap, robots, JSON-LD, imágenes OG, `llms.txt`, `security.txt`, redirecciones (D-100–D-110)
 
 ### Fase 8 · Rendimiento, accesibilidad y responsive
 - [x] Lighthouse, capturas 8 anchos, axe, teclado, `npm run links` (2026-12-04, sin commit; decisiones D-150–D-164)
@@ -96,11 +99,15 @@ Mediciones (build de producción local `next start`, carga de la máquina ~7 %, 
 
 Corregido: cartera en `0.00` (D-151), fundido de fondo (D-152), hueco tras el recorrido (D-153), rastro teal (D-154), composición del hero del Home (D-155), cabeceras interiores (D-156), borde izquierdo en móvil (D-157), «¿Por / qué» (D-158), recorrido sin JS (D-159), zod global (D-160), foco del panel de preferencias (D-161), 404 (D-162), textos (D-163), CTA del menú móvil (D-164).
 
-Pendiente: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por encima del indicador de 200 ms aunque el rendimiento es ≥ 95; el H1 del Home en inglés a 360–430 px sigue en cuatro líneas (D-158); el lead del hero del Home no lleva `*` (D-163); re-sembrar en Supabase los textos corregidos de `home.solutions` si la copia publicada coincide con los defaults.
+Cerrado después (commit `96709f3`): marca `*` de nota al pie en las afirmaciones de tiempo de liquidación del hero del Home, héroes interiores y paneles de soluciones (D-171); texto publicado de `home.solutions` actualizado en Supabase (EN y ES, filas no editadas por el equipo).
+
+Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por encima del indicador de 200 ms aunque el rendimiento es ≥ 95; el H1 del Home en inglés a 360–430 px sigue en cuatro líneas (D-158).
 
 ### Fase 9 · Endurecimiento y auditoría
-- [ ] CSP aplicada, firewall, Auth, Dependabot, CodeQL, gitleaks
-- [ ] `docs/SECURITY_AUDIT.md` (subagente independiente)
+- [x] CSP aplicada con nonce por petición (D-130–D-135), Dependabot, CodeQL, Gitleaks, CI
+- [x] `docs/SECURITY_AUDIT.md` (subagente independiente, dos pasadas): sin hallazgos críticos; el único alto abierto es de decisión del propietario (SA-001, repositorio público). Abiertos de panel: SA-002 (registro público en Supabase Auth), SA-013 (protección de `main`), SA-027 (contraseñas filtradas)
+- [x] CodeQL (primera ejecución en `main`): 7 alertas; 5 corregidas (regex de `ensure-local-secrets`, lecturas con comprobación previa en dos scripts, limpieza de etiquetas en JSON-LD) y 2 descartadas con justificación (regex de una prueba; selección de método de verificación en `completeEmailLink`)
+- [ ] Reglas del Firewall de Vercel (el conector no tiene permiso; las rutas de escaneo ya se responden con 404 desde `src/proxy.ts`, D-172)
 
 ### Fase 10 · Despliegue
 - [ ] Vercel (plan confirmado), variables, cron, producción pública

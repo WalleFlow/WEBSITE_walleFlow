@@ -14,9 +14,18 @@ Documento para el equipo de Walle. Explica qué quedó construido, qué falta ha
 
 ## 1. Paso a paso de su parte (en este orden)
 
-### 1.1 Variables secretas en Vercel (10 minutos) — sin esto el formulario no guarda leads
+### 1.1 Variables secretas en Vercel (5 minutos) — sin esto el formulario no guarda leads
 
-Vercel → proyecto `walle-web` → **Settings → Environment Variables**. Cree estas tres variables para **Production** y **Preview**, copiando el valor que ya tiene en su archivo local `.env.local` (no las pegue en ningún chat):
+Las tres variables ya existen en su archivo local `.env.local`. Para no copiarlas a mano hay un archivo listo para importar, `.env.vercel-import`, en la carpeta del proyecto (no se sube a GitHub). Si no existe, créelo con:
+
+```powershell
+node scripts/vercel-env-file.mjs
+```
+
+1. Vercel → proyecto `walle-web` → **Settings → Environment Variables**.
+2. Botón **Import .env** (o arrastre el archivo `.env.vercel-import` sobre el formulario). Marque **Production** y **Preview**, tipo **Sensitive**, y guarde.
+3. **Borre** el archivo `.env.vercel-import` de su equipo.
+4. **Deployments → último despliegue de producción → Redeploy**.
 
 | Variable | Para qué sirve |
 |---|---|
@@ -24,7 +33,7 @@ Vercel → proyecto `walle-web` → **Settings → Environment Variables**. Cree
 | `CRON_SECRET` | Autoriza el latido diario (`/api/cron/heartbeat`) que evita que Supabase pause el proyecto. |
 | `IP_HASH_SALT` | Anonimiza IP y correo en el límite de envíos del formulario y firma el control anti-bots. |
 
-Después: **Deployments → último despliegue de producción → Redeploy**. Compruebe en Admin → Sistema que Supabase aparece "configurado" y, al día siguiente, que hay un latido registrado.
+No pegue estos valores en ningún chat. Compruebe después en Admin → Sistema que Supabase aparece "configurado" y, al día siguiente, que hay un latido registrado.
 
 ### 1.2 Primer usuario del panel (5 minutos)
 
@@ -59,15 +68,21 @@ Cree un widget en Cloudflare Turnstile con los hostnames `walleflow.vercel.app` 
 
 Hasta entonces los leads **sí se guardan** y se ven en Admin → Leads, pero no sale ningún correo (ni la notificación interna ni la respuesta automática).
 
-### 1.6 Cuentas y plan
+### 1.6 Panel de Vercel: analítica y firewall
+
+1. **Analytics → Enable** (Web Analytics) y **Speed Insights → Enable**. Son sin cookies y de primera parte; revise si su plan los incluye antes de activarlos. Después cree la variable `NEXT_PUBLIC_VERCEL_INSIGHTS` con valor `1` (Production) y redespliegue: el sitio solo carga esos scripts con esa variable, para no dar errores mientras estén apagados.
+2. **Firewall → Rules**: una regla de límite de tasa para `/api/` y `/admin/` (por ejemplo, 60 peticiones por minuto por IP) y dejar activa la protección contra bots. Las rutas típicas de escaneo (`/wp-admin`, `/.git`, `/phpmyadmin`…) ya se responden con 404 desde el propio sitio.
+
+### 1.7 Cuentas y plan
 
 - Activar MFA en las cuentas de GitHub, Vercel, Supabase, Cloudflare y Resend.
 - **Vercel Pro**: el plan Hobby es solo para uso personal no comercial. El proyecto se creó sin cambiar de plan; confírmelo o cámbielo ustedes.
-- Volver **privado** el repositorio de GitHub cuando terminen de contratar (hoy es público y `docs/` contiene información interna del negocio).
+- Volver **privado** el repositorio de GitHub cuando terminen de contratar (hoy es público y `docs/` contiene información interna del negocio). Es el único hallazgo de severidad alta que queda abierto en la auditoría (SA-001).
+- GitHub: la rama `main` queda protegida (cambios por pull request con CI, análisis de secretos y CodeQL en verde; sin `force-push`). Hay dos pull requests automáticos de Dependabot con versiones mayores (ESLint 10 y TypeScript 7): no los fusionen sin probar; pídanle a Claude Code que los revise.
 - Supabase: pasar a Pro cuando entren leads reales (copias diarias y sin pausas).
 - Crear en Google Workspace los alias `hello@`, `privacy@` y `security@walleflow.com` (el sitio ya los muestra).
 
-### 1.7 Decisiones de negocio pendientes
+### 1.8 Decisiones de negocio pendientes
 
 Todas se cambian desde el panel, sin código:
 
@@ -83,11 +98,11 @@ Todas se cambian desde el panel, sin código:
 | IDs de medición (GA4, GTM, Meta, TikTok, LinkedIn, Clarity) | Admin → Medición y pixels |
 | Botón flotante de contacto (hoy apagado) | Admin → Configuración |
 
-### 1.8 Revisión legal
+### 1.9 Revisión legal
 
 Los cinco documentos (Términos, Privacidad, Cookies, Uso aceptable, Divulgaciones) están publicados como versión 1.0 en inglés y español. **Deben ser revisados por un abogado de EE. UU.** Puntos concretos para esa revisión en la sección 6. Consulte también si conviene registrar "Walle" como nombre ficticio en Sunbiz.
 
-### 1.9 Dominio `walleflow.com` (al final)
+### 1.10 Dominio `walleflow.com` (al final)
 
 Ver sección 7.
 
@@ -100,7 +115,8 @@ Ver sección 7.
 - **Panel administrativo** con segundo factor obligatorio y 14 módulos (sección 3).
 - **Consentimiento de cookies, medición y landings de campaña** (`/lp/...`): nada de terceros se carga sin consentimiento.
 - **SEO técnico**: metadatos por página, sitemap, robots, datos estructurados, imágenes para redes.
-- **Seguridad**: RLS en todas las tablas, cabeceras, CI, análisis de dependencias y de secretos, auditoría en `docs/SECURITY_AUDIT.md`.
+- **Seguridad**: RLS en todas las tablas, política de seguridad de contenido (CSP) estricta con nonce por petición, cabeceras, CI, análisis de código, de dependencias y de secretos, auditoría independiente en `docs/SECURITY_AUDIT.md`.
+- **Comprobación final** independiente sobre la URL pública: `docs/QA_FINAL.md`.
 
 El sitio público nunca depende de la base de datos para mostrarse: si Supabase no responde, usa una copia del contenido incluida en el código.
 
@@ -196,6 +212,9 @@ Puede pedirle estos pasos a Claude Code con el "Prompt 4" del `README.md`.
 - **Subidas de imágenes interrumpidas**: el latido diario borra los archivos huérfanos de más de 24 h.
 - **Respuesta automática al visitante**: solo se envía con Turnstile configurado y con un tope global de 30 por hora.
 - **Página 404**: responde con el código 404 correcto, pero su contenido aparece al cargar el JavaScript.
+- **Añadir un pixel o script de un proveedor nuevo** (uno que no esté en Admin → Medición) requiere código: hay que autorizar sus dominios en la política de seguridad de contenido (`src/lib/security/csp.ts`). Los proveedores ya previstos se autorizan solos al escribir su ID en el panel.
+- **Válvula de emergencia de la CSP**: si un cambio futuro hiciera que el navegador bloquee algo legítimo, la variable `CSP_REPORT_ONLY=1` en Vercel (y redesplegar) pasa la política a modo de solo informe mientras se corrige. Quítela después.
+- **Rendimiento**: en móvil, Contacto y How it works superan por poco el indicador de 200 ms de bloqueo (TBT) aunque su puntuación de Lighthouse es ≥ 95.
 - **Filas de auditoría de las pruebas**: el registro es solo de inserción, así que las de las pruebas automáticas permanecen.
 - Detalles visuales menores anotados en `docs/PROGRESS.md`.
 

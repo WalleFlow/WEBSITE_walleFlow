@@ -30,7 +30,7 @@ export function CookieTable({ table }: { table: CookieTableData }) {
           {table.rows.map((row) => (
             <tr key={row.key} className="border-b border-hairline align-top">
               <th scope="row" className="py-4 pr-4 font-bold text-fg-strong">
-                <code className="whitespace-nowrap">{row.name}</code>
+                <code className="font-sans whitespace-nowrap">{row.name}</code>
               </th>
               <td className="py-4 pr-4">{row.provider}</td>
               <td className="py-4 pr-4">{row.purpose}</td>

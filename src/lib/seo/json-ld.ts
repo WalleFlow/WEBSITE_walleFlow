@@ -125,8 +125,14 @@ export function breadcrumbJsonLd(crumbs: readonly Crumb[]): JsonLdNode {
  * code marks are dropped, raw HTML is removed. Same words the visitor reads.
  */
 export function markdownToPlainText(markdown: string): string {
-  return markdown
-    .replace(/<[^>]*>/g, '')
+  // Strip tags until nothing changes, so nested fragments ("<scr<b>ipt>") cannot rebuild a tag.
+  let text = markdown;
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, '');
+  } while (text !== previous);
+  return text
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/^[ \t]{0,3}(#{1,6}|>|[-*+]|\d+[.)])\s+/gm, '')

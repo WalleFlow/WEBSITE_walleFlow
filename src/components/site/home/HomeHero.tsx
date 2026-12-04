@@ -40,7 +40,12 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
             <h1
               id="home-title"
               className="display-fit text-display text-fg-strong"
-              style={{ '--fit-chars': longestLine(hero.title) } as React.CSSProperties}
+              style={
+                {
+                  '--fit-chars': longestLine(hero.title),
+                  '--fit-first': (hero.title.split('\n')[0] ?? '').length,
+                } as React.CSSProperties
+              }
             >
               <Lines text={hero.title} />
             </h1>

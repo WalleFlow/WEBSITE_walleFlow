@@ -2,19 +2,32 @@
 // are missing or empty. Never prints any value: it only reports variable names.
 // Usage: node scripts/ensure-local-secrets.mjs
 import { randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
+/** Reads a file, or returns '' when it does not exist (no separate existence check). */
+function readOrEmpty(path) {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch (error) {
+    if (error && error.code === 'ENOENT') return '';
+    throw error;
+  }
+}
 
 const envPath = fileURLToPath(new URL('../.env.local', import.meta.url));
 const targets = ['CRON_SECRET', 'IP_HASH_SALT'];
 
-const original = existsSync(envPath) ? readFileSync(envPath, 'utf8') : '';
+const original = readOrEmpty(envPath);
 const eol = original.includes('\r\n') ? '\r\n' : '\n';
 const lines = original.length > 0 ? original.split(/\r?\n/) : [];
 const filled = [];
 
 for (const name of targets) {
-  const index = lines.findIndex((line) => new RegExp(`^\s*${name}\s*=`).test(line));
+  const index = lines.findIndex((line) => {
+    const eq = line.indexOf('=');
+    return eq !== -1 && line.slice(0, eq).trim() === name;
+  });
   const value = randomBytes(32).toString('base64url');
   if (index === -1) {
     // Keep the file ending clean: insert before a trailing empty line.

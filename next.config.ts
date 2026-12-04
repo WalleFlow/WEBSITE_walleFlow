@@ -42,7 +42,6 @@ const permissionsPolicy = [
   'accelerometer',
   'autoplay',
   'bluetooth',
-  'browsing-topics',
   'camera',
   'display-capture',
   'geolocation',
