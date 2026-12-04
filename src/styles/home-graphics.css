@@ -1,1 +1,1425 @@
-/* home-graphics: see docs/02-diseno.md, "Revision v2". */
+/*
+ * home-graphics: the race (wait), the three ways to get paid, the custody flow diagram and the
+ * vertical panels (docs/02-diseno.md, "Revisión v2"). Base styles are always the final, complete
+ * state: the keyframes only run inside a [data-scene] with motion allowed (motion.css pauses them
+ * off screen and removes them with reduced motion). Only transform, opacity and
+ * stroke-dashoffset are animated.
+ */
+
+/* ------------------------------------------------------------------------------------------------
+ * The race (WaitRace)
+ * ---------------------------------------------------------------------------------------------- */
+
+.wait-race {
+  --race-period: 10s;
+}
+
+/* A lane: start dot, track, day cells, the drop and the end cap. Its width is the query
+   container, so the drop travels in cqw without measuring anything. */
+.race-lane {
+  container-type: inline-size;
+  position: relative;
+  height: 76px;
+  margin-top: 18px;
+  /* Track from the start dot (x = 6px) to the centre of the end cap (x = 100% - 22px). */
+  --race-y: 22px;
+}
+
+.race-track,
+.race-fill {
+  position: absolute;
+  top: calc(var(--race-y) - 1px);
+  left: 6px;
+  right: 22px;
+  height: 2px;
+  border-radius: 9999px;
+}
+
+.race-track {
+  background-color: var(--hairline);
+}
+
+.race-fill {
+  transform-origin: left center;
+}
+
+.race-start {
+  position: absolute;
+  top: calc(var(--race-y) - 5px);
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in oklab, var(--color-forest) 45%, transparent);
+  background-color: var(--color-cream);
+}
+
+/* Five day cells, evenly spaced along the track (illustrative, no scale). */
+.race-cell {
+  --race-x: calc(6px + (100cqw - 28px) * var(--cell) / 6);
+  position: absolute;
+  top: calc(var(--race-y) - 12px);
+  left: calc(var(--race-x) - 12px);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid color-mix(in oklab, var(--color-forest) 30%, transparent);
+  background-color: var(--color-cream);
+}
+
+.race-tick {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+.race-drop {
+  top: var(--race-y);
+  left: 6px;
+  opacity: 0;
+  --race-run: calc(100cqw - 28px);
+}
+
+.race-cap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.race-cap-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border-width: 1.5px;
+  border-style: solid;
+}
+
+.race-cap-label {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}
+
+.race-flash {
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 2px var(--color-gold),
+    0 0 28px -4px var(--color-gold);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wait-race [data-race-lane='slow'] [data-race-drop] {
+    animation: race-slow-drop var(--race-period) var(--ease-ios) infinite both;
+  }
+
+  .wait-race [data-race-lane='slow'] [data-race-fill] {
+    animation: race-slow-fill var(--race-period) var(--ease-ios) infinite both;
+  }
+
+  .wait-race [data-race-lane='slow'] [data-race-cap] {
+    animation: race-bank var(--race-period) var(--ease-ios) infinite both;
+  }
+
+  .wait-race [data-race-cell='1'] [data-race-tick] {
+    animation: race-tick-1 var(--race-period) linear infinite both;
+  }
+  .wait-race [data-race-cell='2'] [data-race-tick] {
+    animation: race-tick-2 var(--race-period) linear infinite both;
+  }
+  .wait-race [data-race-cell='3'] [data-race-tick] {
+    animation: race-tick-3 var(--race-period) linear infinite both;
+  }
+  .wait-race [data-race-cell='4'] [data-race-tick] {
+    animation: race-tick-4 var(--race-period) linear infinite both;
+  }
+  .wait-race [data-race-cell='5'] [data-race-tick] {
+    animation: race-tick-5 var(--race-period) linear infinite both;
+  }
+
+  .wait-race [data-race-lane='fast'] [data-race-drop] {
+    animation: race-fast-drop var(--race-period) linear infinite both;
+  }
+
+  .wait-race [data-race-lane='fast'] [data-race-fill] {
+    animation: race-fast-fill var(--race-period) linear infinite both;
+  }
+
+  .wait-race [data-race-lane='fast'] [data-race-flash] {
+    animation: race-flash var(--race-period) linear infinite both;
+  }
+}
+
+/* Traditional: hop, rest, hop… one cell every 12% of the loop, then the bank at 70%. */
+@keyframes race-slow-drop {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+  3%,
+  6% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  8% {
+    translate: calc(var(--race-run) * 0.5 / 6) -9px;
+  }
+  10%,
+  18% {
+    translate: calc(var(--race-run) * 1 / 6) 0;
+  }
+  20% {
+    translate: calc(var(--race-run) * 1.5 / 6) -9px;
+  }
+  22%,
+  30% {
+    translate: calc(var(--race-run) * 2 / 6) 0;
+  }
+  32% {
+    translate: calc(var(--race-run) * 2.5 / 6) -9px;
+  }
+  34%,
+  42% {
+    translate: calc(var(--race-run) * 3 / 6) 0;
+  }
+  44% {
+    translate: calc(var(--race-run) * 3.5 / 6) -9px;
+  }
+  46%,
+  54% {
+    translate: calc(var(--race-run) * 4 / 6) 0;
+  }
+  56% {
+    translate: calc(var(--race-run) * 4.5 / 6) -9px;
+  }
+  58%,
+  66% {
+    translate: calc(var(--race-run) * 5 / 6) 0;
+  }
+  68% {
+    translate: calc(var(--race-run) * 5.5 / 6) -9px;
+    opacity: 1;
+    scale: 1;
+  }
+  70% {
+    translate: var(--race-run) 0;
+    opacity: 1;
+    scale: 1;
+  }
+  73%,
+  100% {
+    translate: var(--race-run) 0;
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes race-slow-fill {
+  0%,
+  6% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  10%,
+  18% {
+    scale: calc(1 / 6) 1;
+  }
+  22%,
+  30% {
+    scale: calc(2 / 6) 1;
+  }
+  34%,
+  42% {
+    scale: calc(3 / 6) 1;
+  }
+  46%,
+  54% {
+    scale: calc(4 / 6) 1;
+  }
+  58%,
+  66% {
+    scale: calc(5 / 6) 1;
+  }
+  70%,
+  92% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  98% {
+    scale: 1 1;
+    opacity: 0;
+  }
+  100% {
+    scale: 0 1;
+    opacity: 0;
+  }
+}
+
+@keyframes race-bank {
+  0%,
+  69% {
+    scale: 1;
+  }
+  73% {
+    scale: 1.12;
+  }
+  78%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* A cell is ticked when the drop lands on it; every cell clears together before the next run. */
+@keyframes race-tick-1 {
+  0%,
+  9.9% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  12%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes race-tick-2 {
+  0%,
+  21.9% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  24%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes race-tick-3 {
+  0%,
+  33.9% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  36%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes race-tick-4 {
+  0%,
+  45.9% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  48%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes race-tick-5 {
+  0%,
+  57.9% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Walle: the drop runs the whole lane right after the start and the wallet flashes gold. */
+@keyframes race-fast-drop {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  3% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: var(--ease-ios);
+  }
+  6% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  11.5% {
+    opacity: 1;
+    translate: var(--race-run) 0;
+    scale: 1;
+  }
+  14%,
+  100% {
+    opacity: 0;
+    translate: var(--race-run) 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes race-fast-fill {
+  0%,
+  6% {
+    scale: 0 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  11.5%,
+  92% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  98% {
+    scale: 1 1;
+    opacity: 0;
+  }
+  100% {
+    scale: 0 1;
+    opacity: 0;
+  }
+}
+
+@keyframes race-flash {
+  0%,
+  11% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  13.5% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Three ways to get paid (WaysStage + Ways*Piece). Stacked on phones; list + stage from 1024px.
+ * ---------------------------------------------------------------------------------------------- */
+
+.ways {
+  --ways-cycle: 5.5s;
+}
+
+.ways-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 9vw, 80px);
+}
+
+.ways-stage {
+  display: grid;
+  place-items: center;
+  height: 288px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid color-mix(in oklab, var(--color-forest) 8%, transparent);
+  background-color: color-mix(in oklab, var(--color-forest) 5%, transparent);
+}
+
+/* Every piece is drawn on a fixed 272 × 224 artboard (no layout shift, legible at 360px). */
+.ways-art {
+  position: relative;
+  width: 272px;
+  height: 224px;
+}
+
+.ways-text {
+  position: relative;
+  margin-top: 28px;
+}
+
+.ways-title {
+  color: var(--fg-strong);
+}
+
+.ways-select,
+.ways-progress {
+  display: none;
+}
+
+.ways-ripple {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-teal);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ways-finger {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--color-ink) 35%, transparent);
+  opacity: 0;
+}
+
+[data-way='link'] .ways-ripple {
+  top: -18px;
+  left: -18px;
+}
+
+.ways-scan {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-teal);
+  box-shadow: 0 0 10px 1px color-mix(in oklab, var(--color-teal) 60%, transparent);
+  opacity: 0;
+}
+
+[data-ways-preview] {
+  transform-origin: top right;
+}
+
+@media (width >= 64rem) and (scripting: enabled) {
+  .ways-list {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: clamp(40px, 5vw, 96px);
+    row-gap: 0;
+  }
+
+  .ways-item {
+    display: contents;
+  }
+
+  .ways-piece {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 320ms var(--ease-ios),
+      visibility 0s linear 320ms;
+  }
+
+  .ways-item[data-active] .ways-piece {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 520ms var(--ease-ios) 120ms;
+  }
+
+  /* Only the active piece plays; it restarts from its first frame each time it is shown. */
+  .ways-item:not([data-active]) .ways-piece * {
+    animation: none !important;
+  }
+
+  .ways-stage {
+    height: 420px;
+  }
+
+  .ways-art {
+    scale: 1.3;
+  }
+
+  .ways-text {
+    grid-column: 1;
+    margin: 0;
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .ways-item:last-child .ways-text {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ways-title {
+    color: var(--fg-muted);
+    transition: color 300ms var(--ease-ios);
+  }
+
+  .ways-item[data-active] .ways-title,
+  .ways-text:hover .ways-title {
+    color: var(--fg-strong);
+  }
+
+  .ways-select {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .ways-progress {
+    display: block;
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ways-bar {
+    display: block;
+    height: 100%;
+    background-color: var(--color-forest);
+    transform-origin: left center;
+    scale: 0 1;
+  }
+
+  .ways-item[data-active] .ways-bar {
+    scale: 1 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ways[data-ways-auto] .ways-item[data-active] .ways-bar {
+      animation: ways-progress var(--ways-cycle) linear both;
+    }
+
+    .ways:is(:hover, :focus-within) .ways-bar {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@media (width >= 80rem) and (scripting: enabled) {
+  .ways-stage {
+    height: 500px;
+  }
+
+  .ways-art {
+    scale: 1.55;
+  }
+}
+
+@keyframes ways-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ways [data-ways-cursor] {
+    animation: ways-cursor var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-ways-pay] {
+    animation: ways-press var(--ways-cycle) linear infinite both;
+  }
+  .ways [data-ways-approved] {
+    animation: ways-approved var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-way='web'] [data-ways-ripple] {
+    animation: ways-ripple-web var(--ways-cycle) ease-out infinite both;
+  }
+
+  .ways [data-ways-msg='in'] {
+    animation: ways-msg-in var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-ways-msg='out'] {
+    animation: ways-msg-out var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-ways-preview] {
+    animation: ways-preview var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-ways-finger] {
+    animation: ways-finger var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-way='link'] [data-ways-ripple] {
+    animation: ways-ripple-link var(--ways-cycle) ease-out infinite both;
+  }
+
+  .ways [data-ways-phone] {
+    animation: ways-phone var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-ways-scan] {
+    animation: ways-scan var(--ways-cycle) ease-in-out infinite both;
+  }
+  .ways [data-ways-lock] {
+    animation: ways-lock var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+  .ways [data-ways-check] {
+    animation: ways-check var(--ways-cycle) var(--ease-ios) infinite both;
+  }
+}
+
+/* Web: the cursor travels to "Pay", presses it and the button confirms. */
+@keyframes ways-cursor {
+  0% {
+    translate: 36px 52px;
+    opacity: 0;
+    scale: 1;
+  }
+  8% {
+    translate: 36px 52px;
+    opacity: 1;
+  }
+  38% {
+    translate: 0 0;
+    scale: 1;
+  }
+  43% {
+    scale: 0.82;
+  }
+  49% {
+    scale: 1;
+  }
+  82% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+@keyframes ways-press {
+  0%,
+  41% {
+    scale: 1;
+  }
+  44% {
+    scale: 0.96;
+  }
+  49%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ways-approved {
+  0%,
+  46% {
+    opacity: 0;
+    scale: 0.94;
+  }
+  52%,
+  86% {
+    opacity: 1;
+    scale: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes ways-ripple-web {
+  0%,
+  43% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  45% {
+    opacity: 0.8;
+    scale: 0.4;
+  }
+  62%,
+  100% {
+    opacity: 0;
+    scale: 2;
+  }
+}
+
+/* Payment link: message in, link out, preview unfolds, tap. */
+@keyframes ways-msg-in {
+  0% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  8%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes ways-msg-out {
+  0%,
+  14% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  23%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes ways-preview {
+  0%,
+  30% {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 8px;
+  }
+  39% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  55% {
+    scale: 1;
+  }
+  58% {
+    scale: 0.97;
+  }
+  62%,
+  88% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ways-finger {
+  0%,
+  46% {
+    opacity: 0;
+    scale: 1.3;
+  }
+  52% {
+    opacity: 1;
+    scale: 1;
+  }
+  57% {
+    opacity: 1;
+    scale: 0.8;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes ways-ripple-link {
+  0%,
+  56% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  58% {
+    opacity: 0.85;
+    scale: 0.4;
+  }
+  76%,
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+/* QR: the phone frames the code, a scan line sweeps it, the corners lock and a check confirms. */
+@keyframes ways-phone {
+  0% {
+    opacity: 0;
+    translate: 56px 16px;
+    rotate: 10deg;
+  }
+  16%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    translate: 40px 0;
+    rotate: 4deg;
+  }
+}
+
+@keyframes ways-scan {
+  0%,
+  18% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  20% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  36% {
+    translate: 0 62px;
+  }
+  52% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+@keyframes ways-lock {
+  0%,
+  53% {
+    opacity: 0;
+    scale: 1.12;
+  }
+  59%,
+  88% {
+    opacity: 1;
+    scale: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes ways-check {
+  0%,
+  57% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  64%,
+  88% {
+    opacity: 1;
+    scale: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Custody flow diagram (FlowDiagram): vertical on phones, horizontal from 768px.
+ * ---------------------------------------------------------------------------------------------- */
+
+.flow {
+  --flow-fg: var(--color-white);
+  --flow-muted: var(--color-sage);
+  --flow-line: color-mix(in oklab, var(--color-sage) 45%, transparent);
+  --flow-dash: color-mix(in oklab, var(--color-sage) 75%, transparent);
+  --flow-capsule: color-mix(in oklab, var(--color-forest) 86%, var(--color-white));
+  --flow-capsule-border: rgb(255 255 255 / 0.16);
+  --flow-capsule-shine: rgb(255 255 255 / 0.16);
+  --flow-mark: var(--color-white);
+  --flow-gap: 44px;
+  color: var(--flow-fg);
+}
+
+.flow[data-flow='on-cream'] {
+  --flow-fg: var(--color-ink);
+  --flow-muted: var(--color-muted);
+  --flow-line: color-mix(in oklab, var(--color-forest) 22%, transparent);
+  --flow-dash: color-mix(in oklab, var(--color-forest) 50%, transparent);
+  --flow-capsule: var(--color-white);
+  --flow-capsule-border: color-mix(in oklab, var(--color-forest) 12%, transparent);
+  --flow-capsule-shine: rgb(255 255 255 / 0.9);
+  --flow-mark: var(--color-forest);
+}
+
+.flow-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  grid-template-areas:
+    'card arm1'
+    'seg1 walle'
+    'partners arm2'
+    'seg2 .'
+    'wallet .';
+}
+
+/* The rail runs from the centre of the card to the centre of the wallet. */
+.flow-rail {
+  grid-area: 1 / 1 / 6 / 2;
+  position: relative;
+  pointer-events: none;
+}
+
+.flow-rail-svg {
+  position: absolute;
+  left: 40px;
+  width: 16px;
+  top: 30px;
+  height: calc(100% - 60px);
+  overflow: visible;
+}
+
+.flow-rail-h {
+  display: none;
+}
+
+.flow-line {
+  stroke: var(--flow-line);
+  stroke-width: 1.5;
+}
+
+.flow-dots,
+.flow-halo {
+  stroke-linecap: round;
+  stroke-dasharray: 0 var(--flow-gap);
+  stroke-dashoffset: 0;
+}
+
+.flow-dots {
+  stroke: var(--color-teal);
+  stroke-width: 7;
+}
+
+.flow-halo {
+  stroke: color-mix(in oklab, var(--color-teal) 28%, transparent);
+  stroke-width: 17;
+}
+
+.flow-instruction {
+  stroke: var(--flow-dash);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.flow-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+}
+
+.flow-object {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 60px;
+  border-radius: 10px;
+}
+
+.flow-card {
+  background: linear-gradient(135deg, var(--color-cream), var(--color-mist));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-forest) 12%, transparent),
+    0 12px 24px -16px rgb(0 0 0 / 0.45);
+}
+
+.flow-chip {
+  position: absolute;
+  top: 12px;
+  left: 11px;
+  width: 15px;
+  height: 11px;
+  border-radius: 3px;
+  background-color: var(--color-teal);
+}
+
+.flow-card-dots {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.flow-wallet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 11px 12px;
+  background-color: var(--color-forest-abyss);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 12px 24px -16px rgb(0 0 0 / 0.6);
+}
+
+.flow-wallet-line {
+  display: block;
+  width: 44px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: color-mix(in oklab, var(--color-sage) 45%, transparent);
+}
+
+.flow-caption {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--flow-fg);
+}
+
+.flow-stem {
+  display: none;
+}
+
+.flow-capsule {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 20px 10px 22px;
+  border-radius: 9999px;
+  border: 1px solid var(--flow-capsule-border);
+  background-color: var(--flow-capsule);
+  box-shadow:
+    inset 0 1px 0 var(--flow-capsule-shine),
+    0 14px 32px -18px rgb(0 0 0 / 0.5);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--flow-fg);
+  text-wrap: balance;
+}
+
+.flow-seg {
+  display: flex;
+  align-items: center;
+  min-height: 84px;
+  padding-left: 72px;
+}
+
+.flow-seg-label {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--flow-muted);
+  text-wrap: balance;
+}
+
+/* Dashed instruction lines (borders of empty boxes). */
+.flow-arm,
+.flow-dash {
+  border: 0 dashed var(--flow-dash);
+}
+
+.flow-arm-card {
+  align-self: stretch;
+  width: 50%;
+  margin-top: 30px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.flow-arm-partners {
+  align-self: start;
+  width: 50%;
+  height: 50%;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.flow-walle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flow-walle > .flow-dash {
+  flex: 1;
+  min-height: 10px;
+  width: 0;
+  border-left-width: 1.5px;
+}
+
+.flow-walle-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-block: 4px;
+  border-radius: 9999px;
+  border: 1.5px dashed var(--flow-dash);
+  color: var(--flow-mark);
+}
+
+.flow-walle-caption {
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+  color: var(--flow-muted);
+  white-space: nowrap;
+}
+
+.flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 28px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--flow-muted);
+}
+
+@media (width >= 48rem) {
+  .flow-grid {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr)
+      minmax(0, 1fr);
+    grid-template-areas:
+      'card seg1 partners seg2 wallet'
+      'arm1 walle arm2 . .';
+  }
+
+  .flow-rail {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .flow-rail-svg {
+    left: 10%;
+    width: 80%;
+    top: 22px;
+    height: 16px;
+  }
+
+  .flow-rail-h {
+    display: inline;
+  }
+
+  .flow-rail-v {
+    display: none;
+  }
+
+  .flow-node {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+
+  .flow-caption {
+    margin-top: 10px;
+  }
+
+  .flow-stem {
+    display: block;
+    flex: 1;
+    min-height: 18px;
+    margin-top: 8px;
+    border-left: 1.5px dashed var(--flow-dash);
+  }
+
+  .flow-node-partners {
+    padding-inline: 8px;
+  }
+
+  .flow-capsule {
+    justify-content: center;
+    padding-inline: 18px;
+    text-align: center;
+  }
+
+  .flow-seg {
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 0;
+    padding: 46px 8px 0;
+    text-align: center;
+  }
+
+  .flow-arm-card {
+    justify-self: end;
+    align-self: start;
+    height: 29.75px;
+    margin-top: 0;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 1.5px;
+    border-bottom-width: 1.5px;
+  }
+
+  .flow-arm-partners {
+    justify-self: start;
+    height: 29.75px;
+  }
+
+  .flow-walle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: 58px auto;
+    align-items: center;
+  }
+
+  .flow-walle > .flow-dash {
+    width: auto;
+    height: 0;
+    min-height: 0;
+    border-left-width: 0;
+    border-top-width: 1.5px;
+  }
+
+  .flow-walle > .flow-dash:first-child {
+    grid-area: 1 / 1;
+  }
+
+  .flow-walle > .flow-dash:last-child {
+    grid-area: 1 / 3;
+  }
+
+  .flow-walle-mark {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+
+  .flow-walle-caption {
+    grid-area: 2 / 1 / 3 / -1;
+    margin: 8px 0 0;
+  }
+
+  .flow-legend {
+    justify-content: center;
+    margin-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow .flow-dots,
+  .flow .flow-halo {
+    animation: flow-current 1.6s linear infinite;
+  }
+}
+
+@keyframes flow-current {
+  to {
+    stroke-dashoffset: calc(var(--flow-gap) * -1);
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Vertical panels (SolutionPanel + VerticalPanelArt + VerticalArtTilt)
+ * ---------------------------------------------------------------------------------------------- */
+
+/* Phones: the icons sit low on the right, behind the text, clear of the mockup on top. */
+.vertical-art-large {
+  position: absolute;
+  right: -36px;
+  bottom: -28px;
+  width: 200px;
+  height: 200px;
+}
+
+.vertical-art-small {
+  display: none;
+  position: absolute;
+}
+
+/* From 768px the mockup takes the right column: the icons frame it from behind. */
+@media (width >= 48rem) {
+  .vertical-art-large {
+    right: clamp(72px, 9vw, 150px);
+    bottom: -56px;
+    width: clamp(220px, 24vw, 300px);
+    height: clamp(220px, 24vw, 300px);
+  }
+
+  .vertical-art-small {
+    display: block;
+    right: 24px;
+    bottom: 24px;
+    width: 96px;
+    height: 96px;
+  }
+}
+
+[data-tilt-target],
+.vertical-art > svg {
+  transition: transform 600ms var(--ease-ios);
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] [data-tilt-target] {
+    transform: perspective(1000px) rotateX(calc(var(--tilt-ny, 0) * -8deg))
+      rotateY(calc(var(--tilt-nx, 0) * 8deg));
+  }
+
+  [data-tilt] .vertical-art > svg {
+    transform: translate(calc(var(--tilt-nx, 0) * -14px), calc(var(--tilt-ny, 0) * -14px));
+  }
+
+  [data-tilt][data-tilting] [data-tilt-target],
+  [data-tilt][data-tilting] .vertical-art > svg {
+    transition-duration: 180ms;
+  }
+}
