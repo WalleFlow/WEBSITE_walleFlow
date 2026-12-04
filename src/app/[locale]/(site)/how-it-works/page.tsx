@@ -6,6 +6,8 @@ import { FaqSection } from '@/components/site/home/FaqSection';
 import { MoneyTable } from '@/components/site/how/MoneyTable';
 import { OpenBook } from '@/components/site/how/OpenBook';
 import { StartSteps } from '@/components/site/how/StartSteps';
+import { FlowDiagram } from '@/components/site/graphics/FlowDiagram';
+import { LedgerRail } from '@/components/site/LedgerRail';
 import { PageHero } from '@/components/site/PageHero';
 import { bodyColumn, bodyColumnFlush, PageSection, riseStyle } from '@/components/site/PageSection';
 import { getFaqs, getPageContent, getSection } from '@/lib/content';
@@ -33,9 +35,19 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      {/* Graphic slot: the custody flow diagram (FlowDiagram) is wired here after the v2 merge, as
-          `graphic={...}` on PageHero. */}
       <PageHero title={how.hero.title} lead={how.hero.lead} tall />
+
+      {/* Where the money goes, right under the header: the same diagram as the Home custody section. */}
+      <div className="relative pb-[clamp(72px,10vw,128px)]">
+        <LedgerRail />
+        <div className="container-site">
+          <div className="grid-site">
+            <div data-rise="" className="col-span-4 ledger-pad md:col-span-11 md:col-start-2">
+              <FlowDiagram tone="on-forest" />
+            </div>
+          </div>
+        </div>
+      </div>
 
       <PageSection titleId="how-sees-title" title={how.sees.title}>
         <div className={bodyColumnFlush}>

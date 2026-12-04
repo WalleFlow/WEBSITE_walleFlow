@@ -3,6 +3,7 @@ import type { SectionData } from '@/content/schema/sections';
 import { Button } from '../Button';
 import { contentHref } from '../contentLink';
 import { Drop } from '../Drop';
+import { WStrokes } from '../graphics/WStrokes';
 import { LedgerRail } from '../LedgerRail';
 import { Lines } from '../Lines';
 import { Magnetic } from '../Magnetic';
@@ -32,8 +33,9 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
       data-surface="forest"
       data-surface-base="forest"
       aria-labelledby="home-title"
-      className="relative"
+      className="relative isolate"
     >
+      <WStrokes tone="on-forest" align="right" drift />
       <LedgerRail lineClassName="bg-[linear-gradient(to_bottom,transparent_8%,var(--hairline)_42%)]" />
       <div className="container-site">
         <div className="grid-site min-h-svh content-center pt-[clamp(108px,14vh,144px)]">
