@@ -44,7 +44,7 @@ export function SolutionPanel({
       data-rise=""
       data-rise-from={offset}
       className={cn(
-        'col-span-4 md:col-span-10 lg:col-span-9',
+        'solution-panel col-span-4 md:col-span-10 lg:col-span-9',
         offset === 'left' ? 'md:col-start-2 lg:col-start-2' : 'md:col-start-3 lg:col-start-4',
       )}
     >
