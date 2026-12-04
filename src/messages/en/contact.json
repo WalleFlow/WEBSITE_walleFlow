@@ -59,7 +59,7 @@
   "email": {
     "autoReply": {
       "subject": "We received your request",
-      "greeting": "Hi {firstName},",
+      "greeting": "Hello,",
       "body": "thanks for your interest in Walle. We received your request and a member of our team will reply within one business day.",
       "more": "If you'd like to add anything, just reply to this email.",
       "signature": "— The Walle team",

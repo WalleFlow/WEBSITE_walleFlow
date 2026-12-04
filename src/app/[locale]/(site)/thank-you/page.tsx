@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Button } from '@/components/site/Button';
@@ -29,7 +30,11 @@ export default async function Page({ params }: PageProps) {
       <PageHero title={hero.title} lead={hero.body} node="filled">
         {href ? (
           <div className="mt-8">
-            <Button href={href} variant="tertiary">
+            <Button
+              href={href}
+              variant="tertiary"
+              {...ctaAttributes('see_how_it_works', 'thank_you')}
+            >
               {hero.link.label}
             </Button>
           </div>

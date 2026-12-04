@@ -5,7 +5,13 @@ import { decideAdminRedirect, isAdminPath } from '@/lib/auth/admin-routing';
 import { sessionCookieOptions } from '@/lib/auth/cookies';
 import { decideRootRedirect, LOCALE_COOKIE } from '@/lib/i18n/detect';
 import { routing } from '@/lib/i18n/routing';
-import { buildAdminCsp, buildCsp, CSP_HEADER, type CspOptions } from '@/lib/security/csp';
+import {
+  buildAdminCsp,
+  buildCsp,
+  cspHeaderName,
+  generateNonce,
+  type CspOptions,
+} from '@/lib/security/csp';
 import { getProxyTrackingSettings } from '@/lib/security/csp-settings';
 import { findRedirect } from '@/lib/seo/redirects';
 import { siteOrigin } from '@/lib/seo/site';
@@ -16,29 +22,50 @@ import { readPublicSupabaseEnv } from '@/lib/validation/env';
 
 const handleI18nRouting = createMiddleware(routing);
 
-function cspOptions(): CspOptions {
+/** Header the nonce is exposed under to Server Components (`headers().get(NONCE_HEADER)`). */
+const NONCE_HEADER = 'x-nonce';
+
+function cspOptions(nonce: string): CspOptions {
   return {
     dev: process.env.NODE_ENV !== 'production',
     supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? null,
     turnstile: Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()),
+    nonce,
   };
 }
 
 /**
- * Public pages (phase 5): the CSP built from the active integrations (Report-Only until phase 9)
- * and, in US opt-out mode only, the `walle_geo` session cookie with the visitor's country
+ * Puts the policy on the REQUEST (Next reads the nonce from the request's CSP header while
+ * rendering and stamps it on its own scripts; `x-nonce` serves our Server Components) and on the
+ * response. Request headers set here reach the render because every response that renders is
+ * created with `{ request }` (admin) or copies `request.headers` (next-intl's rewrite/next).
+ * Incoming values of these headers are always overwritten, so a client cannot choose the nonce.
+ */
+function applyCspToRequest(request: NextRequest, policy: string, nonce: string): string {
+  const name = cspHeaderName(process.env.CSP_REPORT_ONLY);
+  request.headers.delete('content-security-policy');
+  request.headers.delete('content-security-policy-report-only');
+  request.headers.set(name, policy);
+  request.headers.set(NONCE_HEADER, nonce);
+  return name;
+}
+
+/**
+ * Public pages: the enforced, nonce-based CSP built from the active integrations (phase 9,
+ * D-130) and, in US opt-out mode only, the `walle_geo` session cookie with the visitor's country
  * (`x-vercel-ip-country`), which the consent layer reads in the browser. Settings come from a
  * 60 s in-memory cache; the e2e override cookie is honoured only in test builds.
  */
-async function decoratePublicResponse(
-  request: NextRequest,
-  response: NextResponse,
-): Promise<NextResponse> {
+async function publicResponse(request: NextRequest): Promise<NextResponse> {
   let tracking = await getProxyTrackingSettings();
   if (testOverridesAllowed()) {
     tracking = applyTrackingOverride(tracking, request.cookies.get(TEST_OVERRIDE_COOKIE)?.value);
   }
-  response.headers.set(CSP_HEADER, buildCsp(tracking, cspOptions()));
+  const nonce = generateNonce();
+  const policy = buildCsp(tracking, cspOptions(nonce));
+  const headerName = applyCspToRequest(request, policy, nonce);
+  const response = handleI18nRouting(request);
+  response.headers.set(headerName, policy);
 
   const current = request.cookies.get(GEO_COOKIE)?.value;
   if (tracking.consentMode === 'us-opt-out') {
@@ -68,6 +95,10 @@ const adminHeaders: Record<string, string> = {
  * layout and every Server Action / Route Handler verify again with `requireStaff`.
  */
 async function adminProxy(request: NextRequest): Promise<NextResponse> {
+  // Stricter policy in the admin: no third party except Supabase and Turnstile.
+  const nonce = generateNonce();
+  const policy = buildAdminCsp(cspOptions(nonce));
+  const headerName = applyCspToRequest(request, policy, nonce);
   let response = NextResponse.next({ request });
   const cookieHeaders: Record<string, string> = {};
   let userId: string | null = null;
@@ -112,8 +143,7 @@ async function adminProxy(request: NextRequest): Promise<NextResponse> {
   for (const [key, value] of Object.entries({ ...adminHeaders, ...cookieHeaders })) {
     response.headers.set(key, value);
   }
-  // Stricter policy in the admin: no third party except Supabase and Turnstile.
-  response.headers.set(CSP_HEADER, buildAdminCsp(cspOptions()));
+  response.headers.set(headerName, policy);
   return response;
 }
 
@@ -144,12 +174,15 @@ export default async function proxy(request: NextRequest) {
     return response;
   }
 
-  return decoratePublicResponse(request, handleI18nRouting(request));
+  return publicResponse(request);
 }
 
 export const config = {
-  // Skip /api, Next internals, Vercel internals, special routes and any file with an extension.
+  // Skip /api, Next internals, Vercel internals, special routes and any file with an extension
+  // (those get the static `default-src 'none'` policy from next.config.ts).
   // /admin goes through the proxy (session refresh + redirect) but never through next-intl.
+  // Router prefetches are NOT skipped (unlike the generic Next CSP guide): next-intl must rewrite
+  // them to the internal [locale] path, and generating a nonce costs microseconds.
   matcher: [
     '/((?!api(?:/|$)|_next|_vercel|[.]well-known|sitemap[.]xml|robots[.]txt|manifest[.]webmanifest|llms[.]txt|.*[.].*).*)',
   ],

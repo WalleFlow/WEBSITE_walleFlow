@@ -3,6 +3,7 @@
 import { CalendarDays, Mail, MessageCircle, MessagesSquare, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { ctaAttributes } from '@/lib/tracking/cta';
 
 interface FloatingContactItem {
   key: string;
@@ -78,6 +79,7 @@ export function FloatingContactMenu({ items, openLabel, closeLabel }: FloatingCo
         type="button"
         aria-expanded={open}
         aria-controls={listId}
+        {...ctaAttributes('floating_contact', 'floating')}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
         className={cn(

@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import type { ContentLocale } from '@/content/schema/common';
 import { activeIds, type ActiveIds, type IntegrationKey, type TrackingSettings } from './config';
+import { LEAD_EVENT_COOKIE } from '@/lib/security/lead-event-proof';
 import { ATTR_COOKIE } from './attribution';
 import { CONSENT_COOKIE, GEO_COOKIE } from './consent';
 
@@ -61,7 +62,7 @@ const integrationOrder: IntegrationKey[] = [
   'clarity',
 ];
 
-type RowKey = 'consent' | 'locale' | 'geo' | 'attribution' | 'admin' | IntegrationKey;
+type RowKey = 'consent' | 'locale' | 'geo' | 'attribution' | 'admin' | 'leadEvent' | IntegrationKey;
 
 export interface CookieCatalog {
   caption: string;
@@ -92,6 +93,8 @@ export function buildCookieTable(
     ...(options.usMode ? [first('geo', GEO_COOKIE, 'necessary')] : []),
     first('attribution', ATTR_COOKIE, 'analytics'),
     first('admin', 'sb-…-auth-token', 'necessary'),
+    // Server-side conversions (Meta / TikTok) need the browser binding of SA-010.
+    ...(ids.metaPixel || ids.tiktok ? [first('leadEvent', LEAD_EVENT_COOKIE, 'marketing')] : []),
   ];
 
   for (const key of integrationOrder) {
@@ -125,6 +128,7 @@ export async function getCookieTable(
     'geo',
     'attribution',
     'admin',
+    'leadEvent',
     ...integrationOrder,
   ];
   const catalog: CookieCatalog = {

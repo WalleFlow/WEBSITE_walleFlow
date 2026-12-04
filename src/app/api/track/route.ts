@@ -1,6 +1,8 @@
 import { supabaseRateLimitStore } from '@/app/actions/lead-store';
 import { getLegalDocument, getSettings } from '@/lib/content';
+import { rateLimitIdentity } from '@/lib/security/client-ip';
 import { saltedHash } from '@/lib/security/hash';
+import { verifyLeadEventProof } from '@/lib/security/lead-event-proof';
 import { consumeRateLimit, type RateLimitDecision } from '@/lib/security/rate-limit';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { consentVersionFrom } from '@/lib/tracking/consent';
@@ -23,9 +25,15 @@ async function rateLimit(ip: string, eventId: string): Promise<RateLimitDecision
   // Without storage or salt the limiter cannot run: fail open like the lead form (D-041).
   if (!db || !hashSalt) return { allowed: true, degraded: true };
   return consumeRateLimit(supabaseRateLimitStore(db), [
-    { key: `track:ip:${saltedHash(hashSalt, ip)}`, ...IP_RULE },
+    { key: `track:ip:${saltedHash(hashSalt, rateLimitIdentity(ip))}`, ...IP_RULE },
     { key: `track:event:${saltedHash(hashSalt, eventId)}`, ...EVENT_RULE },
   ]);
+}
+
+function verifyLeadProof(proof: string | undefined, eventId: string): boolean {
+  const hashSalt = salt();
+  // Without the secret no proof can be issued or checked: nothing is forwarded (fail closed).
+  return hashSalt ? verifyLeadEventProof(proof, hashSalt, eventId) : false;
 }
 
 async function findLead(eventId: string): Promise<TrackLead | null> {
@@ -61,6 +69,7 @@ export async function POST(request: Request): Promise<Response> {
     tracking: async () => (await getSettings()).tracking,
     consentVersion,
     rateLimit,
+    verifyLeadProof,
     findLead,
     env: {
       metaToken: process.env.META_CAPI_ACCESS_TOKEN?.trim() || undefined,

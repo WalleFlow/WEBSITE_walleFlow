@@ -5,8 +5,8 @@ import { requireStaff, type StaffContext } from './staff';
 
 /**
  * Guard for Server Components (layouts and pages). Redirects instead of throwing:
- * no session → login; aal1 → MFA; inactive → forced sign-out; wrong role → dashboard
- * with an "access denied" notice.
+ * no session → login; aal1 → MFA; inactive → login with `reason`, where the revoked session is
+ * cleared with a same-origin POST (SA-012); wrong role → dashboard with an "access denied" notice.
  */
 export async function requireStaffPage(requirement: StaffRequirement = {}): Promise<StaffContext> {
   try {
@@ -20,10 +20,10 @@ export async function requireStaffPage(requirement: StaffRequirement = {}): Prom
       case 'mfa_required':
         return redirect('/admin/mfa');
       case 'inactive':
-        return redirect('/admin/auth/signout?reason=inactive');
+        return redirect('/admin/login?reason=inactive');
       case 'forbidden':
         if (requirement.role === 'admin') return redirect('/admin?acceso=denegado');
-        return redirect('/admin/auth/signout?reason=forbidden');
+        return redirect('/admin/login?reason=forbidden');
     }
   }
 }

@@ -67,6 +67,10 @@
         "purpose": "Mantiene la sesión del equipo en el área privada de administración. No se usa con los visitantes públicos.",
         "duration": "Hasta cerrar sesión (hasta 400 días)"
       },
+      "leadEvent": {
+        "purpose": "Solo con consentimiento de marketing, después de enviar un formulario: vincula el envío a este navegador para que la conversión solo se comunique a las herramientas publicitarias desde el dispositivo que lo envió. No contiene datos personales.",
+        "duration": "2 horas"
+      },
       "gtm": {
         "purpose": "Carga las etiquetas de medición que configura nuestro equipo. Las etiquetas que carga respetan sus opciones y pueden usar las cookies indicadas para cada herramienta.",
         "duration": "No usa cookies propias"

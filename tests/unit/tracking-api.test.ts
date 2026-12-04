@@ -10,10 +10,13 @@ vi.mock('@/lib/content', () => ({
 const { defaultSiteSettings } = await import('@/content/defaults/settings');
 const { serializeConsent } = await import('@/lib/tracking/consent');
 const { handleTrack } = await import('@/lib/tracking/track-handler');
+const { createLeadEventProof, verifyLeadEventProof } = await import(
+  '@/lib/security/lead-event-proof'
+);
+const { createLeadToken } = await import('@/lib/security/lead-token');
 const {
   buildMetaPayload,
   buildTikTokPayload,
-  googleUserData,
   sha256,
   META_ENDPOINT,
   TIKTOK_ENDPOINT,
@@ -25,6 +28,8 @@ type Deps = Parameters<typeof handleTrack>[1];
 const EVENT_ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
 const VERSION = '1.0/1.0';
 const NOW = Date.parse('2026-12-04T12:00:00Z');
+const SECRET = 'unit-test-secret-0123456789abcdef';
+const PROOF = createLeadEventProof(SECRET, EVENT_ID) ?? '';
 
 const tracking = {
   ...defaultSiteSettings.tracking,
@@ -51,6 +56,7 @@ function deps(overrides: Partial<Deps> = {}) {
     tracking: async () => tracking,
     consentVersion: async () => VERSION,
     rateLimit: vi.fn(async () => ({ allowed: true as const, degraded: false })),
+    verifyLeadProof: (proof, eventId) => verifyLeadEventProof(proof, SECRET, eventId),
     findLead: vi.fn(async () => lead),
     env: { metaToken: 'meta-token', tiktokToken: 'tiktok-token' },
     fetchImpl,
@@ -69,6 +75,8 @@ function request(
     gpc?: boolean;
     contentType?: string;
     version?: string;
+    /** `walle_lead` cookie; defaults to a valid proof for EVENT_ID, null = absent. */
+    proof?: string | null;
   } = {},
 ) {
   const consent = serializeConsent(
@@ -79,7 +87,11 @@ function request(
     host: 'walle.test',
     origin: options.origin ?? 'https://walle.test',
     'content-type': options.contentType ?? 'application/json',
-    cookie: `walle_consent=${consent}; _fbp=fb.1.1765000000000.123456`,
+    cookie: [
+      `walle_consent=${consent}`,
+      '_fbp=fb.1.1765000000000.123456',
+      ...(options.proof === null ? [] : [`walle_lead=${options.proof ?? PROOF}`]),
+    ].join('; '),
     'user-agent': 'Vitest',
     'x-real-ip': '203.0.113.7',
   };
@@ -168,17 +180,67 @@ describe('handleTrack consent and limits', () => {
     expect(old.fetchImpl).not.toHaveBeenCalled();
   });
 
-  it('without tokens nothing leaves the server, but hashed user data is returned for Ads', async () => {
+  it('without tokens nothing leaves the server and nothing about the lead is returned', async () => {
     const { deps: d, fetchImpl } = deps({ env: {} });
     const response = await handleTrack(request(valid), d);
     expect(response.status).toBe(200);
     expect(fetchImpl).not.toHaveBeenCalled();
-    const body = (await response.json()) as {
-      forwarded: number;
-      user_data: Record<string, string>;
-    };
-    expect(body.forwarded).toBe(0);
-    expect(body.user_data.sha256_email_address).toBe(sha256('ana@example.com'));
+    const text = await response.text();
+    expect(JSON.parse(text)).toEqual({ ok: true, forwarded: 0 });
+    expect(text).not.toContain('user_data');
+    expect(text).not.toContain(sha256('ana@example.com'));
+  });
+});
+
+describe('handleTrack browser binding (SA-010)', () => {
+  it('without the walle_lead cookie nothing is forwarded nor consumed', async () => {
+    const { deps: d, fetchImpl } = deps();
+    const response = await handleTrack(request(valid, { proof: null }), d);
+    expect(response.status).toBe(202);
+    expect(await response.json()).toEqual({ ok: true, forwarded: 0 });
+    // The once-per-event limit is not touched, so the real browser can still forward later.
+    expect(d.rateLimit).not.toHaveBeenCalled();
+    expect(d.findLead).not.toHaveBeenCalled();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a proof for another event', createLeadEventProof(SECRET, '1b4e28ba-2fa1-41d2-883f-0016d3cca427')],
+    ['a proof signed with another key', createLeadEventProof('another-secret-0123456789', EVENT_ID)],
+    ['a tampered MAC', `${PROOF.slice(0, -1)}${PROOF.endsWith('A') ? 'B' : 'A'}`],
+    ['a min-time lead token (different context)', createLeadToken(SECRET)],
+    ['garbage', 'x'],
+  ])('rejects %s', async (_label, proof) => {
+    const { deps: d, fetchImpl } = deps();
+    const response = await handleTrack(request(valid, { proof: proof ?? 'x' }), d);
+    expect(response.status).toBe(202);
+    expect(d.rateLimit).not.toHaveBeenCalled();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('a successful forward never returns user data and expires the cookie', async () => {
+    const { deps: d } = deps();
+    const response = await handleTrack(request(valid), d);
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    expect(JSON.parse(text)).toEqual({ ok: true, forwarded: 2 });
+    expect(text).not.toContain('sha256');
+    const setCookie = response.headers.get('set-cookie') ?? '';
+    expect(setCookie).toContain('walle_lead=;');
+    expect(setCookie).toContain('Max-Age=0');
+    expect(setCookie).toContain('HttpOnly');
+    expect(response.headers.get('cache-control')).toBe('no-store');
+  });
+});
+
+describe('lead event proof', () => {
+  it('round-trips and is bound to the event id and the secret', () => {
+    expect(PROOF.startsWith(`${EVENT_ID}.`)).toBe(true);
+    expect(verifyLeadEventProof(PROOF, SECRET, EVENT_ID)).toBe(true);
+    expect(verifyLeadEventProof(PROOF, SECRET, EVENT_ID.toUpperCase())).toBe(true);
+    expect(verifyLeadEventProof(PROOF, 'other-secret-0123456789', EVENT_ID)).toBe(false);
+    expect(verifyLeadEventProof(undefined, SECRET, EVENT_ID)).toBe(false);
+    expect(createLeadEventProof(SECRET, 'not-a-uuid')).toBeNull();
   });
 });
 
@@ -268,7 +330,6 @@ describe('payload builders', () => {
   it('omit contact data when absent (no marketing consent path)', () => {
     expect(buildMetaPayload(base).data[0]?.user_data).toEqual({});
     expect(buildTikTokPayload(base, 'PIXEL').data[0]?.user).toEqual({});
-    expect(googleUserData(null, null)).toEqual({});
   });
 
   it('adds test_event_code only when configured', () => {

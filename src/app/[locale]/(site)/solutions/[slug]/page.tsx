@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -70,7 +71,9 @@ export default async function Page({ params }: PageProps) {
       >
         {cta ? (
           <div className="mt-[clamp(28px,4vh,40px)]">
-            <Button href={cta}>{home.primaryCta.label}</Button>
+            <Button href={cta} {...ctaAttributes('request_access', 'solution_hero')}>
+              {home.primaryCta.label}
+            </Button>
           </div>
         ) : null}
       </PageHero>

@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import { useTranslations } from 'next-intl';
 import { Button } from './Button';
 import { LangSwitch, type LangSwitchLabels } from './LangSwitch';
@@ -35,7 +36,12 @@ export function Nav() {
         <div className="ml-4 hidden lg:block">
           <LangSwitch labels={langLabels} />
         </div>
-        <Button href="/contact" size="md" className="ml-2 max-[379px]:px-4 lg:ml-3">
+        <Button
+          href="/contact"
+          size="md"
+          className="ml-2 max-[379px]:px-4 lg:ml-3"
+          {...ctaAttributes('request_access', 'nav')}
+        >
           {common('requestAccess')}
         </Button>
         <MobileMenu

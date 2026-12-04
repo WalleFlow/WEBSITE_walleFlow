@@ -17,7 +17,7 @@ export default async function PasswordPage() {
     ctx = await requireStaff({ aal: 'aal1' });
   } catch (error) {
     if (error instanceof StaffAuthError && (error.code === 'inactive' || error.code === 'forbidden')) {
-      redirect(`/admin/auth/signout?reason=${error.code}`);
+      redirect(`/admin/login?reason=${error.code}`);
     }
     redirect('/admin/login');
   }

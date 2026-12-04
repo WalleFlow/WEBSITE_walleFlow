@@ -43,13 +43,13 @@ Supabase → **Authentication**:
 1. **Sign In / Providers**: desactivar "Allow new users to sign up" (registro público).
 2. **URL Configuration**: Site URL = `https://walleflow.vercel.app`. Redirect URLs: `https://walleflow.vercel.app/admin/auth/callback`, `https://walleflow.vercel.app/admin/auth/confirm` y las mismas dos rutas con `http://localhost:3000`.
 3. **Emails → Templates**: en "Invite user" el enlace debe ser `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite`; en "Reset password", `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`.
-4. **Policies / Passwords**: longitud mínima 12 y protección contra contraseñas filtradas.
+4. **Policies / Passwords**: longitud mínima 12 y activar la protección contra contraseñas filtradas (hoy es el único aviso abierto del asesor de seguridad de Supabase).
 5. **Multi-Factor**: mantener TOTP activo.
 6. Cuando exista Resend (1.5): SMTP propio para que los correos de acceso salgan del dominio de Walle. Cuando exista Turnstile (1.4): activar CAPTCHA con Turnstile.
 
 ### 1.4 Cloudflare Turnstile (anti-spam del formulario)
 
-Cree un widget en Cloudflare Turnstile con los hostnames `walleflow.vercel.app` y `localhost` (después, `walleflow.com` y `www.walleflow.com`). Escriba en Vercel `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` y redespliegue. Mientras no existan, el formulario se protege con campo trampa, tiempo mínimo y límite de envíos.
+Cree un widget en Cloudflare Turnstile con los hostnames `walleflow.vercel.app` y `localhost` (después, `walleflow.com` y `www.walleflow.com`). Escriba en Vercel `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` y redespliegue. Mientras no existan, el formulario se protege con campo trampa, tiempo mínimo y límite de envíos, y **no se envía la respuesta automática al visitante** (medida contra el abuso del correo): el lead se guarda y el equipo recibe su notificación.
 
 ### 1.5 Correo (Resend)
 
@@ -192,8 +192,9 @@ Puede pedirle estos pasos a Claude Code con el "Prompt 4" del `README.md`.
 
 ## 8. Limitaciones conocidas
 
-- **Artículos programados**: se guardan con fecha futura, pero nada los publica solos; hay que publicarlos a mano. Tampoco existe todavía la sección pública de artículos.
-- **Subidas de imágenes interrumpidas** pueden dejar un archivo huérfano en Storage (sin efecto en el sitio).
+- **Artículos**: no existe todavía la sección pública de artículos (Insights). Los artículos programados pasan a publicados en la siguiente ejecución diaria del latido, no al minuto exacto.
+- **Subidas de imágenes interrumpidas**: el latido diario borra los archivos huérfanos de más de 24 h.
+- **Respuesta automática al visitante**: solo se envía con Turnstile configurado y con un tope global de 30 por hora.
 - **Página 404**: responde con el código 404 correcto, pero su contenido aparece al cargar el JavaScript.
 - **Filas de auditoría de las pruebas**: el registro es solo de inserción, así que las de las pruebas automáticas permanecen.
 - Detalles visuales menores anotados en `docs/PROGRESS.md`.

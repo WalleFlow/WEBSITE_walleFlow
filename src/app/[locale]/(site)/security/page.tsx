@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { PageJsonLd } from '@/components/seo/PageJsonLd';
@@ -73,7 +74,12 @@ export default async function Page({ params }: PageProps) {
                     extra:
                       href && item.link ? (
                         <div className="mt-4">
-                          <Button href={href} variant="tertiary" size="md">
+                          <Button
+                            href={href}
+                            variant="tertiary"
+                            size="md"
+                            {...ctaAttributes('acceptable_use', 'security')}
+                          >
                             {item.link.label}
                           </Button>
                         </div>

@@ -99,14 +99,6 @@ export function buildTikTokPayload(
   };
 }
 
-/** Hashed user data for Google's enhanced conversions (`gtag('set','user_data')`). */
-export function googleUserData(email: string | null | undefined, phone: string | null | undefined) {
-  const data: Record<string, string> = {};
-  if (email) data.sha256_email_address = sha256(normalizeEmail(email));
-  if (phone && phoneDigits(phone)) data.sha256_phone_number = sha256(phoneE164(phone));
-  return data;
-}
-
 type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
 
 export interface SendResult {

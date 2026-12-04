@@ -65,9 +65,20 @@ export const scriptUrls = {
   clarity: (id: string) => `https://www.clarity.ms/tag/${encodeURIComponent(id)}`,
 } as const;
 
+/**
+ * The page's CSP nonce (D-130). Browsers hide the attribute value but keep the `nonce` property.
+ * Loaders created here are already trusted through 'strict-dynamic'; the nonce is passed on so
+ * GTM can hand it to the Custom HTML tags it injects.
+ */
+function pageNonce(): string {
+  return document.querySelector<HTMLScriptElement>('script[nonce]')?.nonce ?? '';
+}
+
 function loadScript(src: string, id: string): void {
   if (document.getElementById(id)) return;
   const script = document.createElement('script');
+  const nonce = pageNonce();
+  if (nonce) script.nonce = nonce;
   script.id = id;
   script.async = true;
   script.src = src;

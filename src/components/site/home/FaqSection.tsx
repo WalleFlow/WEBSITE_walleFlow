@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { Faq } from '@/content/schema/faq';
 import type { SectionData } from '@/content/schema/sections';
 import type { AppLocale } from '@/lib/i18n/routing';
@@ -58,7 +59,12 @@ export function FaqSection({
             </h2>
             {all ? (
               <div className="mt-6">
-                <Button href={all} variant="tertiary" size="md">
+                <Button
+                  href={all}
+                  variant="tertiary"
+                  size="md"
+                  {...ctaAttributes('all_questions', 'faq')}
+                >
                   {faq.allLink.label}
                 </Button>
               </div>

@@ -8,10 +8,20 @@ import { sendEmail } from '@/lib/email/send';
 import { getPathname } from '@/lib/i18n/navigation';
 import { clientIpFrom } from '@/lib/security/client-ip';
 import { leadRateLimitKeys, saltedHash } from '@/lib/security/hash';
+import {
+  createLeadEventProof,
+  LEAD_EVENT_COOKIE,
+  LEAD_EVENT_MAX_AGE_S,
+} from '@/lib/security/lead-event-proof';
 import { checkLeadToken, createLeadToken } from '@/lib/security/lead-token';
-import { consumeRateLimit, LEAD_RATE_LIMITS } from '@/lib/security/rate-limit';
+import {
+  AUTO_REPLY_RATE_LIMIT,
+  consumeRateLimit,
+  LEAD_RATE_LIMITS,
+} from '@/lib/security/rate-limit';
 import { TURNSTILE_LEAD_ACTION, verifyTurnstile } from '@/lib/security/turnstile';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { CONSENT_COOKIE, parseConsent } from '@/lib/tracking/consent';
 import {
   fieldErrorKeys,
   leadEnvelopeSchema,
@@ -33,6 +43,11 @@ import { insertLead, leadRecipients, supabaseRateLimitStore, type LeadInsert } f
  *   origin → zod → honeypot → minimum time → Turnstile (if configured) → rate limit → insert.
  * Honeypot filled or too fast: answered as success without storing (no hints for bots).
  * Errors outward are generic; logs carry reasons and codes, never personal data.
+ *
+ * Auto-reply (SA-005): the visitor-facing email goes to whatever address was typed, so it is
+ * sent ONLY when Turnstile is configured and verified this submission, it contains no
+ * visitor-supplied text, and a global cap (AUTO_REPLY_RATE_LIMIT) bounds it per hour. Without
+ * Turnstile the lead is still stored and the internal notification still goes out (D-017).
  */
 
 const VERIFICATION: SubmitLeadResult = { status: 'error', error: 'verification' };
@@ -145,6 +160,7 @@ async function processLead(input: unknown): Promise<SubmitLeadResult> {
 
   // 5. Turnstile, only when both keys are configured (D-017).
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim();
+  let turnstileVerified = false;
   if (turnstileSecret && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()) {
     const allowedHostnames = [siteUrl()?.hostname, requestHost(h)?.split(':')[0]]
       .filter((host): host is string => Boolean(host))
@@ -161,6 +177,7 @@ async function processLead(input: unknown): Promise<SubmitLeadResult> {
       log('turnstile failed', { reason: turnstile.reason, codes: turnstile.codes?.join(',') ?? '' });
       return VERIFICATION;
     }
+    turnstileVerified = true;
   }
 
   const db = createAdminClient();
@@ -220,10 +237,52 @@ async function processLead(input: unknown): Promise<SubmitLeadResult> {
     return GENERIC;
   }
 
+  // Browser binding for the server-side conversion (SA-010): only with marketing consent and
+  // no GPC signal, since its sole use is forwarding the conversion to ad platforms.
+  const consent = parseConsent(jar.get(CONSENT_COOKIE)?.value);
+  const proof = createLeadEventProof(salt, meta.eventId);
+  if (proof && consent?.marketing && h.get('sec-gpc') !== '1') {
+    jar.set(LEAD_EVENT_COOKIE, proof, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: LEAD_EVENT_MAX_AGE_S,
+    });
+  }
+
   // Emails after the response: a failure never breaks the submission.
   const leadId = inserted.id;
-  after(() => sendLeadEmails(leadId, lead, meta.locale, meta.sourcePath, meta.landingSlug, attribution));
+  after(() =>
+    sendLeadEmails(leadId, lead, meta.locale, meta.sourcePath, meta.landingSlug, attribution, {
+      autoReply: turnstileVerified,
+    }),
+  );
   return SUCCESS;
+}
+
+/**
+ * Whether the auto-reply may go out now: Turnstile verified for this submission, and the global
+ * hourly cap not reached. The cap fails CLOSED (unlike the lead limit): skipping a courtesy
+ * email is harmless, relaying mail is not.
+ */
+async function autoReplyAllowed(turnstileVerified: boolean): Promise<boolean> {
+  if (!turnstileVerified) {
+    log('auto-reply skipped: Turnstile not configured or not verified');
+    return false;
+  }
+  const db = createAdminClient();
+  if (!db) return false;
+  const decision = await consumeRateLimit(supabaseRateLimitStore(db), [{ ...AUTO_REPLY_RATE_LIMIT }]);
+  if (!decision.allowed) {
+    log('auto-reply skipped: global hourly cap reached', { limit: AUTO_REPLY_RATE_LIMIT.limit });
+    return false;
+  }
+  if (decision.degraded) {
+    log('auto-reply skipped: cap store unavailable');
+    return false;
+  }
+  return true;
 }
 
 async function sendLeadEmails(
@@ -233,12 +292,14 @@ async function sendLeadEmails(
   sourcePath: string | undefined,
   landingSlug: string | undefined,
   attribution: Attribution,
+  options: { autoReply: boolean },
 ): Promise<void> {
   try {
     const db = createAdminClient();
-    const [settings, recipients] = await Promise.all([
+    const [settings, recipients, sendAutoReply] = await Promise.all([
       getSettings(),
       db ? leadRecipients(db) : Promise.resolve([]),
+      autoReplyAllowed(options.autoReply),
     ]);
     const base = siteUrl()?.origin ?? '';
 
@@ -252,12 +313,6 @@ async function sendLeadEmails(
       adminUrl: `${base}/admin/leads/${id}`,
       legalName: settings.legalName,
     });
-    const autoReply = leadAutoReplyEmail({
-      locale,
-      name: lead.name,
-      legalName: settings.legalName,
-      privacyUrl: `${base}${getPathname({ href: '/legal/privacy', locale })}`,
-    });
 
     await Promise.all([
       sendEmail({
@@ -267,13 +322,19 @@ async function sendLeadEmails(
         replyTo: lead.email,
         idempotencyKey: `lead-notification/${id}`,
       }),
-      sendEmail({
-        kind: 'lead_auto_reply',
-        to: [lead.email],
-        content: autoReply,
-        replyTo: settings.emails.general,
-        idempotencyKey: `lead-auto-reply/${id}`,
-      }),
+      sendAutoReply
+        ? sendEmail({
+            kind: 'lead_auto_reply',
+            to: [lead.email],
+            content: leadAutoReplyEmail({
+              locale,
+              legalName: settings.legalName,
+              privacyUrl: `${base}${getPathname({ href: '/legal/privacy', locale })}`,
+            }),
+            replyTo: settings.emails.general,
+            idempotencyKey: `lead-auto-reply/${id}`,
+          })
+        : Promise.resolve(),
     ]);
   } catch {
     console.error('[lead] emails failed', { leadId: id });

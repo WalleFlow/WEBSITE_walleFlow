@@ -10,6 +10,7 @@ import {
 } from './adapters';
 import { directIntegrations, type TrackingConfig } from './config';
 import { allows, DENIED, type ConsentChoice } from './consent';
+import { hashedUserData, takeLeadIdentifiers } from './enhanced';
 import {
   destinationCategory,
   mapEvent,
@@ -27,7 +28,8 @@ import {
  *   - in test mode (`settings.tracking.testMode`): prints `[walle:track]` lines with the
  *     event_id and destinations instead of sending anything.
  * `generate_lead` also goes to /api/track (Meta CAPI / TikTok Events API, same event_id) when
- * marketing is allowed.
+ * marketing is allowed. Google enhanced conversions use identifiers hashed here, in the browser,
+ * from what the visitor typed (`enhanced.ts`); the server never returns them (SA-010).
  */
 
 interface QueuedEvent {
@@ -124,6 +126,8 @@ function deliver(event: QueuedEvent): void {
   if (event.name === 'generate_lead' && !markLeadFired(event.eventId)) return;
   const calls = allowedCalls(event, config);
   const server = event.name === 'generate_lead' && state.choice.marketing && needsServer(config);
+  // Taken (and dropped) for every lead event, so the typed values never outlive their event.
+  const identifiers = event.name === 'generate_lead' ? takeLeadIdentifiers(event.eventId) : null;
 
   if (config.debug) {
     debugLog(event, calls, server ? 'server: /api/track (skipped in test mode)' : undefined);
@@ -131,16 +135,22 @@ function deliver(event: QueuedEvent): void {
   }
   if (calls.length === 0 && !server) return;
 
-  // Google Ads (direct or via GTM) waits briefly for the hashed user data (enhanced conversions).
-  const waitsForUserData = server && Boolean(config.ids.googleAds || config.ids.gtm);
+  // Google Ads (direct or via GTM) waits for the hashed user data (enhanced conversions), which
+  // is computed locally and only with marketing consent.
+  const waitsForUserData =
+    event.name === 'generate_lead' &&
+    state.choice.marketing &&
+    Boolean(config.ids.googleAds || config.ids.gtm) &&
+    identifiers !== null;
   const immediate = waitsForUserData
     ? calls.filter((call) => call.destination !== 'googleAds' && call.destination !== 'dataLayer')
     : calls;
   for (const call of immediate) send(call, event, config);
 
-  if (!server) return;
-  void sendServerEvent(event).then((userData) => {
-    if (!waitsForUserData) return;
+  if (server) void sendServerEvent(event);
+  if (!waitsForUserData) return;
+  void hashedUserData(identifiers).then((hashed) => {
+    const userData = Object.keys(hashed).length > 0 ? hashed : null;
     if (userData && config.ids.googleAds && !config.ids.gtm) setGoogleUserData(userData);
     for (const call of calls) {
       if (call.destination === 'googleAds') send(call, event, config);
@@ -211,10 +221,10 @@ function markLeadFired(eventId: string): boolean {
 
 /**
  * Server-side conversion (Meta CAPI / TikTok Events API). The server looks the lead up by its
- * event_id, so no personal data leaves the browser here. Returns hashed user data for Google's
- * enhanced conversions when the server allows it (marketing consent), or null.
+ * event_id and requires the httpOnly binding cookie set when the lead was submitted, so no
+ * personal data leaves the browser here and nothing personal comes back.
  */
-async function sendServerEvent(event: QueuedEvent): Promise<Record<string, string> | null> {
+async function sendServerEvent(event: QueuedEvent): Promise<void> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), SERVER_TIMEOUT_MS);
   try {
@@ -230,11 +240,9 @@ async function sendServerEvent(event: QueuedEvent): Promise<Record<string, strin
         event_source_url: window.location.href.split('#')[0]?.slice(0, 2000),
       }),
     });
-    if (!response.ok) return null;
-    const body = (await response.json()) as { user_data?: Record<string, string> };
-    return body.user_data ?? null;
+    void response.body?.cancel();
   } catch {
-    return null;
+    // Best effort: the browser pixels already carry the conversion.
   } finally {
     window.clearTimeout(timer);
   }

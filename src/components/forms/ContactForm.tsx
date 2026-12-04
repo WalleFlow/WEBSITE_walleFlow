@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { beginLead, submitLead } from '@/app/actions/lead';
 import { Button } from '@/components/site/Button';
 import { cn } from '@/lib/cn';
+import { rememberLeadIdentifiers } from '@/lib/tracking/enhanced';
 import {
   emptyLeadFields,
   leadFieldsSchema,
@@ -219,6 +220,8 @@ export function ContactForm({
       }
 
       if (result.status === 'success') {
+        // In memory only, for Google enhanced conversions hashed locally (SA-010).
+        rememberLeadIdentifiers(eventId.current, { email: values.email, phone: values.phone });
         dispatchLeadEvent({
           eventId: eventId.current,
           businessType: values.businessType,

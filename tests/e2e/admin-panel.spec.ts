@@ -271,3 +271,32 @@ test('sign out everywhere ends the session', async () => {
   await editorPage.goto('/admin/leads');
   await expect(editorPage).toHaveURL(/\/admin\/login/);
 });
+
+test('a deactivated account is signed out by a same-origin POST; a crafted link cannot sign anyone out (SA-012)', async ({ browser }) => {
+  // A valid session ignores ?reason=… (no state change on GET).
+  await adminPage.goto('/admin/login?reason=inactive');
+  await expect(adminPage).toHaveURL((url) => url.pathname === '/admin');
+  expect((await adminPage.request.get('/admin/auth/signout?reason=inactive', { maxRedirects: 0 })).status()).toBe(405);
+  await adminPage.goto('/admin/leads');
+  await expect(adminPage).toHaveURL(/\/admin\/leads/);
+
+  const victim = await createStaff('editor', { enrollTotp: true });
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    await signIn(page, victim);
+    await db().from('profiles').update({ is_active: false }).eq('id', victim.id);
+    await page.goto('/admin/leads');
+    // Guard → /admin/login?reason=inactive → auto-submitted POST → /admin/login?error=inactive.
+    await page.waitForURL(/\/admin\/login\?error=inactive/);
+    await expect(page.getByText('Tu cuenta está desactivada. Habla con un administrador.')).toBeVisible();
+    // The session really ended: reactivating the profile does not bring it back.
+    await db().from('profiles').update({ is_active: true }).eq('id', victim.id);
+    await page.goto('/admin');
+    await expect(page).toHaveURL(/\/admin\/login/);
+    await expect(page.getByLabel('Correo')).toBeVisible();
+  } finally {
+    await ctx.close().catch(() => undefined);
+    await deleteStaff(victim);
+  }
+});

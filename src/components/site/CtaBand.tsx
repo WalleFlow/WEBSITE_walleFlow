@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import { getSection } from '@/lib/content';
 import type { AppLocale } from '@/lib/i18n/routing';
 import { Button } from './Button';
@@ -50,7 +51,9 @@ export async function CtaBand({ locale, elbow = false, homeSection = false }: Ct
         <p className="mx-auto mt-6 max-w-lead text-lead text-fg">{cta.body}</p>
         {href ? (
           <div className="mt-10 flex justify-center">
-            <Button href={href}>{cta.cta.label}</Button>
+            <Button href={href} {...ctaAttributes('request_access', 'cta_band')}>
+              {cta.cta.label}
+            </Button>
           </div>
         ) : null}
         <p className="mt-5 text-base text-fg-muted">{beta.text}</p>

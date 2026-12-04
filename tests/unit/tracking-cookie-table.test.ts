@@ -47,9 +47,15 @@ describe('cookie table', () => {
       'geo',
       'attribution',
       'admin',
+      'leadEvent',
       'ga4',
       'metaPixel',
     ]);
+    expect(table.rows.find((row) => row.key === 'leadEvent')).toMatchObject({
+      name: 'walle_lead',
+      category: 'Marketing',
+      duration: '2 horas',
+    });
     expect(table.rows.find((row) => row.key === 'ga4')).toMatchObject({
       provider: 'Google Analytics',
       category: 'Analítica',

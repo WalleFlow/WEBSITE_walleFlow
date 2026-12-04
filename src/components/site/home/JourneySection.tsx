@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { SectionData } from '@/content/schema/sections';
 import { cn } from '@/lib/cn';
 import { Button } from '../Button';
@@ -147,7 +148,12 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
             <p className="max-w-[60ch] text-small text-fg">{how.definition}</p>
             {link ? (
               <div className="mt-4">
-                <Button href={link} variant="tertiary" size="md">
+                <Button
+                  href={link}
+                  variant="tertiary"
+                  size="md"
+                  {...ctaAttributes('see_full_process', 'home_journey')}
+                >
                   {how.link.label}
                 </Button>
               </div>

@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { SolutionSlug } from '@/lib/routes';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
@@ -55,7 +56,12 @@ export function SolutionPanel({
           </Heading>
           <p className="mt-5 max-w-[44ch] text-fg">{body}</p>
           <div className="mt-auto pt-6">
-            <Button href={`/solutions/${slug}`} variant="tertiary" size="md">
+            <Button
+              href={`/solutions/${slug}`}
+              variant="tertiary"
+              size="md"
+              {...ctaAttributes(`explore_${slug.replaceAll('-', '_')}`, 'home_solutions')}
+            >
               {linkLabel}
             </Button>
           </div>

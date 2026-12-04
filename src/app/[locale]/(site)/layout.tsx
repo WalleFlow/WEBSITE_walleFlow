@@ -9,7 +9,7 @@ interface SiteLayoutProps {
 
 /** Public site: skip link, floating nav, <main id="main">, footer. Pages render inside main. */
 export default async function SiteLayout({ children, params }: SiteLayoutProps) {
-  // Layouts render in parallel with pages: set the locale here too to stay static.
+  // Layouts render in parallel with pages: set the locale here too.
   setRequestLocale(resolveLocale((await params).locale));
   return <SiteFrame>{children}</SiteFrame>;
 }

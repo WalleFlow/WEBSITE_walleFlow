@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { SectionData } from '@/content/schema/sections';
 import { Button } from '../Button';
 import { contentHref } from '../contentLink';
@@ -49,13 +50,21 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
             <div className="mt-[clamp(28px,4vh,40px)] flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
               {primary ? (
                 <Magnetic className="flex min-[480px]:inline-flex">
-                  <Button href={primary} className="w-full min-[480px]:w-auto">
+                  <Button
+                    href={primary}
+                    className="w-full min-[480px]:w-auto"
+                    {...ctaAttributes('request_access', 'home_hero')}
+                  >
                     {hero.primaryCta.label}
                   </Button>
                 </Magnetic>
               ) : null}
               {secondary ? (
-                <Button href={secondary} variant="secondary">
+                <Button
+                  href={secondary}
+                  variant="secondary"
+                  {...ctaAttributes('see_how_it_works', 'home_hero')}
+                >
                   {hero.secondaryCta.label}
                 </Button>
               ) : null}

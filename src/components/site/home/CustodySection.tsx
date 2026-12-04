@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import type { SectionData } from '@/content/schema/sections';
 import { Button } from '../Button';
 import { contentHref } from '../contentLink';
@@ -51,7 +52,11 @@ export function CustodySection({ custody }: CustodySectionProps) {
             </ul>
             {link ? (
               <div className="mt-12">
-                <Button href={link} variant="tertiary">
+                <Button
+                  href={link}
+                  variant="tertiary"
+                  {...ctaAttributes('how_we_protect_you', 'home_custody')}
+                >
                   {custody.link.label}
                 </Button>
               </div>

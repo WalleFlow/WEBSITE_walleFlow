@@ -76,7 +76,9 @@ export async function requireOverrides(page: Page, baseURL: string) {
   const response = await page.request.get('/', {
     headers: { cookie: `walle_test_tracking=${encodeURIComponent(JSON.stringify(FAKE_TRACKING))}` },
   });
-  const csp = response.headers()['content-security-policy-report-only'] ?? '';
+  const headers = response.headers();
+  const csp =
+    headers['content-security-policy'] ?? headers['content-security-policy-report-only'] ?? '';
   return csp.includes(HOSTS.meta);
 }
 

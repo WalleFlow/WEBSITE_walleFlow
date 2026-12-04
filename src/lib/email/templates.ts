@@ -35,11 +35,6 @@ const colors = {
 
 const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
-/** First word of the name, for greetings. */
-export function firstNameOf(name: string): string {
-  return name.trim().split(/\s+/)[0] ?? '';
-}
-
 export function businessTypeLabel(key: BusinessType, locale: EmailLocale = 'en'): string {
   return messages[locale].options.businessType[key];
 }
@@ -92,9 +87,13 @@ const paragraph = (html: string) => `<p style="margin:0 0 16px;">${html}</p>`;
 // Auto-reply to the lead, in the lead's language.
 // ---------------------------------------------------------------------------
 
+/**
+ * The auto-reply carries NO visitor-supplied text (SA-005): its recipient is whatever address
+ * was typed in the form, so a personalised greeting would let anyone send Walle-branded mail
+ * with their own words to a third party. Generic greeting only.
+ */
 export interface AutoReplyData {
   locale: EmailLocale;
-  name: string;
   legalName: string;
   /** Absolute URL of the localized Privacy Policy. */
   privacyUrl: string;
@@ -102,8 +101,7 @@ export interface AutoReplyData {
 
 export function leadAutoReplyEmail(data: AutoReplyData): EmailContent {
   const copy = messages[data.locale].email.autoReply;
-  const firstName = firstNameOf(data.name);
-  const greeting = fill(copy.greeting, { firstName });
+  const greeting = copy.greeting;
   const privacyUrl = safeHttpUrl(data.privacyUrl);
 
   const body = [

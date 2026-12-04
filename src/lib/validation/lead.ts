@@ -59,10 +59,32 @@ export function normalizePhone(raw: string): string | null {
   return null;
 }
 
+// C0 controls except TAB/LF, DEL, and the bidi embedding/override/isolate controls
+// (U+202A–U+202E, U+2066–U+2069). CR is dropped too: line breaks are normalised to LF first.
+const CONTROLS_MULTILINE = /[\u0000-\u0008\u000B-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g;
+// Single-line fields also lose TAB and LF (they become spaces, so words do not merge).
+const LINE_BREAKS = /[\t\n]/g;
+
+/**
+ * Removes control characters from free text (SA-008) BEFORE trimming and length checks:
+ * NUL would make Postgres reject the row (22P05) and lose the lead; bidi overrides can spoof
+ * how a name looks in the admin and in the notification email. Letters (accents, ñ), emoji and
+ * every other printable character are kept.
+ */
+export function stripControlChars(value: string, options: { multiline?: boolean } = {}): string {
+  const normalized = value.replace(/\r\n?/g, '\n');
+  const cleaned = normalized.replace(CONTROLS_MULTILINE, '');
+  return options.multiline ? cleaned : cleaned.replace(LINE_BREAKS, ' ');
+}
+
+const singleLine = (value: string) => stripControlChars(value);
+const multiLine = (value: string) => stripControlChars(value, { multiline: true });
+
 /** Visible fields of the form (input = what the browser holds, output = normalized values). */
 export const leadFieldsSchema = z.object({
   name: z
     .string()
+    .overwrite(singleLine)
     .trim()
     .min(leadLimits.name.min, { error: 'name' })
     .max(leadLimits.name.max, { error: 'name' }),
@@ -74,6 +96,7 @@ export const leadFieldsSchema = z.object({
     .pipe(z.email({ error: 'email' })),
   company: z
     .string()
+    .overwrite(singleLine)
     .trim()
     .min(leadLimits.company.min, { error: 'company' })
     .max(leadLimits.company.max, { error: 'company' }),
@@ -94,6 +117,7 @@ export const leadFieldsSchema = z.object({
   monthlyVolume: z.string().pipe(z.enum(monthlyVolumes, { error: 'monthlyVolume' })),
   message: z
     .string()
+    .overwrite(multiLine)
     .trim()
     .max(leadLimits.message.max, { error: 'message' })
     .transform((value) => (value === '' ? undefined : value)),

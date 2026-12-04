@@ -8,22 +8,18 @@ import type { Database } from '@/lib/supabase/database.types';
 
 export type LeadInsert = Database['public']['Tables']['leads']['Insert'];
 
+/** Atomic limiter: one RPC per decision (`public.consume_rate_limit`, service_role only). */
 export function supabaseRateLimitStore(db: AdminSupabaseClient): RateLimitStore {
   return {
-    async countSince(key, since) {
-      const { count, error } = await db
-        .from('rate_limit_hits')
-        .select('id', { count: 'exact', head: true })
-        .eq('key', key)
-        .gte('created_at', since.toISOString());
-      if (error) throw new Error(`rate_limit_count:${error.code}`);
-      return count ?? 0;
-    },
-    async record(keys, at) {
-      const { error } = await db
-        .from('rate_limit_hits')
-        .insert(keys.map((key) => ({ key, created_at: at.toISOString() })));
-      if (error) throw new Error(`rate_limit_record:${error.code}`);
+    async consume(rules) {
+      const { data, error } = await db.rpc('consume_rate_limit', {
+        p_keys: rules.map((rule) => rule.key),
+        p_window_seconds: rules.map((rule) => Math.max(1, Math.ceil(rule.windowMs / 1_000))),
+        p_limits: rules.map((rule) => rule.limit),
+      });
+      if (error) throw new Error(`rate_limit:${error.code}`);
+      if (typeof data !== 'number') throw new Error('rate_limit:shape');
+      return data;
     },
   };
 }

@@ -97,7 +97,6 @@ describe('lead notification email', () => {
 
 describe('lead auto-reply email', () => {
   const common = {
-    name: `Ana ${XSS}`,
     legalName: 'Worldwide Asset Liquidity & Ledger Exchange LLC',
   };
 
@@ -109,8 +108,8 @@ describe('lead auto-reply email', () => {
     });
     expect(email.subject).toBe('We received your request');
     expect(email.html).toContain('<html lang="en">');
-    expect(email.html).toContain('Hi Ana,');
-    expect(email.text).toContain('Hi Ana,');
+    expect(email.html).toContain('Hello,');
+    expect(email.text.startsWith('Hello,\n')).toBe(true);
     expect(email.text).toContain('— The Walle team');
     expect(email.text).toContain('Privacy Policy: https://walleflow.com/legal/privacy');
     expect(email.html).toContain('Worldwide Asset Liquidity &amp; Ledger Exchange LLC');
@@ -125,19 +124,21 @@ describe('lead auto-reply email', () => {
     });
     expect(email.subject).toBe('Recibimos su solicitud');
     expect(email.html).toContain('<html lang="es">');
-    expect(email.text).toContain('Hola, Ana:');
+    expect(email.text.startsWith('Hola:\n')).toBe(true);
     expect(email.text).toContain('— El equipo de Walle');
     expect(email.html).toContain('Política de privacidad');
   });
 
-  it('escapes a hostile first name', () => {
-    const email = leadAutoReplyEmail({
-      ...common,
-      name: `<b>Mallory</b> Smith`,
-      locale: 'en',
-      privacyUrl: 'https://walleflow.com/legal/privacy',
-    });
-    expect(email.html).toContain('Hi &lt;b&gt;Mallory&lt;/b&gt;,');
-    expect(email.html).not.toContain('<b>Mallory');
+  it('contains no visitor-supplied text (SA-005: no relay of attacker copy)', () => {
+    // The template does not even accept a name: only the locale, legal name and privacy URL.
+    const input = { ...common, locale: 'en', privacyUrl: 'https://walleflow.com/legal/privacy' } as const;
+    const email = leadAutoReplyEmail({ ...input, name: 'Visit evil.example now' } as typeof input);
+    expect(email.html).not.toContain('evil.example');
+    expect(email.text).not.toContain('evil.example');
+    expect(email.subject).not.toContain('evil.example');
+    for (const locale of ['en', 'es'] as const) {
+      const text = leadAutoReplyEmail({ ...input, locale }).text;
+      expect(text).not.toMatch(/\{\w+\}/);
+    }
   });
 });

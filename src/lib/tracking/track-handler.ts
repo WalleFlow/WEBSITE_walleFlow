@@ -1,10 +1,10 @@
 import 'server-only';
 import { z } from 'zod';
 import type { RateLimitDecision } from '@/lib/security/rate-limit';
+import { LEAD_EVENT_COOKIE } from '@/lib/security/lead-event-proof';
 import {
   buildMetaPayload,
   buildTikTokPayload,
-  googleUserData,
   sendMeta,
   sendTikTok,
   type SendResult,
@@ -17,7 +17,10 @@ import { CONSENT_COOKIE, parseConsent } from './consent';
  * The browser sends only { event, event_id, event_source_url }; the lead itself (and its email
  * and phone) is looked up on the server by its event_id, which also proves the conversion is
  * real (a lead stored in the last 2 hours). Defences in order: size → origin → zod → consent
- * (marketing, current version, no GPC) → rate limit (per IP and once per event) → lead lookup.
+ * (marketing, current version, no GPC) → browser binding (the httpOnly `walle_lead` cookie set
+ * by `submitLead` for this event_id, SA-010) → rate limit (per IP and once per event) → lead
+ * lookup. The response never contains anything derived from the lead (no hashed email/phone):
+ * enhanced conversions are computed in the browser from what the visitor just typed.
  * Failures towards Meta/TikTok are logged without personal data and never affect the visitor.
  */
 
@@ -47,6 +50,8 @@ export interface TrackDeps {
   consentVersion: () => Promise<string>;
   /** Hit the limiter for this IP and event; storage errors fail open (see rate-limit.ts). */
   rateLimit: (ip: string, eventId: string) => Promise<RateLimitDecision>;
+  /** True when `proof` (the `walle_lead` cookie) was issued by this server for `eventId`. */
+  verifyLeadProof: (proof: string | undefined, eventId: string) => boolean;
   findLead: (eventId: string) => Promise<TrackLead | null>;
   env: { metaToken?: string; tiktokToken?: string; metaTestCode?: string; tiktokTestCode?: string };
   fetchImpl?: (input: string, init: RequestInit) => Promise<Response>;
@@ -56,9 +61,14 @@ export interface TrackDeps {
 
 const noStore = { 'Cache-Control': 'no-store' };
 
-function json(body: Record<string, unknown>, status: number): Response {
-  return Response.json(body, { status, headers: noStore });
+function json(body: Record<string, unknown>, status: number, extra: HeadersInit = {}): Response {
+  const headers = new Headers(noStore);
+  new Headers(extra).forEach((value, key) => headers.append(key, value));
+  return Response.json(body, { status, headers });
 }
+
+/** Expires the binding cookie once the conversion was handled (single use per browser). */
+const CLEAR_PROOF = { 'Set-Cookie': `${LEAD_EVENT_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax` };
 
 function cookieValue(header: string | null, name: string): string | undefined {
   if (!header) return undefined;
@@ -133,6 +143,11 @@ export async function handleTrack(request: Request, deps: TrackDeps): Promise<Re
     return json({ ok: true, forwarded: 0 }, 202);
   }
 
+  // Only the browser that submitted the lead may forward (and so consume) its conversion.
+  if (!deps.verifyLeadProof(cookieValue(cookieHeader, LEAD_EVENT_COOKIE), body.event_id)) {
+    return json({ ok: true, forwarded: 0 }, 202);
+  }
+
   const ip = clientIp(headers);
   const limit = await deps.rateLimit(ip ?? 'unknown', body.event_id);
   if (!limit.allowed) {
@@ -203,13 +218,9 @@ export async function handleTrack(request: Request, deps: TrackDeps): Promise<Re
       log('server event failed', { destination: result.destination, status: result.status });
   }
 
-  const userData = ids.googleAds || ids.gtm ? googleUserData(lead.email, lead.phone) : null;
   return json(
-    {
-      ok: true,
-      forwarded: results.filter((result) => result.ok).length,
-      ...(userData && Object.keys(userData).length > 0 ? { user_data: userData } : {}),
-    },
+    { ok: true, forwarded: results.filter((result) => result.ok).length },
     200,
+    CLEAR_PROOF,
   );
 }

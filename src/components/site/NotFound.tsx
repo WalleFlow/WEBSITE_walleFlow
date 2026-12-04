@@ -1,3 +1,4 @@
+import { ctaAttributes } from '@/lib/tracking/cta';
 import { useTranslations } from 'next-intl';
 import { Button } from './Button';
 
@@ -23,7 +24,9 @@ export function NotFound() {
           <h1 className="text-h1 text-fg-strong">{t('title')}</h1>
           <p className="mt-[clamp(20px,3vh,32px)] max-w-lead text-lead text-fg">{t('body')}</p>
           <div className="mt-10">
-            <Button href="/">{t('cta')}</Button>
+            <Button href="/" {...ctaAttributes('back_home', 'not_found')}>
+              {t('cta')}
+            </Button>
           </div>
         </div>
       </div>
