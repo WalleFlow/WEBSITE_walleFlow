@@ -45,16 +45,19 @@ npm run admin:invite -- su-correo@walleflow.com "Nombre Apellido"
 
 Llega un correo de invitación. La persona define una contraseña de al menos 12 caracteres y enrola su segundo factor (TOTP) con una app autenticadora (1Password, Google Authenticator, Authy). Sin segundo factor no se puede entrar a nada. Los demás usuarios se invitan desde **Admin → Usuarios** (rol `admin` o `editor`).
 
-### 1.3 Ajustes de Supabase Auth (solo se pueden hacer en su panel)
+### 1.3 Ajustes de Supabase Auth — hecho el 4-dic-2026 (queda lo que depende de planes de pago)
 
-Supabase → **Authentication**:
+Ya configurado en Supabase → **Authentication**:
 
-1. **Sign In / Providers**: desactivar "Allow new users to sign up" (registro público).
-2. **URL Configuration**: Site URL = `https://walleflow.vercel.app`. Redirect URLs: `https://walleflow.vercel.app/admin/auth/callback`, `https://walleflow.vercel.app/admin/auth/confirm` y las mismas dos rutas con `http://localhost:3000`.
-3. **Emails → Templates**: en "Invite user" el enlace debe ser `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite`; en "Reset password", `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`.
-4. **Policies / Passwords**: longitud mínima 12 y activar la protección contra contraseñas filtradas (hoy es el único aviso abierto del asesor de seguridad de Supabase).
-5. **Multi-Factor**: mantener TOTP activo.
-6. Cuando exista Resend (1.5): SMTP propio para que los correos de acceso salgan del dominio de Walle. Cuando exista Turnstile (1.4): activar CAPTCHA con Turnstile.
+- Registro público desactivado ("Allow new users to sign up" apagado). Los usuarios solo entran por invitación.
+- Site URL = `https://walleflow.vercel.app`. Redirect URLs: `/admin/auth/callback` y `/admin/auth/confirm` para `https://walleflow.vercel.app` y para `http://localhost:3000`. **Cuando conecte `walleflow.com`, cambie la Site URL y añada las mismas dos rutas con el dominio nuevo.**
+- Longitud mínima de contraseña: 12. TOTP activo.
+
+Pendiente, porque el plan gratuito no lo permite:
+
+1. **Protección contra contraseñas filtradas** (Sign In / Providers → Email): solo en plan Pro. Actívela al pasar a Pro; es el único aviso abierto del asesor de seguridad de Supabase.
+2. **Plantillas de correo**: Supabase solo deja editarlas con SMTP propio. Con las plantillas por defecto la invitación y la recuperación funcionan igual (el sitio acepta los dos formatos de enlace). Con el SMTP por defecto Supabase solo envía a correos de miembros de la organización y con un límite bajo por hora: invite primero a un correo que sea miembro de la organización de Supabase.
+3. Cuando exista Resend (1.5): configure el SMTP propio (Emails → SMTP Settings) para que los correos de acceso salgan del dominio de Walle; entonces puede poner en "Invite user" el enlace `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite` y en "Reset password" el mismo con `type=recovery`. Cuando exista Turnstile (1.4): activar CAPTCHA con Turnstile en Attack Protection.
 
 ### 1.4 Cloudflare Turnstile (anti-spam del formulario)
 
@@ -68,10 +71,11 @@ Cree un widget en Cloudflare Turnstile con los hostnames `walleflow.vercel.app` 
 
 Hasta entonces los leads **sí se guardan** y se ven en Admin → Leads, pero no sale ningún correo (ni la notificación interna ni la respuesta automática).
 
-### 1.6 Panel de Vercel: analítica y firewall
+### 1.6 Panel de Vercel: analítica y firewall — hecho el 4-dic-2026
 
-1. **Analytics → Enable** (Web Analytics) y **Speed Insights → Enable**. Son sin cookies y de primera parte; revise si su plan los incluye antes de activarlos. Después cree la variable `NEXT_PUBLIC_VERCEL_INSIGHTS` con valor `1` (Production) y redespliegue: el sitio solo carga esos scripts con esa variable, para no dar errores mientras estén apagados.
-2. **Firewall → Rules**: una regla de límite de tasa para `/api/` y `/admin/` (por ejemplo, 60 peticiones por minuto por IP) y dejar activa la protección contra bots. Las rutas típicas de escaneo (`/wp-admin`, `/.git`, `/phpmyadmin`…) ya se responden con 404 desde el propio sitio.
+- **Web Analytics** activado en la opción gratuita del plan Hobby (50.000 eventos al mes, 30 días de historial) y **Speed Insights** disponible. La variable `NEXT_PUBLIC_VERCEL_INSIGHTS=1` ya existe en Production; los datos aparecen tras el siguiente despliegue.
+- **Firewall → Rules**: regla "Rate limit POST requests" publicada (más de 100 peticiones POST por minuto desde una misma IP reciben 429). Las rutas típicas de escaneo (`/wp-admin`, `/.git`, `/phpmyadmin`…) ya se responden con 404 desde el propio sitio.
+- La **protección contra bots** de Vercel quedó apagada a propósito: reta a todo lo que no sea un navegador y puede frenar a los robots de revisión de los socios de pago. Actívela en modo "Log" si quiere observar antes de decidir.
 
 ### 1.7 Cuentas y plan
 
