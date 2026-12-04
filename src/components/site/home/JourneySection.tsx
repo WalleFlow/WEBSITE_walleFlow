@@ -5,7 +5,7 @@ import { Button } from '../Button';
 import { contentHref } from '../contentLink';
 import { Drop } from '../Drop';
 import { LedgerRail } from '../LedgerRail';
-import { Lines } from '../Lines';
+import { keepOpening, RevealLines } from '../Lines';
 import { CheckoutSheet } from '../mockups/CheckoutSheet';
 import { LedgerRecord } from '../mockups/LedgerRecord';
 import { WalletCard } from '../mockups/WalletCard';
@@ -63,9 +63,11 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
         <div className="grid-site">
           <h2
             id="home-how-title"
+            data-rise=""
+            data-rise-from="lines"
             className="col-span-4 ledger-pad text-h2 text-fg-strong md:col-span-10 md:col-start-2"
           >
-            <Lines text={how.title} />
+            <RevealLines text={keepOpening(how.title)} />
           </h2>
         </div>
       </div>
@@ -125,10 +127,11 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
                       <h3 className="mt-3 text-h3 text-fg-strong">{step.title}</h3>
                       <p className="mt-3 max-w-[46ch] text-fg">{step.body}</p>
                     </div>
+                    {/* Below 1024px the three visuals share one width (≤ 380px), so the column reads as one. */}
                     <div
                       data-stage={index + 1}
                       className={cn(
-                        'col-span-4 -mt-[clamp(8px,2vw,24px)] flex ledger-pad md:col-span-9 lg:col-span-5 lg:mt-0 lg:items-center lg:justify-end lg:pl-0 md:col-start-2 lg:col-start-8',
+                        'col-span-4 -mt-[clamp(8px,2vw,24px)] flex ledger-pad max-lg:*:max-w-95 md:col-span-9 lg:col-span-5 lg:mt-0 lg:items-center lg:justify-end lg:pl-0 md:col-start-2 lg:col-start-8',
                         stageRow[index],
                       )}
                     >

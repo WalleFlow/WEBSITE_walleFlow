@@ -7,7 +7,7 @@ import { Button } from '../Button';
 import { contentHref } from '../contentLink';
 import { FaqList } from '../FaqList';
 import { LedgerRail } from '../LedgerRail';
-import { Lines } from '../Lines';
+import { keepOpening, RevealLines } from '../Lines';
 
 interface FaqSectionProps {
   faq: SectionData<'home', 'faq'>;
@@ -53,8 +53,8 @@ export function FaqSection({
       <div className={cn('container-site section-y', continued && 'pt-0!')}>
         <div className="grid-site gap-y-12">
           <div className={cn('col-span-4 md:col-span-10 lg:col-span-4 md:col-start-2 lg:col-start-2', pad)}>
-            <h2 id={titleId} className="text-h2 text-fg-strong">
-              <Lines text={faq.title} />
+            <h2 id={titleId} data-rise="" data-rise-from="lines" className="text-h2 text-fg-strong">
+              <RevealLines text={keepOpening(faq.title)} />
             </h2>
             {all ? (
               <div className="mt-6">
