@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs';
 const [out, ...paths] = process.argv.slice(2);
 const DEBUG_PORT = 9333;
 const SERVER_PORT = Number(process.env.PORT ?? 3000);
+// LH_ORIGIN measures a deployed site instead of the local server (e.g. the production URL).
+const ORIGIN = (process.env.LH_ORIGIN ?? `http://localhost:${SERVER_PORT}`).replace(/[/]$/, "");
 const PRESET = process.env.LH_PRESET === 'desktop' ? 'desktop' : 'mobile';
 const RUNS = Math.max(1, Number(process.env.LH_RUNS ?? 1));
 
@@ -33,7 +35,7 @@ try {
           process.execPath,
           [
             process.env.LIGHTHOUSE_CLI ?? 'node_modules/lighthouse/cli/index.js',
-            `http://localhost:${SERVER_PORT}${path}`,
+            `${ORIGIN}${path}`,
             `--port=${DEBUG_PORT}`,
             ...(PRESET === 'desktop' ? ['--preset=desktop'] : []),
             '--only-categories=performance,accessibility,best-practices,seo',

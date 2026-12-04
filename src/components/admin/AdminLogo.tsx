@@ -21,7 +21,7 @@ export function AdminWordmark({ suffix, className }: { suffix: string; className
     <span className={['inline-flex items-center gap-2', className].filter(Boolean).join(' ')}>
       <AdminLogo className="h-[18px] w-auto" />
       <span className="logotype text-[1.375rem]">walle</span>
-      <span className="ml-0.5 text-[0.75rem] font-bold tracking-[0.04em] opacity-70">{suffix}</span>
+      <span className="ml-0.5 text-[0.75rem] font-bold tracking-[0.04em] opacity-85">{suffix}</span>
     </span>
   );
 }

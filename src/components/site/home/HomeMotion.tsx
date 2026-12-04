@@ -20,9 +20,12 @@ const SCHEDULE = [0, 0.06, 0.28, 0.36, 0.46, 0.54, 0.76, 1] as const;
 const LIT_AT = { approved: 0.28, converted: 0.46, settled: 0.76 } as const;
 const STEP_AT = { two: 0.17, three: 0.65 } as const;
 
-/** Background crossfade window: starts when a seam reaches 55% of the viewport, lasts 10%. */
-const BLEND_START = 0.55;
-const BLEND_SPAN = 0.1;
+/**
+ * Background change: the page switches surface when the seam between two sections crosses the
+ * middle of the viewport. The fade itself is a timed CSS transition on the layers (globals.css),
+ * so no scroll position can rest on a half-mixed background with low text contrast (QA-002).
+ */
+const SEAM_AT = 0.5;
 
 function dropFraction(s: number, f: readonly number[]): number {
   const stops = [f[0], f[0], f[1], f[1], f[2], f[2], f[3], f[3]] as number[];
@@ -167,23 +170,18 @@ function start(root: HTMLElement): () => void {
     const y = window.scrollY;
     const vh = window.innerHeight;
 
-    // 1. Background: a short, eased crossfade while the seam between two sections crosses the
-    //    middle of the viewport (55% → 45%). A long window lingered on the muddy sRGB midpoint
-    //    between forest and cream; this one reads as a deliberate change of page.
+    // 1. Background: the surface of the section whose top has crossed the middle of the
+    //    viewport. Layer opacities are 0 or 1 here; the short fade is a CSS transition.
     let index = 0;
-    for (let i = 0; i < tops.length; i += 1) if (tops[i]! - y <= vh * BLEND_START) index = i;
-    const linear = index === 0 ? 1 : clamp((vh * BLEND_START - (tops[index]! - y)) / (vh * BLEND_SPAN));
-    const progress = linear * linear * (3 - 2 * linear);
-    const from = bases[Math.max(index - 1, 0)] ?? 'forest';
+    for (let i = 0; i < tops.length; i += 1) if (tops[i]! - y <= vh * SEAM_AT) index = i;
     const to = bases[index] ?? 'forest';
     const weight = { forest: 0, cream: 0, deep: 0 };
-    weight[from] += 1 - progress;
-    weight[to] += progress;
+    weight[to] = 1;
     // Layers stack forest < cream < deep: an opaque lower layer makes the upper one's opacity a
     // straight mix between the two surfaces.
     if (deepLayer) deepLayer.style.opacity = String(weight.deep);
     if (creamLayer) creamLayer.style.opacity = String(weight.deep > 0 ? (weight.cream > 0 ? 1 : 0) : weight.cream);
-    const surface = progress < 0.5 ? from : to;
+    const surface = to;
     if (surface !== lastSurface) {
       lastSurface = surface;
       for (const section of sections) section.dataset.surface = surface;

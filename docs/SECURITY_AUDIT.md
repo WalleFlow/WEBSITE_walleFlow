@@ -275,3 +275,16 @@ Al desplegar en Vercel (preview y producción):
 - `csp.spec` completo (con `NEXT_PUBLIC_WALLE_TEST_OVERRIDES=1` solo en un preview) y la verificación de píxeles antes del consentimiento con IDs reales;
 - un envío del formulario con Turnstile y Resend configurados (respuesta automática incluida);
 - tras SA-001: CI, CodeQL y heartbeat siguen funcionando con el repositorio privado; tras SA-013: la protección de `main` exige `CI`, `Gitleaks` y `CodeQL`.
+
+## Cambios posteriores a la segunda pasada (sesión principal, 2026-12-04)
+
+Esta sección la escribe quien implementó los cambios, no el auditor. Queda pendiente de re-verificación independiente.
+
+- **SA-024** (ruta de origen del lead): `sourcePath` rechaza espacios y caracteres de control (`src/lib/validation/lead.ts`). Pruebas unitarias de leads en verde.
+- **SA-026** (origen del sitio sin `NEXT_PUBLIC_SITE_URL`): `siteOrigin()` usa `VERCEL_URL` como respaldo (`src/lib/seo/site.ts`).
+- **Rutas de escaneo**: `src/proxy.ts` responde 404 vacío a `/wp-admin`, `/.git`, `/phpmyadmin` y similares antes de cualquier render o consulta (D-172). Las reglas del Firewall de Vercel siguen siendo un paso del propietario.
+- **CodeQL, primera ejecución sobre `main` (`6b9ca3b`)**: 7 alertas.
+  - Corregidas: `js/useless-regexp-character-escape` ×2 en `scripts/ensure-local-secrets.mjs` (la expresión perdía sus clases de espacio en blanco al construirse desde una plantilla; ahora compara el nombre sin expresión regular), `js/file-system-race` en `scripts/ensure-local-secrets.mjs` y `scripts/messages-index.mjs` (lectura directa con manejo de `ENOENT`), `js/incomplete-multi-character-sanitization` en `src/lib/seo/json-ld.ts` (las etiquetas se eliminan en bucle hasta que el texto no cambia; la salida ya se escapaba al serializar el JSON-LD).
+  - Descartadas con justificación en GitHub: `js/bad-tag-filter` en `tests/e2e/csp.spec.ts` (expresión de una prueba que enumera etiquetas `script`, no un filtro) y `js/user-controlled-bypass` en `src/lib/auth/actions.ts` (la rama solo elige qué verificación de Supabase atiende el enlace; todas verifican la credencial en el servidor y después se comprueba el rol).
+- **Producción (`https://walleflow.vercel.app`)**: CSP aplicada con nonce distinto por petición, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy` y `Permissions-Policy` presentes; `/admin` redirige al inicio de sesión; `/api/cron/heartbeat` responde 503 mientras falte `CRON_SECRET`.
+- **SA-013**: protección de `main` aplicada tras la fusión final (pull request obligatorio, comprobaciones `Lint, typecheck, test, build`, `Secret scan` y `Analyze (javascript-typescript)`, sin `force-push` ni borrado).

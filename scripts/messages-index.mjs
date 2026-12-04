@@ -96,6 +96,11 @@ const lines = [
 ];
 const output = lines.join('\n');
 const target = join(root, 'index.ts');
-const current = existsSync(target) ? readFileSync(target, 'utf8') : '';
+let current = '';
+try {
+  current = readFileSync(target, 'utf8');
+} catch (error) {
+  if (!error || error.code !== 'ENOENT') throw error;
+}
 if (current !== output) writeFileSync(target, output);
 console.log(`Messages index: ${namespaces.length} namespaces x ${locales.length} locales.`);
