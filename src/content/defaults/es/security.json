@@ -1,0 +1,41 @@
+{
+  "hero": {
+    "title": "Seguridad y cumplimiento.",
+    "lead": "Walle está diseñado para que su dinero nunca tenga que pasar por nosotros."
+  },
+  "points": {
+    "items": [
+      {
+        "key": "custody",
+        "title": "No custodio por diseño.",
+        "body": "Walle es software que coordina pagos. No retenemos fondos de clientes ni de comercios y no tenemos acceso a las llaves de su billetera."
+      },
+      {
+        "key": "partners",
+        "title": "Socios de pago licenciados.",
+        "body": "El procesamiento de tarjetas, las verificaciones de identidad y la conversión a USDC los realizan socios licenciados bajo sus propias obligaciones regulatorias."
+      },
+      {
+        "key": "kyb",
+        "title": "Negocios verificados.",
+        "body": "Cada negocio en Walle completa una verificación de empresa antes de poder recibir pagos."
+      },
+      {
+        "key": "data",
+        "title": "Sus datos.",
+        "body": "No guardamos números de tarjeta: los datos de la tarjeta se ingresan en las páginas de pago seguras de nuestros socios. Los datos se cifran en tránsito y en reposo por nuestros proveedores de infraestructura, y el acceso del equipo requiere autenticación multifactor."
+      },
+      {
+        "key": "use",
+        "title": "Uso responsable.",
+        "body": "Walle no está disponible para actividades prohibidas o restringidas. Consulte nuestra Política de uso aceptable.",
+        "link": { "label": "Política de uso aceptable", "route": "acceptable-use" }
+      },
+      {
+        "key": "report",
+        "title": "Reporte un problema de seguridad.",
+        "body": "Escriba a security@walleflow.com. Confirmamos la recepción en un plazo de dos días hábiles."
+      }
+    ]
+  }
+}

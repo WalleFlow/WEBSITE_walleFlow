@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "title": "Built in Miami for\nindependent businesses.",
+    "lead": "Walle stands for Worldwide Asset Liquidity & Ledger Exchange. We build payment software that gives businesses faster settlement without giving up control of their money."
+  },
+  "mission": {
+    "text": "Our mission is to give every independent business in the United States access to fast, stable settlement in a wallet it controls."
+  },
+  "beliefs": {
+    "items": [
+      { "title": "Your money should be yours, sooner." },
+      {
+        "title": "Clear over clever.",
+        "body": "We explain fees, settlement and custody in plain words."
+      },
+      { "title": "Software, not custody.", "body": "We coordinate payments; we don't hold them." }
+    ]
+  },
+  "team": {
+    "members": [
+      { "name": "César Emilio Castaño Marín", "role": "" },
+      { "name": "Jaime Orozco", "role": "" },
+      { "name": "María Alejandra Gómez", "role": "" }
+    ]
+  },
+  "company": {
+    "text": "Walle is operated by Worldwide Asset Liquidity & Ledger Exchange LLC, a Florida limited liability company based in Miami."
+  }
+}

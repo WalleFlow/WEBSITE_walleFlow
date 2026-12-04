@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "title": "This page doesn't exist.",
+    "body": "Check the address or go back to the home page.",
+    "cta": { "label": "Go to home", "route": "home" }
+  }
+}

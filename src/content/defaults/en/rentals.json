@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "title": "Get paid for every booking,\ndeposit included.",
+    "lead": "Boat and car rental businesses use Walle to take deposits and full payments online and receive them in USDC, typically within minutes."
+  },
+  "uses": {
+    "items": [
+      {
+        "title": "Booking deposits.",
+        "body": "Send a payment link as soon as a customer reserves a date."
+      },
+      {
+        "title": "Payment in full.",
+        "body": "Collect the balance before the rental, online or with a QR code on the booking confirmation."
+      },
+      {
+        "title": "Cash flow in high season.",
+        "body": "Have funds available for maintenance, fuel and staff when demand peaks."
+      }
+    ]
+  },
+  "mockup": {
+    "label": "Day charter deposit",
+    "amount": "$500.00",
+    "tag": "Sample",
+    "showQr": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "title": "Cómo funciona Walle.",
+    "lead": "Un pago con tarjeta en un extremo, USDC en su billetera en el otro, y socios licenciados a cargo de los pasos regulados entre ambos."
+  },
+  "sees": {
+    "title": "Los dos lados del mismo pago",
+    "customer": {
+      "label": "Lo que ve su cliente:",
+      "items": [
+        "una página o enlace de pago con el nombre de su negocio y el monto",
+        "pago con tarjeta en dólares",
+        "una verificación de identidad cuando nuestros socios la requieren",
+        "una confirmación cuando el pago termina"
+      ]
+    },
+    "merchant": {
+      "label": "Lo que ve usted:",
+      "items": [
+        "el estado de cada pago mientras avanza",
+        "su liquidación en su billetera",
+        "el monto en dólares",
+        "su historial completo de pagos"
+      ]
+    }
+  },
+  "money": {
+    "title": "Dónde está el dinero en cada paso",
+    "columns": { "step": "Paso", "what": "Qué ocurre", "who": "Quién lo gestiona" },
+    "rows": [
+      {
+        "step": "Pago",
+        "what": "El cliente paga con tarjeta en USD.",
+        "who": "Socio de pago licenciado"
+      },
+      {
+        "step": "Conversión",
+        "what": "El monto se convierte a USDC.",
+        "who": "Socio de pago licenciado"
+      },
+      {
+        "step": "Liquidación",
+        "what": "El USDC se envía a su billetera.",
+        "who": "Se entrega en la billetera que usted controla"
+      }
+    ],
+    "throughout": {
+      "step": "En todo momento",
+      "what": "Walle coordina los pasos y registra cada evento.",
+      "who": "Walle, como software. Nunca retiene fondos."
+    }
+  },
+  "start": {
+    "title": "Cómo empezar",
+    "steps": [
+      { "title": "Solicite acceso.", "body": "Cuéntenos sobre su negocio y cómo vende." },
+      {
+        "title": "Verifique su negocio.",
+        "body": "Complete una verificación de empresa (KYB) con nuestros socios de pago: documentos de la empresa e identidad de sus dueños."
+      },
+      {
+        "title": "Conecte su billetera.",
+        "body": "Agregue la dirección de una billetera que pueda recibir USDC. Si aún no tiene una, le ayudamos a elegirla."
+      },
+      {
+        "title": "Empiece a cobrar.",
+        "body": "Agregue el checkout a su sitio web o envíe su primer enlace de pago."
+      }
+    ]
+  },
+  "glossary": {
+    "title": "Glosario en lenguaje claro",
+    "terms": [
+      {
+        "term": "Stablecoin",
+        "definition": "Moneda digital diseñada para mantener un valor estable, normalmente un dólar."
+      },
+      { "term": "USDC", "definition": "Stablecoin en dólares emitida por un tercero regulado." },
+      {
+        "term": "Billetera",
+        "definition": "Donde se guarda el USDC. Quien controla sus llaves controla los fondos."
+      },
+      {
+        "term": "Liquidación",
+        "definition": "El momento en que los fondos llegan de verdad a su billetera."
+      },
+      {
+        "term": "KYB",
+        "definition": "\"Conozca a su empresa\": la verificación que hacen las empresas de pagos antes de aceptar un negocio."
+      },
+      { "term": "No custodia", "definition": "Walle nunca retiene ni controla su dinero." }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "title": "Talk to the Walle team.",
+    "lead": "Tell us about your business and how you sell. We reply within one business day."
+  },
+  "channels": { "emailPrompt": "Prefer email? {email}" }
+}

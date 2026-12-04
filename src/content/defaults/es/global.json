@@ -1,0 +1,7 @@
+{
+  "tagline": { "text": "Liquidación instantánea, control total del dinero." },
+  "betaNote": { "text": "Estamos incorporando negocios en EE. UU. para nuestra beta." },
+  "settlementFootnote": {
+    "text": "Tiempo habitual de liquidación una vez aprobado el pago. Los tiempos reales dependen del método de pago, la verificación de identidad y las condiciones de la red."
+  }
+}

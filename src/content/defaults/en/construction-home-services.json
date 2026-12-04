@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "title": "Send a link.\nGet paid for the job.",
+    "lead": "Contractors and home service businesses use Walle to collect deposits and invoices with a payment link, without waiting for checks or transfers to clear."
+  },
+  "uses": {
+    "items": [
+      {
+        "title": "Project deposits.",
+        "body": "Request the deposit the day the quote is approved."
+      },
+      { "title": "Small jobs and repairs.", "body": "Get paid on the spot when the job is done." },
+      { "title": "Invoices.", "body": "Add a payment link or QR code to every invoice and quote." }
+    ]
+  },
+  "mockup": {
+    "label": "Invoice #1042 · Kitchen repair",
+    "amount": "$1,850.00",
+    "tag": "Sample",
+    "showQr": true
+  }
+}

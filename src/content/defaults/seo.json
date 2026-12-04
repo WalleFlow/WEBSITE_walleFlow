@@ -1,0 +1,216 @@
+{
+  "en": {
+    "home": {
+      "title": "Walle: card payments settled in USDC to your wallet",
+      "description": "Accept card payments in US dollars and receive USDC in a wallet you control, typically within minutes. Non-custodial payments for US businesses.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "how-it-works": {
+      "title": "How it works",
+      "description": "From card payment to USDC in your wallet: what your customer sees, where the money is at each step and how to get started.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "solutions": {
+      "title": "Solutions for US businesses",
+      "description": "Payment links, QR codes and website checkout for rentals, construction and home services, and restaurants and bars.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "rentals": {
+      "title": "Payments for boat and car rentals",
+      "description": "Take booking deposits and full payments by card and receive USDC in your own wallet, typically within minutes.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "construction-home-services": {
+      "title": "Payment links for contractors",
+      "description": "Collect deposits and invoices by card with a payment link or QR code, and receive USDC in a wallet you control.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "restaurants-bars": {
+      "title": "Online payments for restaurants and bars",
+      "description": "Get paid by card for online orders, reservation deposits, event tickets and private events, settled in USDC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "security": {
+      "title": "Security and compliance",
+      "description": "Walle is non-custodial: we never hold your funds or your wallet keys. Licensed partners handle card processing and conversion.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "about": {
+      "title": "About Walle",
+      "description": "Walle is a Miami-based payments software company building fast, non-custodial settlement for independent US businesses.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "contact": {
+      "title": "Request access",
+      "description": "Tell us about your business and how you sell. The Walle team replies within one business day.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "thank-you": {
+      "title": "Request received",
+      "description": "We'll reply to your email within one business day.",
+      "noindex": true,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Terms of Service of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Privacy Policy of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "Cookie Policy of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "acceptable-use": {
+      "title": "Acceptable Use Policy",
+      "description": "Acceptable Use Policy of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "disclosures": {
+      "title": "Disclosures",
+      "description": "Disclosures of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    }
+  },
+  "es": {
+    "home": {
+      "title": "Walle: pagos con tarjeta liquidados en USDC",
+      "description": "Acepte pagos con tarjeta en dólares y reciba USDC en una billetera que usted controla, normalmente en minutos. Pagos no custodios en EE. UU.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "how-it-works": {
+      "title": "Cómo funciona",
+      "description": "Del pago con tarjeta al USDC en su billetera: lo que ve su cliente, dónde está el dinero en cada paso y cómo empezar.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "solutions": {
+      "title": "Soluciones para negocios en EE. UU.",
+      "description": "Enlaces de pago, códigos QR y checkout web para alquileres, construcción y servicios para el hogar, y restaurantes y bares.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "rentals": {
+      "title": "Pagos para alquiler de botes y autos",
+      "description": "Cobre depósitos y reservas con tarjeta y reciba USDC en su propia billetera, normalmente en minutos.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "construction-home-services": {
+      "title": "Enlaces de pago para contratistas",
+      "description": "Cobre anticipos y facturas con tarjeta mediante un enlace de pago o código QR, y reciba USDC en una billetera que usted controla.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "restaurants-bars": {
+      "title": "Pagos en línea para restaurantes y bares",
+      "description": "Reciba pagos con tarjeta por pedidos en línea, depósitos de reserva, entradas y eventos privados, liquidados en USDC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "security": {
+      "title": "Seguridad y cumplimiento",
+      "description": "Walle es no custodio: nunca retenemos sus fondos ni las llaves de su billetera. Socios licenciados procesan las tarjetas y la conversión.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "about": {
+      "title": "Sobre Walle",
+      "description": "Walle es una empresa de software de pagos con sede en Miami que crea liquidación rápida y no custodia para negocios de EE. UU.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "contact": {
+      "title": "Solicitar acceso",
+      "description": "Cuéntenos sobre su negocio y cómo vende. El equipo de Walle responde en un día hábil.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "thank-you": {
+      "title": "Solicitud recibida",
+      "description": "Le responderemos por correo en un día hábil.",
+      "noindex": true,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "terms": {
+      "title": "Términos del servicio",
+      "description": "Términos del servicio de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Política de privacidad de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "description": "Política de cookies de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "acceptable-use": {
+      "title": "Política de uso aceptable",
+      "description": "Política de uso aceptable de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "disclosures": {
+      "title": "Divulgaciones",
+      "description": "Divulgaciones de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    }
+  }
+}

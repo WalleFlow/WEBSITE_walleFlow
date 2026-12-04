@@ -1,0 +1,116 @@
+{
+  "hero": {
+    "title": "Pagos con tarjeta,\nliquidados en una billetera\nque usted controla.",
+    "lead": "Sus clientes pagan con tarjeta en dólares. Usted recibe USDC en su propia billetera, normalmente en minutos. Walle nunca retiene sus fondos.",
+    "primaryCta": { "label": "Solicitar acceso", "route": "contact" },
+    "secondaryCta": { "label": "Ver cómo funciona", "route": "how-it-works" },
+    "mockup": {
+      "concept": "Alquiler de bote · sábado, 9:00 a. m.",
+      "amount": "$240.00",
+      "payLabel": "Pagar $240.00",
+      "note": "Checkout de ejemplo"
+    }
+  },
+  "wait": {
+    "title": "Ya hizo la venta.\n¿Por qué esperar días para recibir el pago?",
+    "body": "Con el procesamiento tradicional de tarjetas, los fondos suelen llegar a su cuenta bancaria entre dos y cinco días hábiles después de la venta, y algunos procesadores retienen una parte de cada venta como reserva. Es dinero que ya ganó, detenido donde no lo puede usar.",
+    "compare": {
+      "traditional": {
+        "label": "Liquidación tradicional con tarjeta",
+        "value": "2 a 5 días hábiles"
+      },
+      "walle": { "label": "Con Walle", "value": "minutos después de la aprobación*" }
+    }
+  },
+  "how": {
+    "title": "De la tarjeta a la billetera,\nen tres pasos.",
+    "steps": [
+      {
+        "title": "Su cliente paga con tarjeta.",
+        "body": "Paga en su sitio web o desde un enlace de pago que usted le envía, en dólares y con su tarjeta, como en cualquier compra en línea. No necesita una billetera cripto."
+      },
+      {
+        "title": "Walle orquesta el pago.",
+        "body": "Nuestro software dirige el pago a través de socios de pago licenciados, que procesan la tarjeta y convierten el monto a USDC. Cada paso queda registrado."
+      },
+      {
+        "title": "El USDC llega a su billetera.",
+        "body": "Los fondos llegan a la billetera que usted designó, una billetera que solo usted controla. Usted decide qué sigue: conservarlos, enviarlos o convertirlos a dólares con su proveedor."
+      }
+    ],
+    "nodes": ["Pago", "Aprobado", "Convertido", "Liquidado"],
+    "definition": "El USDC es una stablecoin: un dólar digital diseñado para mantener el valor de un dólar estadounidense. Lo emite un tercero regulado, no Walle.",
+    "link": { "label": "Ver el proceso completo", "route": "how-it-works" }
+  },
+  "ways": {
+    "title": "Un checkout,\ntres formas de recibir pagos.",
+    "items": [
+      {
+        "key": "web",
+        "title": "En su sitio web.",
+        "body": "Integre Walle al checkout de su sitio. Sus clientes pagan con tarjeta en una página de pago segura."
+      },
+      {
+        "key": "link",
+        "title": "Con un enlace de pago.",
+        "body": "Envíelo por mensaje de texto, correo o WhatsApp. Pensado para depósitos, facturas y reservas."
+      },
+      {
+        "key": "qr",
+        "title": "Con un código QR.",
+        "body": "Agréguelo a una factura, una cotización o una confirmación de reserva. Su cliente lo escanea y paga desde su teléfono."
+      }
+    ],
+    "dashboard": "Y un solo lugar para seguir cada pago: su estado, su liquidación y su monto en dólares."
+  },
+  "custody": {
+    "title": "Su dinero nunca\nse queda con nosotros.",
+    "body": "Walle es software, no un banco. No retenemos fondos de clientes ni de comercios, y nunca tenemos acceso a las llaves de su billetera. Los pagos los procesan socios licenciados y se liquidan directamente en la billetera que usted controla.",
+    "points": [
+      { "title": "Sin custodia.", "body": "Nunca retenemos fondos de clientes ni de comercios." },
+      {
+        "title": "Su billetera, sus llaves.",
+        "body": "La liquidación va a una billetera que usted controla. Nunca vemos ni guardamos sus llaves privadas."
+      },
+      {
+        "title": "Socios licenciados.",
+        "body": "El procesamiento de tarjetas y la conversión los realizan socios de pago licenciados."
+      },
+      {
+        "title": "Un registro de cada paso.",
+        "body": "Cada pago deja un rastro claro, desde la aprobación hasta la liquidación."
+      }
+    ],
+    "link": { "label": "Cómo lo protegemos", "route": "security" }
+  },
+  "solutions": {
+    "title": "Pensado para su forma de vender.",
+    "items": [
+      {
+        "route": "rentals",
+        "title": "Alquiler de botes y autos.",
+        "body": "Cobre depósitos y reservas en línea, y vea los fondos en su billetera en minutos."
+      },
+      {
+        "route": "construction-home-services",
+        "title": "Construcción y servicios para el hogar.",
+        "body": "Envíe un enlace de pago para anticipos, trabajos pequeños y facturas, sin esperar a que se acrediten los cheques."
+      },
+      {
+        "route": "restaurants-bars",
+        "title": "Restaurantes y bares.",
+        "body": "Reciba pagos por pedidos en línea, reservas, entradas para eventos y eventos privados."
+      }
+    ],
+    "linkLabel": "Explorar"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes.",
+    "allLink": { "label": "Todas las preguntas", "route": "how-it-works", "hash": "faq" }
+  },
+  "cta": {
+    "title": "Únase a la beta de Walle.",
+    "body": "Estamos incorporando un número limitado de negocios en EE. UU. Cuéntenos cómo vende y le responderemos en un día hábil.",
+    "cta": { "label": "Solicitar acceso", "route": "contact" }
+  }
+}
