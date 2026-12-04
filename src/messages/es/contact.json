@@ -1,0 +1,93 @@
+{
+  "form": {
+    "label": "Solicitar acceso a Walle",
+    "name": "Nombre completo",
+    "email": "Correo de trabajo",
+    "company": "Nombre de la empresa",
+    "phone": "Teléfono (opcional)",
+    "businessType": "Tipo de negocio",
+    "monthlyVolume": "Ventas mensuales estimadas con tarjeta",
+    "message": "¿En qué le podemos ayudar? (opcional)",
+    "consentPrivacy": "Acepto la <link>Política de privacidad</link>.",
+    "consentMarketing": "Quiero recibir novedades ocasionales del producto.",
+    "choose": "Elija una opción",
+    "newTab": "(se abre en una pestaña nueva)",
+    "honeypot": "Deje este campo vacío",
+    "submit": "Enviar solicitud",
+    "pending": "Enviando…",
+    "success": "Gracias, {firstName}. Recibimos su solicitud y le responderemos a {email} en un día hábil.",
+    "successTitle": "Solicitud recibida."
+  },
+  "options": {
+    "businessType": {
+      "rentals": "Alquiler de botes o autos",
+      "home_services": "Construcción o servicios para el hogar",
+      "restaurants": "Restaurante o bar",
+      "other": "Otro"
+    },
+    "monthlyVolume": {
+      "lt_10k": "Menos de USD 10.000",
+      "10k_50k": "USD 10.000 a 50.000",
+      "50k_250k": "USD 50.000 a 250.000",
+      "gt_250k": "Más de USD 250.000",
+      "unsure": "Aún no lo sé"
+    }
+  },
+  "errors": {
+    "name": "Escriba su nombre completo.",
+    "email": "Escriba un correo válido, como nombre@empresa.com.",
+    "company": "Escriba el nombre de su empresa.",
+    "phone": "Escriba un teléfono válido, como +1 305 555 0100.",
+    "businessType": "Elija su tipo de negocio.",
+    "monthlyVolume": "Elija un estimado de sus ventas mensuales con tarjeta.",
+    "message": "Su mensaje debe tener menos de 2.000 caracteres.",
+    "consentPrivacy": "Acepte la Política de privacidad para continuar.",
+    "verification": "No pudimos verificar esta solicitud. Recargue la página e intente de nuevo.",
+    "rateLimited": "Demasiados intentos desde esta conexión. Espere unos minutos e intente de nuevo.",
+    "generic": "No pudimos enviar su solicitud. Intente de nuevo o escriba a {email}."
+  },
+  "channels": {
+    "label": "Otras formas de contactarnos",
+    "email": "Correo",
+    "whatsapp": "WhatsApp",
+    "booking": "Agendar una llamada"
+  },
+  "floating": {
+    "open": "Contáctenos",
+    "close": "Cerrar opciones de contacto"
+  },
+  "email": {
+    "autoReply": {
+      "subject": "Recibimos su solicitud",
+      "greeting": "Hola, {firstName}:",
+      "body": "gracias por su interés en Walle. Recibimos su solicitud y una persona de nuestro equipo le responderá en un día hábil.",
+      "more": "Si desea agregar algo, responda a este correo.",
+      "signature": "— El equipo de Walle",
+      "privacy": "Política de privacidad",
+      "location": "Miami, FL"
+    },
+    "notification": {
+      "subject": "Nuevo lead: {company} · {businessType} · {monthlyVolume}",
+      "heading": "Nuevo lead",
+      "open": "Abrir en el admin",
+      "replyHint": "Responda a este correo para contestarle directamente al lead.",
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo",
+        "company": "Empresa",
+        "phone": "Teléfono",
+        "businessType": "Tipo de negocio",
+        "monthlyVolume": "Ventas mensuales con tarjeta",
+        "message": "Mensaje",
+        "consentMarketing": "Novedades del producto",
+        "locale": "Idioma",
+        "sourcePath": "Página de origen",
+        "landingSlug": "Landing",
+        "attribution": "Atribución"
+      },
+      "yes": "Sí",
+      "no": "No",
+      "none": "—"
+    }
+  }
+}

@@ -6,9 +6,16 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 
 ## Estado actual
 
-**Fase 1 en curso en local** (rama `phase/01-scaffold`, plan en `docs/plans/fase-01.md`). Etapa A (andamiaje) delegada a un subagente; después sigue la etapa B (sistema de diseño y cromo).
+**Fases 0, 1 y 2 cerradas y fusionadas a `main`** (2026-12-04). Rama activa: `phase/03-site`.
 
-Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan.
+En curso, en paralelo y en la misma carpeta (cada subagente con su `NEXT_DIST_DIR` y puerto): Fase 3 (páginas públicas, `.next`/3000), Fase 4 (contacto y leads, `.next-p4`/3400), Fase 6 (admin, `.next-p6`/3600). Después: Fase 5, 7, 8, 9 y 10.
+
+Infraestructura:
+- GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`.
+- Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, `ca-central-1`): 5 migraciones, RLS en todas las tablas, contenido sembrado, advisor de seguridad en 0.
+- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción. Dominio de producción: **https://walleflow.vercel.app** (también `walle-web-lac.vercel.app`). Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. **Faltan (las escribe el usuario)**: `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `IP_HASH_SALT`, y cuando existan `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`.
+
+Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan. El usuario autorizó terminar todas las fases y desplegar sin supervisión; notas para el handoff en `docs/plans/handoff-notas.md`.
 
 ## Fases
 
@@ -25,20 +32,20 @@ Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, di
 - [x] Proyecto de Supabase de Walle: `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, org "WalleFlow's Org"), único de la cuenta. Se conserva en `ca-central-1` aunque la spec pedía `us-east-1` (el usuario delegó la decisión el 2026-12-04; pendiente de anotar en `DECISIONS.md` como D-005 cuando termine la etapa A). Vercel: equipo `walle-flow`, sin proyecto aún
 
 ### Fase 1 · Base del proyecto y sistema de diseño
-- [ ] Next.js + TS strict + Tailwind v4 + ESLint/Prettier + scripts
-- [ ] next-intl con rutas localizadas + messages EN/ES
-- [ ] Tokens, Lato, primitivas de movimiento, Lenis
-- [ ] Nav, LangSwitch, menú móvil, Footer, botones, skip link, 404
-- [ ] Iconos y manifest
-- [ ] Cabeceras de seguridad (CSP report-only)
-- [ ] Vitest + Playwright + axe
+- [x] Next.js + TS strict + Tailwind v4 + ESLint/Prettier + scripts
+- [x] next-intl con rutas localizadas + messages EN/ES
+- [x] Tokens, Lato, primitivas de movimiento, Lenis
+- [x] Nav, LangSwitch, menú móvil, Footer, botones, skip link, 404
+- [x] Iconos y manifest
+- [x] Cabeceras de seguridad (CSP report-only)
+- [x] Vitest + Playwright + axe
 
 ### Fase 2 · Supabase: datos, seed y heartbeat
-- [ ] Migraciones + RLS + triggers + bucket `media`
-- [ ] `src/content/defaults/` + seed idempotente
-- [ ] Clientes `@supabase/ssr`, tipos, fetchers con fallback
-- [ ] `/api/cron/heartbeat` + `vercel.json`
-- [ ] Advisors en verde
+- [x] Migraciones + RLS + triggers + bucket `media`
+- [x] `src/content/defaults/` + seed idempotente
+- [x] Clientes `@supabase/ssr`, tipos, fetchers con fallback
+- [x] `/api/cron/heartbeat` + `vercel.json`
+- [x] Advisors en verde
 
 ### Fase 3 · Páginas públicas
 - [ ] Home (concepto libro mayor líquido)
