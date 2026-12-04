@@ -3,26 +3,40 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const isProd = process.env.NODE_ENV === 'production';
 
-/**
- * Base CSP, shipped in Report-Only mode until phase 9 (enforcement).
- * `upgrade-insecure-requests` is added in phase 9: browsers ignore it (and log a console
- * error) in a Report-Only policy.
- * `'unsafe-inline'` for scripts is temporary: statically rendered pages carry inline
- * bootstrap scripts, so phase 9 must move to hashes/nonce (see docs/DECISIONS.md).
+/*
+ * Content-Security-Policy of HTML pages: built per request by src/proxy.ts (nonce + active
+ * integrations, src/lib/security/csp.ts; enforced since phase 9, D-130). Only the static headers
+ * stay here, plus the minimal policy of the non-HTML routes the proxy does not see.
  */
-const cspDirectives = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? '' : " 'unsafe-eval'"}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-src 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
+
+/** Same value as NON_HTML_CSP in src/lib/security/csp.ts (kept literal: no `@/` alias here). */
+const nonHtmlCsp = "default-src 'none'; frame-ancestors 'none'";
+
+/** Routes that never return an HTML document (the proxy matcher skips them). */
+const nonHtmlSources = [
+  '/api/:path*',
+  '/sitemap.xml',
+  '/robots.txt',
+  '/llms.txt',
+  '/manifest.webmanifest',
+  '/.well-known/:path*',
+  '/og/:path*',
 ];
+
+/**
+ * Server Actions accept same-origin requests (Next checks Origin against Host). Extra allowed
+ * hosts: the canonical site host and the two production `*.vercel.app` aliases. Never a wildcard.
+ */
+function serverActionOrigins(): string[] {
+  const hosts = new Set(['walleflow.vercel.app', 'walle-web-lac.vercel.app']);
+  try {
+    const site = process.env.NEXT_PUBLIC_SITE_URL;
+    if (site) hosts.add(new URL(site).host);
+  } catch {
+    // Invalid NEXT_PUBLIC_SITE_URL: only the explicit hosts above.
+  }
+  return [...hosts];
+}
 
 const permissionsPolicy = [
   'accelerometer',
@@ -48,7 +62,8 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: permissionsPolicy },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-  { key: 'Content-Security-Policy-Report-Only', value: cspDirectives.join('; ') },
+  // Legacy clickjacking protection next to CSP `frame-ancestors 'none'` (old browsers).
+  { key: 'X-Frame-Options', value: 'DENY' },
   ...(isProd
     ? [
         {
@@ -64,8 +79,20 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    serverActions: { allowedOrigins: serverActionOrigins() },
+  },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    // Phase 7: Vercel preview deployments are never indexed (docs/05; robots.ts disallows all).
+    const previewHeaders =
+      process.env.VERCEL_ENV === 'preview' ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : [];
+    return [
+      { source: '/:path*', headers: [...securityHeaders, ...previewHeaders] },
+      ...nonHtmlSources.map((source) => ({
+        source,
+        headers: [{ key: 'Content-Security-Policy', value: nonHtmlCsp }],
+      })),
+    ];
   },
 };
 

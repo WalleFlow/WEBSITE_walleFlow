@@ -16,6 +16,8 @@ function slug(key: string): string {
 }
 
 async function settle(page: Page) {
+  // Full-page captures do not scroll, so sections with content-visibility: auto would stay unpainted.
+  await page.addStyleTag({ content: '[data-defer]{content-visibility:visible!important}' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
 }
@@ -74,6 +76,73 @@ test.describe('states', () => {
       await page.keyboard.press('Tab'); // first nav link
       await page.waitForTimeout(500);
       await page.screenshot({ path: `${OUT}/${locale}-state-focus-1440.png` });
+    });
+  }
+});
+
+// Phase 3 · Home motion states and interactive pieces.
+async function journeyAt(page: Page, progress: number) {
+  await page.evaluate((p) => {
+    const pin = document.querySelector<HTMLElement>('[data-journey-pin]')!;
+    const top = pin.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, top + (pin.offsetHeight - window.innerHeight) * p);
+  }, progress);
+  await page.waitForTimeout(1100);
+}
+
+test.describe('home motion', () => {
+  for (const locale of routing.locales) {
+    const home = locale === 'en' ? '/' : '/es';
+
+    for (const width of WIDTHS) {
+      test(`${locale} hero after the load choreography (${width})`, async ({ page }) => {
+        await page.setViewportSize({ width, height: HEIGHT[width] ?? 900 });
+        await page.goto(home);
+        await settle(page);
+        await page.locator('[data-home][data-journey="on"]').waitFor({ timeout: 8000 });
+        await page.screenshot({ path: `${OUT}/${locale}-state-hero-${width}.png` });
+      });
+    }
+
+    test(`${locale} pinned journey steps and settled moment (1440)`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(home);
+      await settle(page);
+      await page.locator('[data-home][data-journey="on"]').waitFor({ timeout: 8000 });
+      for (const [name, progress] of [
+        ['step1', 0.12],
+        ['step2', 0.45],
+        ['step3', 0.7],
+        ['settled', 0.92],
+      ] as const) {
+        await journeyAt(page, progress);
+        await page.screenshot({ path: `${OUT}/${locale}-state-journey-${name}-1440.png` });
+      }
+    });
+
+    test(`${locale} home with reduced motion (1440)`, async ({ browser }) => {
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      await page.goto(home);
+      await settle(page);
+      await page.screenshot({ path: `${OUT}/${locale}-state-home-reduced-1440.png`, fullPage: true });
+      await context.close();
+    });
+
+    test(`${locale} FAQ item open (390)`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(locale === 'en' ? '/how-it-works' : '/es/como-funciona');
+      await settle(page);
+      const item = page.locator('[data-faq] details').nth(1);
+      await item.locator('summary').click();
+      await page.waitForTimeout(700);
+      await item.scrollIntoViewIfNeeded();
+      await page.evaluate(() => window.scrollBy(0, -120));
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: `${OUT}/${locale}-state-faq-open-390.png` });
     });
   }
 });

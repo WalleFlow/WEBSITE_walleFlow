@@ -1,0 +1,33 @@
+name: Heartbeat backup
+
+# Optional backup of the Vercel cron (docs/07): calls the heartbeat endpoint every 3 days so the
+# Supabase project never pauses for inactivity. It does nothing until the repository has an
+# Actions secret named CRON_SECRET (same value as in Vercel) and, optionally, a repository
+# variable SITE_URL (defaults to the production *.vercel.app URL).
+
+on:
+  schedule:
+    - cron: "17 14 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    name: Ping heartbeat
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://walleflow.vercel.app' }}
+    steps:
+      - name: Skip when the secret is not configured
+        if: ${{ env.CRON_SECRET == '' }}
+        run: echo "CRON_SECRET is not set in Actions secrets; nothing to do."
+
+      - name: Call the heartbeat endpoint
+        if: ${{ env.CRON_SECRET != '' }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${SITE_URL}/api/cron/heartbeat"

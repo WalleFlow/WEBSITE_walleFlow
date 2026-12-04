@@ -1,0 +1,21 @@
+{
+  "sample": "Ejemplo",
+  "card": "Tarjeta",
+  "pay": "Pagar",
+  "payAmount": "Pagar {amount}",
+  "paymentLink": "Enlace de pago",
+  "invoice": "Factura",
+  "total": "Total",
+  "scanToPay": "Escanee para pagar",
+  "paid": "Pagado con tarjeta",
+  "deposit": "Depósito",
+  "walletLabel": "Billetera del negocio",
+  "walletSign": "+",
+  "walletAmount": "232.80",
+  "walletCurrency": "USDC",
+  "netOfFees": "Ejemplo · neto de comisiones",
+  "recordTitle": "Registro del pago",
+  "recordApprovedValue": "$240.00",
+  "recordConvertedValue": "232.80 USDC",
+  "recordSettledValue": "Su billetera"
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import { ctaAttributes } from '@/lib/tracking/cta';
 import { LazyMotion, m, useDragControls, type PanInfo } from 'motion/react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { easeIos, reducedFade, springs } from '@/components/motion/springs';
@@ -178,6 +179,7 @@ export function MobileMenu({ items, labels, langLabels, className }: MobileMenuP
                     href={item.href}
                     aria-current={state}
                     onClick={requestClose}
+                    {...(item.href === '/contact' ? ctaAttributes('contact', 'nav_mobile_list') : {})}
                     className={cn(
                       'flex min-h-14 items-center text-[2rem] leading-[1.1] font-black tracking-[-0.025em] transition-colors duration-200',
                       state ? 'text-fg-strong' : 'text-fg hover:text-fg-strong',
@@ -195,6 +197,7 @@ export function MobileMenu({ items, labels, langLabels, className }: MobileMenuP
           <LangSwitch labels={langLabels} className="self-start" />
           <Link
             href="/contact"
+            {...ctaAttributes('request_access', 'nav_mobile')}
             onClick={requestClose}
             className="flex h-13 w-full items-center justify-center rounded-pill bg-(--btn-primary-bg) text-[1.0625rem] font-bold text-(--btn-primary-fg) shadow-[inset_0_1px_0_rgb(255_255_255/0.28)] transition-[scale] duration-(--duration-spring-ui) ease-(--ease-spring-ui) active:scale-97"
           >

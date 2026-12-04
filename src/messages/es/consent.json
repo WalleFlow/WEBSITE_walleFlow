@@ -1,0 +1,104 @@
+{
+  "banner": {
+    "label": "Aviso de cookies",
+    "title": "Sus opciones de privacidad.",
+    "body": "Usamos cookies para que este sitio funcione y, con su permiso, para medir el tráfico y el rendimiento de nuestros anuncios.",
+    "acceptAll": "Aceptar todas",
+    "reject": "Rechazar no esenciales",
+    "choose": "Elegir"
+  },
+  "preferences": {
+    "title": "Configuración de cookies",
+    "close": "Cerrar",
+    "save": "Guardar opciones",
+    "alwaysActive": "Siempre activas",
+    "gpc": "Su navegador envía la señal Global Privacy Control, así que el marketing permanece desactivado.",
+    "policy": "Política de cookies"
+  },
+  "categories": {
+    "necessary": {
+      "name": "Necesarias",
+      "description": "Necesarias para que el sitio funcione y recuerde sus opciones."
+    },
+    "analytics": {
+      "name": "Analítica",
+      "description": "Nos ayudan a entender cómo se usa el sitio."
+    },
+    "marketing": {
+      "name": "Marketing",
+      "description": "Nos permiten medir nuestros anuncios y mostrarle anuncios relevantes en otras plataformas."
+    }
+  },
+  "footer": {
+    "cookieSettings": "Configuración de cookies",
+    "privacyChoices": "Sus opciones de privacidad"
+  },
+  "cookieTable": {
+    "caption": "Cookies que usa este sitio web",
+    "name": "Nombre",
+    "provider": "Proveedor",
+    "purpose": "Finalidad",
+    "category": "Categoría",
+    "duration": "Duración",
+    "firstParty": "Walle (primera parte)",
+    "categories": {
+      "necessary": "Necesaria",
+      "analytics": "Analítica",
+      "marketing": "Marketing"
+    },
+    "rows": {
+      "consent": {
+        "purpose": "Guarda sus opciones de cookies y la versión de la Política de cookies que vio.",
+        "duration": "180 días"
+      },
+      "locale": {
+        "purpose": "Recuerda el idioma que eligió para el sitio web.",
+        "duration": "Sesión"
+      },
+      "geo": {
+        "purpose": "Guarda el país de su conexión durante esta visita, solo para aplicar las reglas de privacidad de su región.",
+        "duration": "Sesión"
+      },
+      "attribution": {
+        "purpose": "Registra cómo llegó al sitio web (sitio de origen, primera página y parámetros de campaña).",
+        "duration": "90 días"
+      },
+      "admin": {
+        "purpose": "Mantiene la sesión del equipo en el área privada de administración. No se usa con los visitantes públicos.",
+        "duration": "Hasta cerrar sesión (hasta 400 días)"
+      },
+      "leadEvent": {
+        "purpose": "Solo con consentimiento de marketing, después de enviar un formulario: vincula el envío a este navegador para que la conversión solo se comunique a las herramientas publicitarias desde el dispositivo que lo envió. No contiene datos personales.",
+        "duration": "2 horas"
+      },
+      "gtm": {
+        "purpose": "Carga las etiquetas de medición que configura nuestro equipo. Las etiquetas que carga respetan sus opciones y pueden usar las cookies indicadas para cada herramienta.",
+        "duration": "No usa cookies propias"
+      },
+      "ga4": {
+        "purpose": "Distingue las visitas y mide cómo se usa el sitio web.",
+        "duration": "Hasta 2 años"
+      },
+      "googleAds": {
+        "purpose": "Mide qué anuncios llevan a una solicitud de acceso.",
+        "duration": "90 días"
+      },
+      "metaPixel": {
+        "purpose": "Mide el rendimiento de nuestros anuncios en las plataformas de Meta y relaciona los clics en anuncios con las visitas.",
+        "duration": "90 días"
+      },
+      "tiktok": {
+        "purpose": "Mide el rendimiento de nuestros anuncios en TikTok y relaciona los clics en anuncios con las visitas.",
+        "duration": "Hasta 13 meses"
+      },
+      "linkedin": {
+        "purpose": "Mide el rendimiento de nuestros anuncios en LinkedIn y relaciona los clics en anuncios con las visitas.",
+        "duration": "Hasta 1 año"
+      },
+      "clarity": {
+        "purpose": "Registra interacciones anonimizadas (clics, desplazamiento) para mejorar el sitio web.",
+        "duration": "Hasta 1 año"
+      }
+    }
+  }
+}

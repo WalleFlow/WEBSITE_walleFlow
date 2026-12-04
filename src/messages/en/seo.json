@@ -1,0 +1,12 @@
+{
+  "ogAlt": "{siteName} logo with the headline “{headline}”",
+  "breadcrumbHome": "Home",
+  "llms": {
+    "operatedBy": "{siteName} is operated by {legalName}.",
+    "basedIn": "Based in {location}.",
+    "contact": "Contact: {email}",
+    "pages": "Pages",
+    "legal": "Legal",
+    "spanish": "Spanish version"
+  }
+}

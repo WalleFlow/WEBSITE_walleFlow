@@ -27,12 +27,15 @@
     "postinstall": "node scripts/messages-index.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed.ts",
     "db:types": "npx --yes supabase gen types typescript --project-id ymnywmsyeujxyyvfvlla --schema public > src/lib/supabase/database.types.ts",
-    "secrets:local": "node scripts/ensure-local-secrets.mjs"
+    "secrets:local": "node scripts/ensure-local-secrets.mjs",
+    "admin:invite": "node --env-file=.env.local scripts/admin-invite.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "lenis": "^1.3.30",
     "lucide-react": "^1.87.0",
     "motion": "^14.14.0",

@@ -14,3 +14,29 @@
 10. **"Emitido por un tercero regulado".** Los artículos y el sitio describen así al USDC (texto aprobado en `docs/03`). Es una afirmación sobre el emisor que el abogado puede querer suavizar.
 11. **Dirección.** Algunos documentos dicen "Nuestra ubicación es {{address}}"; la dirección completa sigue siendo decisión pendiente del equipo.
 12. **Términos jurídicos en español.** Revisar "Acuerdo de comercio", "sociedad de responsabilidad limitada (LLC) de Florida" y "fiscal general (*attorney general*)".
+
+## Pendientes del equipo (formulario y correos, fase 4)
+
+- **Turnstile:** crear el widget en Cloudflare (hostnames `walleflow.vercel.app`, `localhost` y luego el dominio) y escribir `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` en Vercel. Hasta entonces el formulario se protege con honeypot, tiempo mínimo y límite de tasa (D-017).
+- **Resend:** `RESEND_API_KEY`, dominio de envío `send.walleflow.com` verificado en el DNS. Hasta entonces los leads se guardan pero no se envía ningún correo.
+- **Destinatarios de leads:** lista vacía en Admin → Configuración; sin ella no hay notificación interna.
+- **Textos añadidos que no estaban en `docs/03`** (revisar en el admin): error de teléfono, error de mensaje demasiado largo, opción "Choose one", aviso "(opens in a new tab)", título del éxito, etiquetas de canales y del botón flotante.
+- La notificación interna va siempre en inglés; la respuesta automática, en el idioma del lead.
+- El botón flotante de contacto está apagado por defecto.
+
+## Pendientes del equipo (panel admin, fase 6)
+
+**Primer administrador:** `npm run admin:invite -- persona@walleflow.com "Nombre Apellido"` (rol admin por defecto; `--role=editor` para editor). La persona abre el enlace del correo, define una contraseña de al menos 12 caracteres y enrola su TOTP en una app autenticadora.
+
+**Ajustes de Supabase Auth que solo se pueden hacer en el dashboard:**
+- Desactivar el registro público (sign-ups).
+- Site URL = URL de producción; Redirect URLs: añadir `/admin/auth/callback` y `/admin/auth/confirm` (producción, previews y `http://localhost:3000`).
+- Plantillas de correo "Invite" y "Reset password": enlazar a `{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite` (o `type=recovery`).
+- Activar CAPTCHA con Turnstile (junto con `NEXT_PUBLIC_TURNSTILE_SITE_KEY`).
+- Longitud mínima de contraseña 12 y protección contra contraseñas filtradas.
+- Mantener MFA TOTP activo, configurar SMTP propio (Resend) y revisar los límites de tasa.
+
+**Parcial / conocido:**
+- Los artículos "programados" se guardan, pero nada los pasa a "publicados" todavía (D-070).
+- Una subida de imagen iniciada y no terminada deja un archivo huérfano en Storage (D-065).
+- Las filas de auditoría creadas por las pruebas permanecen (el registro es solo de inserción).

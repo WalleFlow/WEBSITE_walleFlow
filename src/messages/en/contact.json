@@ -1,0 +1,93 @@
+{
+  "form": {
+    "label": "Request access to Walle",
+    "name": "Full name",
+    "email": "Work email",
+    "company": "Company name",
+    "phone": "Phone (optional)",
+    "businessType": "Business type",
+    "monthlyVolume": "Estimated monthly card sales",
+    "message": "How can we help? (optional)",
+    "consentPrivacy": "I agree to the <link>Privacy Policy</link>.",
+    "consentMarketing": "Send me occasional product updates.",
+    "choose": "Choose one",
+    "newTab": "(opens in a new tab)",
+    "honeypot": "Leave this field empty",
+    "submit": "Send request",
+    "pending": "Sending…",
+    "success": "Thanks, {firstName}. We received your request and will reply to {email} within one business day.",
+    "successTitle": "Request received."
+  },
+  "options": {
+    "businessType": {
+      "rentals": "Boat or car rentals",
+      "home_services": "Construction or home services",
+      "restaurants": "Restaurant or bar",
+      "other": "Other"
+    },
+    "monthlyVolume": {
+      "lt_10k": "Under $10,000",
+      "10k_50k": "$10,000–$50,000",
+      "50k_250k": "$50,000–$250,000",
+      "gt_250k": "Over $250,000",
+      "unsure": "Not sure yet"
+    }
+  },
+  "errors": {
+    "name": "Enter your full name.",
+    "email": "Enter a valid email, like name@company.com.",
+    "company": "Enter your company name.",
+    "phone": "Enter a valid phone number, like +1 305 555 0100.",
+    "businessType": "Choose your business type.",
+    "monthlyVolume": "Choose an estimate of your monthly card sales.",
+    "message": "Keep your message under 2,000 characters.",
+    "consentPrivacy": "Accept the Privacy Policy to continue.",
+    "verification": "We couldn't verify this request. Reload the page and try again.",
+    "rateLimited": "Too many attempts from this connection. Wait a few minutes and try again.",
+    "generic": "We couldn't send your request. Try again, or write to {email}."
+  },
+  "channels": {
+    "label": "Other ways to reach us",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "booking": "Book a call"
+  },
+  "floating": {
+    "open": "Contact us",
+    "close": "Close contact options"
+  },
+  "email": {
+    "autoReply": {
+      "subject": "We received your request",
+      "greeting": "Hello,",
+      "body": "thanks for your interest in Walle. We received your request and a member of our team will reply within one business day.",
+      "more": "If you'd like to add anything, just reply to this email.",
+      "signature": "— The Walle team",
+      "privacy": "Privacy Policy",
+      "location": "Miami, FL"
+    },
+    "notification": {
+      "subject": "New lead: {company} · {businessType} · {monthlyVolume}",
+      "heading": "New lead",
+      "open": "Open in admin",
+      "replyHint": "Reply to this email to answer the lead directly.",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "company": "Company",
+        "phone": "Phone",
+        "businessType": "Business type",
+        "monthlyVolume": "Monthly card sales",
+        "message": "Message",
+        "consentMarketing": "Product updates",
+        "locale": "Language",
+        "sourcePath": "Source page",
+        "landingSlug": "Landing",
+        "attribution": "Attribution"
+      },
+      "yes": "Yes",
+      "no": "No",
+      "none": "—"
+    }
+  }
+}

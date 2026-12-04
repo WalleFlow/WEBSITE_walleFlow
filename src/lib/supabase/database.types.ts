@@ -694,11 +694,25 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      consume_rate_limit: {
+        Args: { p_keys: string[]; p_limits: number[]; p_window_seconds: number[] };
+        Returns: number;
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       publish_content_section: {
         Args: { p_locale: string; p_page: string; p_section: string };
         Returns: undefined;
+      };
+      publish_legal_document: {
+        Args: {
+          p_body_md: string;
+          p_doc_key: string;
+          p_effective_date: string;
+          p_locale: string;
+          p_version: string;
+        };
+        Returns: string;
       };
     };
     Enums: {

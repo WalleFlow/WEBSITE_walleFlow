@@ -1,0 +1,43 @@
+title = "Walle gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret key (sb_secret_...)"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}\b'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "resend-api-key"
+description = "Resend API key (re_...)"
+regex = '''\bre_[A-Za-z0-9]{6,}_[A-Za-z0-9]{16,}\b'''
+keywords = ["re_"]
+
+[[rules]]
+id = "cloudflare-turnstile-secret"
+description = "Cloudflare Turnstile secret key (0x4...)"
+regex = '''\b0x4[A-Za-z0-9_-]{30,}\b'''
+keywords = ["0x4"]
+
+[[allowlists]]
+description = "Known non-secret values"
+paths = [
+  '''^\.env\.example$''',
+  '''(^|/)package-lock\.json$''',
+]
+regexes = [
+  # Dummy publishable key used as a test stub in tests/unit/content-fetchers.test.ts
+  '''sb_publishable_test_only''',
+]
+
+# Test fixtures use random-looking UUIDs and dummy signing keys. Only the generic entropy rule is
+# relaxed under tests/; the provider-specific rules (Supabase, Resend, Turnstile, the defaults for
+# cloud keys, private keys, JWTs…) still apply there.
+[[allowlists]]
+description = "High-entropy fixtures in tests (generic rule only)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^tests/''',
+]

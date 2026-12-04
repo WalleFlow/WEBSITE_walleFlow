@@ -1,0 +1,20 @@
+{
+  "title": "Landings de campaña",
+  "description": "Páginas /lp/[slug] para pauta: una sola meta (el formulario), noindex por defecto.",
+  "new": "Nueva landing",
+  "empty": "No hay landings todavía.",
+  "columns": { "name": "Nombre interno", "slugs": "URLs", "vertical": "Vertical", "status": "Estado" },
+  "back": "Landings",
+  "newTitle": "Nueva landing",
+  "sharedCard": "Configuración común",
+  "localizedCard": "Textos por idioma",
+  "localizedHint": "Cada idioma tiene su propia URL. Las variantes de titular se eligen con ?v=clave en el anuncio.",
+  "testUrls": "URLs de prueba con UTM",
+  "testUrlsHint": "Úsalas para probar la atribución antes de lanzar la campaña.",
+  "saved": "Landing guardada.",
+  "invalid": "Hay campos con errores. Revisa los marcados.",
+  "delete": "Eliminar landing",
+  "deleteTitle": "¿Eliminar esta landing?",
+  "deleteBody": "Se eliminará en ambos idiomas. Los anuncios que apunten a ella dejarán de funcionar.",
+  "noindexBadge": "noindex"
+}

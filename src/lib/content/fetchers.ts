@@ -24,6 +24,7 @@ import { readDefaultLegalMarkdown } from '@/content/defaults/legal';
 import { defaultSiteSettings } from '@/content/defaults/settings';
 import { createPublicClient } from '@/lib/supabase/public';
 import { logContentFallback } from './log';
+import { isPreviewRequest } from './preview';
 import { cacheTags } from './tags';
 
 /*
@@ -40,6 +41,13 @@ async function fetchPublishedSections(
   page: ContentPage,
   locale: ContentLocale,
 ): Promise<Map<string, unknown> | null> {
+  // Draft Mode (admin preview): drafts override published rows, read with the staff
+  // session. Off for every normal visitor, so pages stay static (see ./preview.ts).
+  if (await isPreviewRequest()) {
+    const { fetchDraftSections } = await import('./draft');
+    const draftRows = await fetchDraftSections(page, locale);
+    if (draftRows) return draftRows;
+  }
   const client = createPublicClient({ tags: [cacheTags.content(page, locale)] });
   if (!client) {
     logContentFallback('getSection', 'not_configured');

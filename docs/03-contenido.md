@@ -244,7 +244,7 @@ Cada página de vertical termina con 3 FAQs relevantes y el bloque `home.cta`.
 ## Correos (Resend)
 
 - **Notificación interna** — Asunto: `New lead: {company} · {businessType} · {monthlyVolume}`. Cuerpo: todos los campos, idioma, página de origen, UTM y clic IDs, y botón "Open in admin" a `/admin/leads/{id}`. Responder-a: el correo del lead.
-- **Respuesta automática** — EN asunto: "We received your request" · cuerpo: Hi {firstName}, thanks for your interest in Walle. We received your request and a member of our team will reply within one business day. If you'd like to add anything, just reply to this email. — The Walle team. · ES asunto: "Recibimos su solicitud" · cuerpo: Hola, {firstName}: gracias por su interés en Walle. Recibimos su solicitud y una persona de nuestro equipo le responderá en un día hábil. Si desea agregar algo, responda a este correo. — El equipo de Walle. Pie: razón social, Miami, FL, enlace a la Política de privacidad. HTML con marca (logotipo, verde y crema) + versión de texto plano.
+- **Respuesta automática** — EN asunto: "We received your request" · cuerpo: Hello, thanks for your interest in Walle. We received your request and a member of our team will reply within one business day. If you'd like to add anything, just reply to this email. — The Walle team. · ES asunto: "Recibimos su solicitud" · cuerpo: Hola: gracias por su interés en Walle. Recibimos su solicitud y una persona de nuestro equipo le responderá en un día hábil. Si desea agregar algo, responda a este correo. — El equipo de Walle. Saludo genérico, sin ningún dato escrito por el visitante (SA-005). Pie: razón social, Miami, FL, enlace a la Política de privacidad. HTML con marca (logotipo, verde y crema) + versión de texto plano.
 
 ---
 

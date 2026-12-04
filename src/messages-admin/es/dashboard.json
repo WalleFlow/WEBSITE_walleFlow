@@ -1,0 +1,22 @@
+{
+  "title": "Inicio",
+  "greeting": "Hola, {name}",
+  "description": "Resumen de los últimos días.",
+  "last7": "Leads · últimos 7 días",
+  "last30": "Leads · últimos 30 días",
+  "newLeads": "Leads sin atender",
+  "bySource": "Por fuente (30 días)",
+  "byVertical": "Por vertical (30 días)",
+  "direct": "Directo / sin UTM",
+  "latest": "Últimos leads",
+  "viewAll": "Ver todos",
+  "noLeads": "Todavía no hay leads.",
+  "heartbeat": "Heartbeat",
+  "quickLinks": "Accesos rápidos",
+  "links": {
+    "leads": "Revisar leads nuevos",
+    "content": "Editar textos del sitio",
+    "faqs": "Preguntas frecuentes",
+    "media": "Subir imágenes"
+  }
+}

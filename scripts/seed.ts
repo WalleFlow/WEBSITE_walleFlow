@@ -231,6 +231,58 @@ async function seedPosts(): Promise<number> {
   return rows.length;
 }
 
+interface Titled {
+  title: string;
+  body: string;
+}
+
+/**
+ * Example campaign landings (plan phase 5): rentals vertical, EN and ES, assembled ONLY from
+ * approved copy already in the defaults (rentals hero and uses, Home headlines as variants,
+ * Home CTA label). Seeded as UNPUBLISHED drafts with noindex; never overwritten, not even with
+ * --force (the team edits them in Admin → Landings).
+ */
+async function seedLandings(): Promise<number> {
+  const slugs: Record<Locale, string> = {
+    en: 'boat-and-car-rentals',
+    es: 'alquiler-de-botes-y-autos',
+  };
+  const rows = locales.map((locale) => {
+    const rentals = readJson<{ hero: { title: string; lead: string }; uses: { items: Titled[] } }>(
+      `${locale}/rentals.json`,
+    );
+    const home = readJson<{
+      hero: { title: string; primaryCta: { label: string } };
+      wait: { title: string };
+    }>(`${locale}/home.json`);
+    return {
+      translation_key: 'example-rentals',
+      locale,
+      slug: slugs[locale],
+      internal_name: 'Example · Rentals',
+      vertical: 'rentals',
+      content: {
+        headline: rentals.hero.title,
+        subheadline: rentals.hero.lead,
+        benefits: rentals.uses.items.slice(0, 3),
+        ctaLabel: home.hero.primaryCta.label,
+      } as unknown as Json,
+      headline_variants: [
+        { key: 'wallet', headline: home.hero.title },
+        { key: 'fast', headline: home.wait.title },
+      ] as unknown as Json,
+      form_variant: 'default',
+      is_published: false,
+      noindex: true,
+    };
+  });
+  const { error } = await db
+    .from('landing_pages')
+    .upsert(rows, { onConflict: 'locale,slug', ignoreDuplicates: true });
+  if (error) fail(`landing_pages (${error.code ?? 'error'}): ${error.message}`);
+  return rows.length;
+}
+
 const results = {
   content_sections: await seedContent(),
   faqs: await seedFaqs(),
@@ -238,6 +290,7 @@ const results = {
   legal_documents: await seedLegal(),
   settings: await seedSettings(),
   posts: await seedPosts(),
+  landing_pages: await seedLandings(),
 };
 
 console.log(`Seed complete (${force ? 'force: rows overwritten' : 'existing rows kept'}).`);

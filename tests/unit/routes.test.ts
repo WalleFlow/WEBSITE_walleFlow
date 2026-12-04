@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getDefaultPage, pageKeys } from '@/content/defaults';
+import { getDefaultSection, getDefaultSeo } from '@/content/defaults/content';
+import { seoRouteKeys } from '@/content/schema/seo';
 import { pathnames, routing } from '@/lib/i18n/routing';
 import { legalDocs, solutionSlugs } from '@/lib/routes';
 
@@ -51,16 +52,18 @@ describe('route table', () => {
 });
 
 describe('default page content', () => {
-  it('exists in every locale for every routed page', () => {
+  it('has an SEO entry and a hero title in every locale for every routed page', () => {
     const routedKeys = entries.map(([key]) => (key === '/' ? 'home' : key.split('/').pop()!));
-    expect([...routedKeys].sort()).toEqual([...pageKeys].sort());
+    expect([...routedKeys].sort()).toEqual([...seoRouteKeys].sort());
 
     for (const locale of routing.locales) {
-      for (const key of pageKeys) {
-        const page = getDefaultPage(locale, key);
-        expect(page.title.length, `${locale}.${key}.title`).toBeGreaterThan(0);
-        expect(page.seo.title.length).toBeGreaterThan(0);
-        expect(page.seo.description.length).toBeGreaterThan(0);
+      for (const key of seoRouteKeys) {
+        const seo = getDefaultSeo(key, locale);
+        expect(seo.title.length, `${locale}.${key}.title`).toBeGreaterThan(0);
+        expect(seo.description.length).toBeGreaterThan(0);
+      }
+      for (const key of ['home', 'how-it-works', 'solutions', 'security', 'about', 'thank-you'] as const) {
+        expect(getDefaultSection(key, 'hero', locale).title.length, `${locale}.${key}.hero`).toBeGreaterThan(0);
       }
     }
   });
