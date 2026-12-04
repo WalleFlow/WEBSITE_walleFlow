@@ -6,7 +6,7 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 
 ## Estado actual
 
-**Fases 0 a 9 cerradas y fusionadas a `main`** (2026-12-04, merge `6b9ca3b`). **Producción desplegada: https://walleflow.vercel.app** (EN) y `/es` (ES). Fase 10 en cierre: QA final independiente sobre la URL pública (`docs/QA_FINAL.md`) y entrega (`docs/HANDOFF.md`).
+**Fases 0 a 10 cerradas y fusionadas a `main`** (2026-12-04, `0e0213f`). **Producción desplegada: https://walleflow.vercel.app** (EN) y `/es` (ES). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`. Lo que queda depende del propietario.
 
 Qué falta, y de quién depende:
 - **Del propietario** (detalle en `docs/HANDOFF.md`, sección 1): importar en Vercel las tres variables secretas (`SUPABASE_SECRET_KEY`, `CRON_SECRET`, `IP_HASH_SALT`; hay un archivo local listo, `.env.vercel-import`) y redesplegar; primer usuario del admin; ajustes de Supabase Auth; Turnstile; Resend; plan de Vercel; repo privado; decisiones de negocio; revisión legal; dominio.
@@ -110,6 +110,11 @@ Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por e
 - [ ] Reglas del Firewall de Vercel (el conector no tiene permiso; las rutas de escaneo ya se responden con 404 desde `src/proxy.ts`, D-172)
 
 ### Fase 10 · Despliegue
-- [ ] Vercel (plan confirmado), variables, cron, producción pública
-- [ ] QA final sobre `*.vercel.app`
-- [ ] `docs/HANDOFF.md`
+- [x] Producción pública en Vercel: https://walleflow.vercel.app (`main` en `0e0213f`), variables públicas puestas, cron del latido definido en `vercel.json`
+- [x] QA final independiente sobre la URL pública: `docs/QA_FINAL.md` (24 puntos: 14 pasan, 6 no verificables sin las credenciales del propietario, 4 fallos de los que 3 dependen del propietario). Hallazgos: ninguno crítico ni alto; QA-001 a QA-006 cerrados (D-174–D-177), QA-007 del propietario
+- [x] Medición de referencia (PageSpeed Insights, móvil, producción): Home 97 · 100 · 100 · 100 (LCP 0,9 s, TBT 190 ms, CLS 0); Contacto 100 · 100 · 100 · 100. Observatory de Mozilla: A+ (120)
+- [x] `docs/HANDOFF.md`
+- [x] Protección de `main` en GitHub (pull request + CI, análisis de secretos y CodeQL; sin `force-push`)
+- [ ] **Del propietario**: variables secretas en Vercel (`.env.vercel-import`) y redespliegue; plan de Vercel confirmado; primer usuario del admin; Supabase Auth; Turnstile; Resend; analítica y firewall de Vercel; repositorio privado; dominio `walleflow.com`
+
+Para retomar: leer `docs/HANDOFF.md` sección 1 (pasos del propietario) y `docs/QA_FINAL.md`. Cuando las variables secretas estén en Vercel, repetir en producción: envío del formulario, latido (`/api/cron/heartbeat` con `CRON_SECRET`), inicio de sesión del admin con MFA y exportación de leads.
