@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import { RevealLines } from './Lines';
 
 interface PageSectionProps {
   /** Id of the H2, used for aria-labelledby. */
@@ -17,7 +18,8 @@ interface PageSectionProps {
 /**
  * A content section of an inner page: H2 on the text edge of the ledger (column 2 plus the ledger
  * gap; on phones the gutter plus the gap, like the hero), content below on the same edge. Children
- * are placed on the 12-column grid.
+ * are placed on the 12-column grid. A string H2 reveals line by line behind a mask when it enters
+ * (`data-rise-from="lines"`); give rising blocks `data-rise` and `--rise-i` (see `riseStyle`).
  */
 export function PageSection({
   titleId,
@@ -40,12 +42,14 @@ export function PageSection({
           {title ? (
             <h2
               id={titleId}
+              data-rise=""
+              data-rise-from={typeof title === 'string' ? 'lines' : undefined}
               className={cn(
                 'col-span-4 ledger-pad text-h2 text-fg-strong md:col-span-10 lg:col-span-8 md:col-start-2 lg:col-start-2',
                 titleClassName,
               )}
             >
-              {title}
+              {typeof title === 'string' ? <RevealLines text={title} /> : title}
             </h2>
           ) : null}
           {children}
@@ -66,3 +70,8 @@ export const bodyColumn = 'col-span-4 ledger-pad md:col-span-11 md:col-start-2';
  * on the gutter below 768px and on the ledger text edge from there up.
  */
 export const bodyColumnFlush = 'col-span-4 md:col-span-11 md:ledger-pad md:col-start-2';
+
+/** Stagger of the i-th rising block of a list (`data-rise` + `--rise-i`, src/styles/motion.css). */
+export function riseStyle(index: number): React.CSSProperties {
+  return { '--rise-i': Math.min(index, 6) } as React.CSSProperties;
+}

@@ -7,7 +7,7 @@ import { MoneyTable } from '@/components/site/how/MoneyTable';
 import { OpenBook } from '@/components/site/how/OpenBook';
 import { StartSteps } from '@/components/site/how/StartSteps';
 import { PageHero } from '@/components/site/PageHero';
-import { bodyColumn, bodyColumnFlush, PageSection } from '@/components/site/PageSection';
+import { bodyColumn, bodyColumnFlush, PageSection, riseStyle } from '@/components/site/PageSection';
 import { getFaqs, getPageContent, getSection } from '@/lib/content';
 import { resolveLocale } from '@/lib/i18n/locale';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -33,6 +33,8 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
+      {/* Graphic slot: the custody flow diagram (FlowDiagram) is wired here after the v2 merge, as
+          `graphic={...}` on PageHero. */}
       <PageHero title={how.hero.title} lead={how.hero.lead} tall />
 
       <PageSection titleId="how-sees-title" title={how.sees.title}>
@@ -55,8 +57,8 @@ export default async function Page({ params }: PageProps) {
 
       <PageSection titleId="how-glossary-title" title={how.glossary.title}>
         <dl className={`${bodyColumn} grid gap-x-[clamp(32px,4vw,64px)] md:grid-cols-2`}>
-          {how.glossary.terms.map((term) => (
-            <div key={term.term} className="border-t border-hairline py-6">
+          {how.glossary.terms.map((term, index) => (
+            <div key={term.term} data-rise="" style={riseStyle(index)} className="border-t border-hairline py-6">
               <dt className="text-[1.125rem] font-bold text-fg-strong">{term.term}</dt>
               <dd className="mt-2 max-w-[48ch] text-fg-muted">{term.definition}</dd>
             </div>

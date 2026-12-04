@@ -3,6 +3,8 @@ import type { SiteSettingsData } from '@/content/schema/settings';
 import { FooterConsentLinks } from '@/components/consent/FooterConsentLinks';
 import { getPageContent, getSettings } from '@/lib/content';
 import { Link } from '@/lib/i18n/navigation';
+import { Wordmark } from './graphics/Wordmark';
+import { WStrokes } from './graphics/WStrokes';
 import type { AppLocale, AppPathname } from '@/lib/i18n/routing';
 
 type SocialKey = keyof SiteSettingsData['socials'];
@@ -18,7 +20,8 @@ const linkClass =
   'inline-flex min-h-11 items-center text-base text-fg transition-colors duration-200 hover:text-fg-strong';
 
 /**
- * Footer on the deep surface: large logotype and tagline, link columns, contact email, socials
+ * Footer on the deep surface: large lockup (the mark as the initial of "Walle") and tagline over
+ * the W strokes, link columns, contact email, socials
  * (only those with a URL), the legal disclosure and the exact legal name. The Legal column ends
  * with "Cookie settings" (always) and "Your privacy choices" (US opt-out mode); Insights joins
  * when it exists (phase 6).
@@ -70,15 +73,14 @@ export async function Footer() {
   );
 
   return (
-    <footer data-surface="deep" className="relative">
+    <footer data-surface="deep" className="relative isolate overflow-clip">
+      <WStrokes tone="on-forest" align="right" />
       <div className="container-site pt-[clamp(80px,11vw,168px)] pb-[clamp(36px,5vw,64px)]">
         <div className="grid-site gap-y-16">
-          <div className="col-span-4 md:col-span-12 lg:col-span-5">
-            <p
-              translate="no"
-              className="-ml-[0.02em] text-[clamp(4rem,9vw,8.5rem)] logotype text-fg-strong"
-            >
-              {common('logotype')}
+          <div data-rise="" className="col-span-4 md:col-span-12 lg:col-span-5">
+            <p className="text-[clamp(4.25rem,10vw,8.75rem)] text-fg-strong">
+              <span className="sr-only">{common('siteName')}</span>
+              <Wordmark tail={common('logotypeTail')} />
             </p>
             <p className="mt-5 text-tagline text-fg">{common('tagline')}</p>
           </div>
@@ -87,9 +89,11 @@ export async function Footer() {
             aria-label={t('label')}
             className="col-span-4 grid grid-cols-2 gap-x-8 gap-y-12 md:col-span-12 md:grid-cols-3 lg:col-span-6 lg:col-start-7"
           >
-            {columns.map((column) => (
+            {columns.map((column, index) => (
               <div
                 key={column.title}
+                data-rise=""
+                style={{ '--rise-i': index + 1 } as React.CSSProperties}
                 className={column.links.length > 3 ? 'col-span-2 md:col-span-1' : undefined}
               >
                 <h2 className="text-small font-bold text-fg-muted">{column.title}</h2>

@@ -25,8 +25,9 @@ export function Nav() {
       <NavShell>
         <Logo
           label={common('siteName')}
-          logotype={common('logotype')}
-          className="mr-auto text-[1.375rem] lg:mr-6"
+          tail={common('logotypeTail')}
+          collapse
+          className="mr-auto text-[1.625rem] lg:mr-6"
         />
         <NavLinks
           label={t('label')}
@@ -54,6 +55,8 @@ export function Nav() {
             navLabel: t('label'),
             cta: common('requestAccess'),
             betaNote: common('betaNote'),
+            home: common('siteName'),
+            logoTail: common('logotypeTail'),
           }}
           langLabels={langLabels}
         />

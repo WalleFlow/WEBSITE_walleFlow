@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { PageJsonLd } from '@/components/seo/PageJsonLd';
 import { CtaBand } from '@/components/site/CtaBand';
+import { VerticalsGraphic } from '@/components/site/graphics/VerticalsGraphic';
 import { PageHero } from '@/components/site/PageHero';
 import { SettlementFootnote, hasSettlementClaim } from '@/components/site/SettlementText';
 import { SolutionPanel } from '@/components/site/SolutionPanel';
@@ -38,7 +39,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <PageHero title={hero.title} lead={hero.lead} tall />
+      <PageHero title={hero.title} lead={hero.lead} graphic={<VerticalsGraphic />} tall />
       <section data-surface="cream" className="relative">
         <div className="container-site section-y">
           <div className="grid-site gap-y-[clamp(80px,10vw,144px)]">

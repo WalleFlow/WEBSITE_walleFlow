@@ -13,6 +13,7 @@ export function OpenBook({ sees }: OpenBookProps) {
   return (
     <div
       data-surface="white"
+      data-rise=""
       className="squircle relative grid rounded-card shadow-[0_1px_0_rgb(255_255_255),0_40px_80px_-56px_color-mix(in_oklab,var(--color-forest)_45%,transparent)] md:grid-cols-2"
     >
       <span aria-hidden="true" className="absolute inset-y-10 left-1/2 hidden w-px bg-hairline md:block" />
