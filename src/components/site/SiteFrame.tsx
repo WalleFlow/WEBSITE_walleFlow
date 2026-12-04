@@ -2,6 +2,7 @@ import { getLocale } from 'next-intl/server';
 import { SiteConsent } from '@/components/consent/SiteConsent';
 import { FloatingContact } from '@/components/forms/FloatingContact';
 import { MotionProvider } from '@/components/motion/MotionProvider';
+import { SceneObserver } from '@/components/motion/SceneObserver';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import type { AppLocale } from '@/lib/i18n/routing';
 import { Footer } from './Footer';
@@ -28,6 +29,7 @@ export async function SiteFrame({ children }: { children: React.ReactNode }) {
       <FloatingContact />
       <SiteConsent locale={locale} />
       <SmoothScroll />
+      <SceneObserver />
     </MotionProvider>
   );
 }

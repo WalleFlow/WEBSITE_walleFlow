@@ -1,5 +1,86 @@
 # 02 · Diseño, movimiento y experiencia
 
+## Revisión v2 (4-dic-2026) · "Liquidez en movimiento"
+
+**Esta sección manda sobre el resto del documento cuando haya contradicción.** Nace de la revisión del dueño: el sitio se sentía plano y con pocos elementos gráficos, y el logotipo junto a la marca "W" parecía una W repetida. Se conserva lo que funciona (paleta, Lato, la línea del libro mayor y la gota que sigue el scroll, el vidrio del cromo) y se cambia la regla de fondo: **cada sección lleva al menos una pieza gráfica construida en código, y el movimiento cuenta la historia del producto**.
+
+### Logotipo en el sitio
+
+- La marca "W" **es la inicial**: el lockup es `LogoMark` + "alle" en Lato 900 minúscula. Nunca la marca seguida de "walle" completo.
+- La marca mide la altura de las mayúsculas (≈ 0,74em), apoyada en la línea base, con 0,05em de separación; se lee "Walle".
+- Se usa en el nav, en el menú móvil, en el footer (grande) y en el panel admin. El nombre accesible del enlace es "Walle"; "alle" va con `aria-hidden` y `translate="no"`. El texto "alle" sale de `common.logotypeTail`.
+- La marca sola (sin "alle") se usa como favicon, en fondos gráficos y cuando el nav se compacta por debajo de 360 px.
+
+### Lenguaje gráfico (solo paleta de marca, todo en SVG/CSS, sin imágenes)
+
+1. **Trazos de la W.** Los tres paralelogramos inclinados de la marca, a gran escala, como fondo de héroes y cierres: `white` al 3–5 % sobre verde, `forest` al 4–6 % sobre crema, con deriva lenta (≤ 24 px en 18–24 s) o entrando trazo a trazo. Nunca compiten con el texto.
+2. **La corriente.** Líneas curvas de 1 px (`sage` al 35 % / `hairline`) por las que viajan gotas `teal` (trazo con `stroke-dasharray` animado o gotas con `offset-path`). Conecta objetos entre sí: tarjeta → checkout → billetera. Es la versión horizontal de la línea del libro mayor.
+3. **Objetos de producto ilustrados**, planos y geométricos, con el mismo radio y grosor en todo el sitio:
+   - *Tarjeta del cliente*: cara `cream`→`mist`, chip `teal`, cuatro grupos de puntos `ink`, sin marca de red, sin número, sin nombre.
+   - *Billetera del cliente* (de bolsillo): dos solapas `forest-abyss` con costura punteada `sage`.
+   - *Teléfono / hoja de checkout*: vidrio (el `CheckoutSheet` actual).
+   - *Billetera del negocio*: tarjeta `forest-abyss` (el `WalletCard` actual) con el destello `gold`.
+   - *Nodo de socios*: cápsula de vidrio con el texto "Licensed payment partners" (nunca un nombre ni un logo).
+   - *Nodo Walle*: la marca "W" dentro de un círculo con borde punteado: software, al lado del flujo, nunca dentro.
+4. **Iconos Lucide** de 1,5 px, ahora permitidos en grande (48–160 px, opacidad baja) como ilustración de cada vertical y de cada principio.
+
+El dorado sigue reservado al instante de la liquidación. No hay monedas, logos de cripto, gráficos de velas ni cohetes. El USDC se muestra como texto ("232.80 USDC"), nunca con el logo del emisor. Todo mockup lleva "Sample" / "Ejemplo".
+
+### Escena del hero: "Del bolsillo a su billetera" (`PaymentScene`)
+
+Reemplaza la hoja estática del hero. Un escenario de proporción fija (sin saltos de diseño) donde cuatro tiempos se suceden en bucle (~11 s), solo con `transform` y `opacity`, en CSS (se reproduce antes de la hidratación):
+
+| Tiempo | Qué pasa | Rótulo del paso |
+|---|---|---|
+| 1 · 0–22 % | La billetera del cliente entra abajo a la izquierda; la tarjeta sale de ella, se endereza y va al centro. | Card / Tarjeta |
+| 2 · 22–50 % | Sube la hoja de checkout; la tarjeta se acopla al campo "Card", los puntos del número se llenan en secuencia, el botón "Pay $240.00" se presiona y aparece la marca de aprobado. | Checkout / Pago |
+| 3 · 50–70 % | Una gota `teal` sale del botón y viaja por la corriente pasando por la cápsula "USD → USDC". El checkout se retira al fondo (escala 0,86, opacidad 0,35). | Conversion / Conversión |
+| 4 · 70–100 % | Entra la billetera del negocio; la gota cae en ella y se vuelve dorada, el saldo sube a "+ 232.80 USDC", destello dorado, estado "Settled". Pausa y reinicio con fundido. | Settled / Liquidado |
+
+- Debajo del escenario, un indicador de 4 pasos (puntos + rótulo activo) sincronizado con el bucle.
+- Un solo objeto protagonista a la vez; los demás quedan detrás, pequeños y atenuados. Así cabe en 360 px.
+- Estado sin movimiento (`prefers-reduced-motion`) y de respaldo: composición final estática (checkout atrás, billetera del negocio delante con el saldo, corriente dibujada).
+- La gota que cae a la línea del libro mayor al cargar se conserva: sale de la base del escenario.
+- Tamaños: móvil ancho completo × ~400 px; desde 1024 px, columna derecha (≈ 480–540 px de ancho × ~560 px).
+- Decorativa: `aria-hidden`, el texto de la sección dice lo mismo.
+
+### Piezas gráficas por sección (Home)
+
+| Sección | Pieza |
+|---|---|
+| Hero | `PaymentScene` + trazos de la W de fondo con deriva. |
+| La espera | **La carrera**: dos carriles. Tradicional: cinco casillas de día que se van marcando despacio mientras una gota avanza a saltos. Walle: la gota recorre el carril de una vez y la billetera del final destella en dorado. Ilustrativo, sin escala ni cifras nuevas; los rótulos y valores son los del contenido. |
+| Cómo funciona | Se conserva el recorrido fijado con la gota. Pulido móvil. |
+| Tres formas de cobrar | Cada forma es una pieza animada: navegador con cursor que pulsa "Pay"; hilo de mensajes donde llega el enlace y se toca; código QR con línea de escaneo. En escritorio, lista a la izquierda que avanza sola (y se puede elegir) y escenario grande a la derecha; en móvil, tres bloques apilados con su pieza encima del texto. |
+| Custodia | **Diagrama de flujo** bajo la declaración: tarjeta del cliente → socios de pago licenciados → su billetera, unidos por la corriente con gotas en movimiento; el nodo Walle queda al lado, unido con líneas punteadas (instrucciones), y ninguna gota pasa por él. Horizontal en escritorio, vertical en móvil. Los cuatro principios llevan icono. |
+| Verticales | Cada panel suma un icono lineal grande de su vertical detrás del mockup y una entrada con desplazamiento. |
+| CTA final | La marca "W" grande se arma trazo a trazo; corrientes que convergen hacia el botón. |
+
+Páginas interiores: `PageHero` admite una pieza gráfica a la derecha (debajo del texto en móvil). How it works → diagrama de flujo; Solutions → composición de los tres iconos de vertical; cada Solution → su mockup con el icono grande; Security → llave + billetera dentro de un anillo punteado que gira despacio; About → la marca "W" armándose; Contact → sin pieza (manda el formulario).
+
+### Movimiento (sustituye el principio "un solo momento orquestado")
+
+- **Escenas** (`data-scene`): coreografías en bucle hechas en CSS. `SceneObserver` las pausa fuera de pantalla (`data-paused`). Solo `transform`, `opacity`, `stroke-dashoffset` y `offset-distance`.
+- **Entradas** (`data-rise`): cada bloque gráfico y cada titular H2 entra una vez al aparecer (titulares por líneas con máscara: `data-rise-from="lines"` + `<RevealLines>`; bloques con `data-rise` y `--rise-i` para escalonar). Lo que ya está en pantalla al cargar no se oculta nunca. **El H1 del hero sigue sin animarse (LCP).**
+- **Respuesta**: resortes en nav, botones, hojas y acordeones, como antes. Inclinación suave (≤ 4°) al pasar el puntero por los paneles de vertical, solo con puntero fino.
+- `prefers-reduced-motion`: ninguna escena se mueve; se muestran los estados finales.
+- Presupuesto intacto: Lighthouse móvil ≥ 95, LCP < 2,0 s, CLS < 0,05. Nada de librerías nuevas, vídeo, Lottie, canvas ni WebGL. Como mucho 2 escenas reproduciéndose a la vez.
+
+### Móvil primero (360–430 px)
+
+- Orden de cada sección: titular → texto corto → **pieza gráfica** → detalle (listas, principios, enlaces). La pieza nunca queda al final ni recortada.
+- Hero: H1, lead, botón primario a todo el ancho, enlace secundario como texto subrayado (no un segundo botón), nota de beta y la escena asomando sobre el pliegue.
+- Las piezas ocupan el ancho útil completo, con altura fija por `aspect-ratio`; nada produce scroll horizontal.
+- Los escenarios horizontales pasan a vertical (diagrama de custodia, carrera) en vez de encogerse hasta ser ilegibles. Texto dentro de las piezas ≥ 13 px.
+- La línea del libro mayor sigue a 20 px del borde izquierdo; las piezas la respetan (`ledger-pad`).
+
+### Antipatrones que dejan de aplicar y los que siguen
+
+- Dejan de aplicar: "nada de animaciones de entrada por sección", "iconos en pocos lugares", "todo lo demás es silencioso".
+- Siguen: sin fotos de stock, sin estética cripto (monedas, velas, cohetes), sin orbes ni blobs de gradiente, sin rejillas de tarjetas idénticas, sin texto letra por letra, sin flechas en botones, sin palabras del titular en otro color, sin contenido inventado (ni cifras ni movimientos "en vivo" simulados fuera de un mockup rotulado "Sample").
+
+---
+
 ## Concepto: "El libro mayor líquido"
 
 Walle = *Worldwide Asset **Liquidity** & **Ledger** Exchange*. El sitio convierte esas dos palabras en su lenguaje visual:

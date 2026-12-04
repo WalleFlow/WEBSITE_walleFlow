@@ -1,0 +1,64 @@
+/*
+ * Shared motion primitives of the public site (docs/02-diseno.md, "Revisión v2").
+ * Driven by src/components/motion/SceneObserver.tsx. Without JavaScript nothing is hidden and the
+ * scenes simply play; with reduced motion nothing moves.
+ */
+
+/* Scenes: looping CSS choreographies. The observer pauses the ones that are off screen. */
+[data-scene][data-paused],
+[data-scene][data-paused] *,
+[data-scene][data-paused] *::before,
+[data-scene][data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scene],
+  [data-scene] *,
+  [data-scene] *::before,
+  [data-scene] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Rise: one-time entrance of a block that starts below the fold. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rise] {
+    transition:
+      opacity 700ms var(--ease-ios),
+      translate 900ms var(--ease-ios),
+      scale 900ms var(--ease-ios);
+    transition-delay: calc(var(--rise-i, 0) * 90ms);
+  }
+
+  [data-rise='pending'] {
+    opacity: 0;
+    translate: 0 28px;
+    transition: none;
+  }
+
+  [data-rise='pending'][data-rise-from='left'] {
+    translate: -28px 0;
+  }
+
+  [data-rise='pending'][data-rise-from='right'] {
+    translate: 28px 0;
+  }
+
+  [data-rise='pending'][data-rise-from='scale'] {
+    translate: 0 0;
+    scale: 0.94;
+  }
+
+  /* Headline revealed line by line behind a mask (use with <RevealLines>). */
+  [data-rise][data-rise-from='lines'] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  [data-rise='pending'][data-rise-from='lines'] [data-reveal-line] > span {
+    translate: 0 108%;
+    transition: none;
+  }
+}
