@@ -58,7 +58,8 @@ export function SceneObserver() {
       sceneObserver.disconnect();
       riseObserver.disconnect();
       for (const scene of scenes) scene.removeAttribute('data-paused');
-      for (const node of rises) if (node.dataset.rise === 'pending') node.dataset.rise = 'in';
+      // Back to the neutral state (visible), so a re-run (route change, strict mode) re-evaluates them.
+      for (const node of rises) if (node.dataset.rise === 'pending') node.dataset.rise = '';
     };
   }, [pathname]);
 
