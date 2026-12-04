@@ -6,17 +6,22 @@ Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y crite
 
 ## Estado actual
 
-**Fases 0 a 10 cerradas y fusionadas a `main`** (2026-12-04, `0e0213f`). **Producción desplegada: https://walleflow.vercel.app** (EN) y `/es` (ES). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`. Lo que queda depende del propietario.
+**Fases 0 a 11 cerradas y fusionadas a `main`** (2026-12-04). **Producción desplegada: https://walleflow.vercel.app** (EN) y `/es` (ES). La fase 11 es el rediseño v2, «Liquidez en movimiento» (`docs/02-diseno.md`, sección «Revisión v2»; D-178 a D-183). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`.
 
-Qué falta, y de quién depende:
-- **Del propietario** (detalle en `docs/HANDOFF.md`, sección 1): importar en Vercel las tres variables secretas (`SUPABASE_SECRET_KEY`, `CRON_SECRET`, `IP_HASH_SALT`; hay un archivo local listo, `.env.vercel-import`) y redesplegar; primer usuario del admin; ajustes de Supabase Auth; Turnstile; Resend; plan de Vercel; repo privado; decisiones de negocio; revisión legal; dominio.
-- **Sin las tres variables secretas** el formulario de producción no guarda leads y el latido responde 503. Todo lo demás del sitio público funciona.
+Hecho el 4-dic-2026 además del rediseño:
+- El propietario importó en Vercel `SUPABASE_SECRET_KEY`, `CRON_SECRET` e `IP_HASH_SALT` (Production y Preview, tipo Sensitive) y se redesplegó: el latido responde 401 sin credenciales (antes 503) y el formulario ya puede guardar leads.
+- Supabase Auth configurado desde el panel (D-185): registro público desactivado (SA-002 cerrado), contraseña mínima 12, Site URL y Redirect URLs, TOTP.
+- Vercel: Web Analytics y Speed Insights activos, `NEXT_PUBLIC_VERCEL_INSIGHTS=1`, regla de Firewall de 100 POST por minuto e IP (D-184, D-186).
+
+Qué falta, y de quién depende (detalle en `docs/HANDOFF.md`, sección 1):
+- **Del propietario**: borrar `.env.vercel-import` de su equipo; primer usuario del admin (`npm run admin:invite`) y su segundo factor; Turnstile (cuenta de Cloudflare); Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); decisiones de negocio; revisión legal; dominio `walleflow.com`.
+- **Sin Turnstile ni Resend** el formulario guarda el lead pero no sale ningún correo.
 
 Infraestructura:
 - GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`. CI, CodeQL y Gitleaks en verde sobre `main`. Dependabot activo (PR abiertos de versiones mayores: ESLint 10 y TypeScript 7; no fusionar sin probar).
 - Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, `ca-central-1`): RLS en todas las tablas, contenido sembrado.
 - Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción; los previews están protegidos con inicio de sesión de Vercel. Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. Opcionales cuando existan: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_VERCEL_INSIGHTS=1` (tras activar Web Analytics y Speed Insights en el panel de Vercel).
-- El conector de Vercel no puede modificar el Firewall (403) ni se usa la CLI local de Vercel (está en otra cuenta).
+- El conector de Vercel no puede modificar el Firewall (403; la regla se creó desde el panel) ni se usa la CLI local de Vercel (está en otra cuenta).
 
 Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan. Las revisiones de seguridad y el QA final los hace un subagente que no escribió el código.
 
@@ -107,7 +112,7 @@ Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por e
 - [x] CSP aplicada con nonce por petición (D-130–D-135), Dependabot, CodeQL, Gitleaks, CI
 - [x] `docs/SECURITY_AUDIT.md` (subagente independiente, dos pasadas): sin hallazgos críticos; el único alto abierto es de decisión del propietario (SA-001, repositorio público). Abiertos de panel: SA-002 (registro público en Supabase Auth), SA-013 (protección de `main`), SA-027 (contraseñas filtradas)
 - [x] CodeQL (primera ejecución en `main`): 7 alertas; 5 corregidas (regex de `ensure-local-secrets`, lecturas con comprobación previa en dos scripts, limpieza de etiquetas en JSON-LD) y 2 descartadas con justificación (regex de una prueba; selección de método de verificación en `completeEmailLink`)
-- [ ] Reglas del Firewall de Vercel (el conector no tiene permiso; las rutas de escaneo ya se responden con 404 desde `src/proxy.ts`, D-172)
+- [x] Regla del Firewall de Vercel desde el panel (D-184: 100 POST por minuto e IP; el conector no tiene permiso; las rutas de escaneo ya se responden con 404 desde `src/proxy.ts`, D-172)
 
 ### Fase 10 · Despliegue
 - [x] Producción pública en Vercel: https://walleflow.vercel.app (`main` en `0e0213f`), variables públicas puestas, cron del latido definido en `vercel.json`
@@ -116,5 +121,16 @@ Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por e
 - [x] `docs/HANDOFF.md`
 - [x] Protección de `main` en GitHub (pull request + CI, análisis de secretos y CodeQL; sin `force-push`)
 - [ ] **Del propietario**: variables secretas en Vercel (`.env.vercel-import`) y redespliegue; plan de Vercel confirmado; primer usuario del admin; Supabase Auth; Turnstile; Resend; analítica y firewall de Vercel; repositorio privado; dominio `walleflow.com`
+
+### Fase 11 · Rediseño v2, «Liquidez en movimiento» (rama `phase/11-redesign`)
+- [x] Dirección de diseño escrita al inicio de `docs/02-diseno.md` (prevalece sobre el resto del documento): logotipo marca + «alle», lenguaje gráfico, una pieza gráfica por sección, reglas de movimiento y de móvil
+- [x] Base de movimiento: `src/styles/motion.css`, `SceneObserver` (`data-scene` en bucle con pausa fuera de pantalla, `data-rise` de entrada única; contenido visible sin JavaScript)
+- [x] Marca y páginas interiores: logotipo nuevo en nav, menú móvil, pie y admin; trazos de la W; gráficos de Security, About y verticales; `PageHero` con hueco gráfico
+- [x] Hero del Home: `PaymentScene` (enlace de pago → tarjeta → conversión → saldo en USDC), CSS puro, etiqueta «Sample»/«Ejemplo»; el hero conserva su fondo verde (D-182)
+- [x] Secciones del Home: carrera de espera (`WaitRace`), tres formas de cobrar (`WaysStage`), diagrama de flujo (`FlowDiagram`, también en How it works), iconos de principios y verticales
+- [x] `npm run check` y `npm run build` en verde; capturas a 390 px (ES) y 1440 px (EN) revisadas en Home y páginas interiores: sin desbordes horizontales ni errores de consola
+- [x] Fusionado a `main` por pull request y desplegado en producción
+
+Observaciones menores abiertas del rediseño: los dígitos del saldo se ven mezclados a mitad del giro; las piezas de «formas de cobrar» pueden quedar un instante vacías al reiniciar el bucle; en la primera visita en móvil el aviso de cookies tapa el borde superior de la escena del hero; el logotipo del admin lleva «alle» fijo en el código.
 
 Para retomar: leer `docs/HANDOFF.md` sección 1 (pasos del propietario) y `docs/QA_FINAL.md`. Cuando las variables secretas estén en Vercel, repetir en producción: envío del formulario, latido (`/api/cron/heartbeat` con `CRON_SECRET`), inicio de sesión del admin con MFA y exportación de leads.

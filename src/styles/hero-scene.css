@@ -1208,3 +1208,9 @@
     translate: 0 -4px;
   }
 }
+
+/* The hero keeps its own forest while the page background blends (HomeMotion): the scene and its
+   step labels must never sit on cream when the next section takes over the background. */
+[data-blend] [data-home-section][data-home-hero] {
+  background-color: var(--color-forest);
+}

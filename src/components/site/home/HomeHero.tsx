@@ -30,6 +30,7 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
   return (
     <section
       data-home-section=""
+      data-home-hero=""
       data-surface="forest"
       data-surface-base="forest"
       aria-labelledby="home-title"
@@ -39,7 +40,7 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
       <LedgerRail lineClassName="bg-[linear-gradient(to_bottom,transparent_8%,var(--hairline)_42%)]" />
       <div className="container-site">
         <div className="grid-site min-h-svh content-center pt-[clamp(108px,14vh,144px)]">
-          <div className="col-span-4 md:col-span-11 md:col-start-2 lg:col-span-6 lg:row-start-1 lg:self-center lg:pb-14">
+          <div className="col-span-4 md:col-span-11 md:col-start-2 lg:col-span-6 lg:col-start-2 lg:row-start-1 lg:self-center lg:pb-14">
             <div className="[container-type:inline-size] ledger-pad">
               <h1
                 id="home-title"

@@ -14,18 +14,9 @@ Documento para el equipo de Walle. Explica qué quedó construido, qué falta ha
 
 ## 1. Paso a paso de su parte (en este orden)
 
-### 1.1 Variables secretas en Vercel (5 minutos) — sin esto el formulario no guarda leads
+### 1.1 Variables secretas en Vercel — hecho el 4-dic-2026
 
-Las tres variables ya existen en su archivo local `.env.local`. Para no copiarlas a mano hay un archivo listo para importar, `.env.vercel-import`, en la carpeta del proyecto (no se sube a GitHub). Si no existe, créelo con:
-
-```powershell
-node scripts/vercel-env-file.mjs
-```
-
-1. Vercel → proyecto `walle-web` → **Settings → Environment Variables**.
-2. Botón **Import .env** (o arrastre el archivo `.env.vercel-import` sobre el formulario). Marque **Production** y **Preview**, tipo **Sensitive**, y guarde.
-3. **Borre** el archivo `.env.vercel-import` de su equipo.
-4. **Deployments → último despliegue de producción → Redeploy**.
+`SUPABASE_SECRET_KEY`, `CRON_SECRET` e `IP_HASH_SALT` ya están en Vercel (Production y Preview, tipo Sensitive) y producción se redesplegó con ellas. **Solo falta borrar de su equipo el archivo `.env.vercel-import`** (está en la carpeta del proyecto y no se sube a GitHub).
 
 | Variable | Para qué sirve |
 |---|---|
@@ -33,7 +24,7 @@ node scripts/vercel-env-file.mjs
 | `CRON_SECRET` | Autoriza el latido diario (`/api/cron/heartbeat`) que evita que Supabase pause el proyecto. |
 | `IP_HASH_SALT` | Anonimiza IP y correo en el límite de envíos del formulario y firma el control anti-bots. |
 
-No pegue estos valores en ningún chat. Compruebe después en Admin → Sistema que Supabase aparece "configurado" y, al día siguiente, que hay un latido registrado.
+No pegue estos valores en ningún chat. Compruebe en Admin → Sistema que Supabase aparece "configurado" y, al día siguiente, que hay un latido registrado.
 
 ### 1.2 Primer usuario del panel (5 minutos)
 
@@ -115,6 +106,7 @@ Ver sección 7.
 ## 2. Qué quedó construido
 
 - **Sitio público bilingüe**: Home, How it works, Solutions y tres verticales (alquiler de botes y autos, construcción y servicios del hogar, restaurantes y bares), Security, About, Contact, Thank you, cinco páginas legales y página 404.
+- **Diseño v2, «Liquidez en movimiento»** (4-dic-2026): logotipo con la marca W como primera letra, escena animada del pago en el hero del Home, una pieza gráfica por sección y animaciones que se pausan fuera de pantalla y respetan la preferencia de menos movimiento. Reglas en `docs/02-diseno.md`, sección «Revisión v2».
 - **Formulario de contacto** con validación, defensas anti-spam, guardado en Supabase y correos (cuando haya Resend).
 - **Panel administrativo** con segundo factor obligatorio y 14 módulos (sección 3).
 - **Consentimiento de cookies, medición y landings de campaña** (`/lp/...`): nada de terceros se carga sin consentimiento.

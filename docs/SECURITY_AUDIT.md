@@ -9,6 +9,22 @@
 | Referencia | `docs/06-seguridad.md` (checklist), `docs/04-admin-cms.md`, `docs/05-seo-y-pauta.md`, `CLAUDE.md`, `docs/DECISIONS.md` |
 
 
+## Actualización posterior a la auditoría (2026-12-04, configuración de paneles)
+
+Cambios de configuración hechos después de la segunda pasada, desde los paneles con la sesión del propietario. No modifican los hallazgos de código.
+
+| Hallazgo | Estado | Evidencia |
+|---|---|---|
+| SA-002 (registro público en Supabase Auth) | **Cerrado** | `GET /auth/v1/settings` devuelve `disable_signup: true`. Además: contraseña mínima 12, Site URL y Redirect URLs restringidas a producción y `localhost`, TOTP activo (D-185). |
+| SA-013 (`main` sin protección) | **Cerrado** | `main` exige pull request y las comprobaciones de CI, análisis de secretos y CodeQL; sin `force-push`. |
+| SA-027 (contraseñas filtradas) | Abierto | La protección es del plan Pro de Supabase; se activa al contratar el plan. |
+| SA-001 (repositorio público) | Abierto | Decisión del propietario, acotada en el tiempo. |
+| Firewall de Vercel | Hecho | Regla de límite de frecuencia: 100 POST por minuto e IP → 429 (D-184). Bot Protection desactivado a propósito. |
+| Variables secretas en Vercel | Hecho | `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `IP_HASH_SALT` como Sensitive en Production y Preview (comprobado por nombre); `/api/cron/heartbeat` responde 401 sin credenciales. |
+
+**Abiertos tras esta actualización: Crítico 0 · Alto 1 (SA-001) · Medio 0 · Bajo 1 (SA-027).** El rediseño v2 (fase 11) solo toca presentación: no añade rutas, formularios, acciones de servidor, cabeceras ni acceso a datos.
+
+
 ## Segunda pasada (2026-12-04, commit `c79969e`)
 
 Re-auditoría de las correcciones de SA-003 a SA-012 (y SA-015, SA-018) leyendo el código y probándolo de nuevo, sin dar por buena la descripción del cambio.

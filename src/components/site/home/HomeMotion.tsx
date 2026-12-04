@@ -180,7 +180,10 @@ function start(root: HTMLElement): () => void {
     const surface = to;
     if (surface !== lastSurface) {
       lastSurface = surface;
-      for (const section of sections) section.dataset.surface = surface;
+      // The hero keeps its own forest (hero-scene.css): its scene never sits on another surface.
+      for (const section of sections) {
+        if (section.dataset.homeHero === undefined) section.dataset.surface = surface;
+      }
     }
 
     // 2. The journey. (The wait's race is a CSS scene of its own: WaitRace.)
