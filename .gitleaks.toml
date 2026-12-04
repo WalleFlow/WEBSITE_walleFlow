@@ -30,4 +30,6 @@ paths = [
 regexes = [
   # Dummy publishable key used as a test stub in tests/unit/content-fetchers.test.ts
   '''sb_publishable_test_only''',
+  # Dummy idempotency UUID used as a fixture in tests/unit/turnstile-verify.test.ts
+  '''6f1c3c8e-3f7a-4c1e-9c39-2a8d4c1b7e10''',
 ]
