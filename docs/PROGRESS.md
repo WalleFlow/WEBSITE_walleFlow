@@ -130,8 +130,10 @@ Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por e
 - [x] Secciones del Home: carrera de espera (`WaitRace`), tres formas de cobrar (`WaysStage`), diagrama de flujo (`FlowDiagram`, también en How it works), iconos de principios y verticales
 - [x] `npm run check` y `npm run build` en verde; capturas a 390 px (ES) y 1440 px (EN) revisadas en Home y páginas interiores: sin desbordes horizontales ni errores de consola
 - [x] Revisión independiente del rediseño (subagente que no escribió el código): sin hallazgos críticos ni altos; cumplimiento, textos, alcance y corrección limpios. Dos medios de accesibilidad corregidos (D-187 control de pausa, D-188 foco en bloques ocultos), un texto del diagrama alineado con la redacción aprobada (D-189) y dos excepciones registradas (D-190)
-- [x] Suite e2e completa (390 pruebas): las que fallaron por tiempo agotado con el equipo saturado se repitieron aparte
-- [x] Fusionado a `main` por pull request y desplegado en producción
+- [x] Suite e2e completa (392 pruebas con la del control de pausa): las que fallaron por tiempo agotado con el equipo saturado se repitieron aparte con dos procesos y pasaron. Nota: la suite escribe en el proyecto real de Supabase y limpia al terminar; conviene correrla con `--workers=2` en este equipo
+- [x] Fusionado a `main` por pull request (WalleFlow/WEBSITE_walleFlow#3, `97bc777`) y desplegado en producción
+- [x] Verificación en producción: 24 rutas EN/ES en 200, página inexistente en 404, latido sin credenciales en 401, razón social exacta en el pie, etiqueta «Sample»/«Ejemplo» en la escena. Envío de prueba del formulario de contacto: el lead se guardó en Supabase (la clave secreta importada funciona) y se borró después
+- [x] Medición tras el rediseño (PageSpeed Insights, móvil, producción): Home 99 · 100 · 100 · 100 (LCP 1,0 s, TBT 130 ms, CLS 0). Lighthouse en la máquina local, más lenta (mediana de 3): Home 88, How it works 92, vertical de alquileres 95, Contacto 93; accesibilidad, buenas prácticas y SEO en 100 en las cuatro
 
 Observaciones menores abiertas del rediseño: los dígitos del saldo se ven mezclados a mitad del giro; las piezas de «formas de cobrar» pueden quedar un instante vacías al reiniciar el bucle; en la primera visita en móvil el aviso de cookies tapa el borde superior de la escena del hero; el logotipo del admin lleva «alle» fijo en el código.
 
