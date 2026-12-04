@@ -4,6 +4,8 @@ const PORT = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // Keep test-results/shots (npm run shots) when the e2e suite cleans its own output.
+  outputDir: './test-results/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

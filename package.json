@@ -7,16 +7,27 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "predev": "npm run messages",
     "dev": "next dev",
+    "prebuild": "npm run messages",
     "build": "next build",
     "start": "next start",
+    "prelint": "npm run messages",
     "lint": "eslint .",
+    "pretypecheck": "npm run messages",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --project unit",
     "test:e2e": "playwright test",
+    "test:db": "node --env-file-if-exists=.env.local node_modules/vitest/vitest.mjs run --project integration",
     "check": "npm run lint && npm run typecheck && npm run test",
     "links": "node scripts/check-links.mjs",
-    "format": "prettier --write ."
+    "shots": "playwright test -c scripts/shots.config.ts",
+    "messages": "node scripts/messages-index.mjs",
+    "format": "prettier --write .",
+    "postinstall": "node scripts/messages-index.mjs",
+    "db:seed": "node --env-file=.env.local scripts/seed.ts",
+    "db:types": "npx --yes supabase gen types typescript --project-id ymnywmsyeujxyyvfvlla --schema public > src/lib/supabase/database.types.ts",
+    "secrets:local": "node scripts/ensure-local-secrets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

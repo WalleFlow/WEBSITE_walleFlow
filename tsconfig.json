@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -14,8 +18,16 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"] }
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",
@@ -24,7 +36,12 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-*/types/**/*.ts",
-    ".next-*/dev/types/**/*.ts"
+    ".next-*/dev/types/**/*.ts",
+    ".next-p2/types/**/*.ts",
+    ".next-p2/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", ".claude"]
+  "exclude": [
+    "node_modules",
+    ".claude"
+  ]
 }

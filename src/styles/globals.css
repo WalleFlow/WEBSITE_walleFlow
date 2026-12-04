@@ -1,10 +1,382 @@
 @import 'tailwindcss';
 
-/* Minimal base for stage A. Design tokens and typography arrive in stage B. */
-html {
-  -webkit-text-size-adjust: 100%;
+/*
+ * Walle design tokens (docs/02-diseno.md). Only the brand palette exists: Tailwind's default
+ * colours are removed so nothing off-brand can be used by accident. Depth comes from mixing
+ * forest with black in oklab, never from new hex values.
+ */
+@theme {
+  --color-*: initial;
+  --color-forest: #0b4740;
+  --color-cream: #f5f2ea;
+  --color-white: #ffffff;
+  --color-teal: #2fb08e;
+  --color-gold: #d9a23b;
+  --color-ink: #15211f;
+  --color-muted: #5e6d69;
+  --color-mist: #e8efea;
+  --color-sage: #9fb5ae;
+  --color-forest-deep: color-mix(in oklab, #0b4740 78%, black);
+  --color-forest-abyss: color-mix(in oklab, #0b4740 60%, black);
+
+  --font-*: initial;
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale. Each step carries its weight, leading and tracking. */
+  --text-display: clamp(2.75rem, 5.5vw + 1rem, 6.75rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 900;
+  --text-h1: clamp(2.5rem, 4vw + 1rem, 5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 900;
+  --text-h2: clamp(2rem, 3vw + 1rem, 3.75rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 900;
+  --text-h3: clamp(1.25rem, 0.8vw + 1rem, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 700;
+  --text-lead: clamp(1.125rem, 0.5vw + 1rem, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: 0;
+  --text-lead--font-weight: 300;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0.005em;
+  /* Interface labels (nav links, buttons). */
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.2;
+  --text-ui--letter-spacing: 0.002em;
+
+  --radius-glass: 28px;
+  --radius-card: 20px;
+  --radius-field: 14px;
+  --radius-pill: 9999px;
+
+  --spacing-gutter: clamp(20px, 5vw, 64px);
+  --container-site: 1280px;
+  --container-wide: 1440px;
+  --container-lead: 52ch;
+  --container-prose: 68ch;
+
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  /* CSS approximations of the motion springs (src/components/motion/springs.ts), sampled from the
+     same stiffness/damping/mass. Use with --duration-spring-ui / --duration-spring-sheet. */
+  --ease-spring-ui: linear(
+    0,
+    0.0376,
+    0.1218,
+    0.2278,
+    0.3317,
+    0.4402,
+    0.5397,
+    0.6217,
+    0.6979,
+    0.762,
+    0.8147,
+    0.8547,
+    0.8895,
+    0.9169,
+    0.9369,
+    0.9537,
+    0.9665,
+    0.9761,
+    0.9828,
+    0.9882,
+    0.9921,
+    0.9947,
+    0.9967,
+    0.9981,
+    1
+  );
+  --ease-spring-sheet: linear(
+    0,
+    0.0412,
+    0.1276,
+    0.2345,
+    0.3525,
+    0.4594,
+    0.5566,
+    0.6461,
+    0.718,
+    0.778,
+    0.8297,
+    0.8689,
+    0.9002,
+    0.926,
+    0.9448,
+    0.9593,
+    0.9709,
+    0.9791,
+    0.9852,
+    0.9899,
+    0.9931,
+    0.9954,
+    0.9971,
+    0.9982,
+    1
+  );
 }
 
-body {
-  margin: 0;
+/* Surface-aware colours, resolved per element by [data-surface] below. `inline` makes utilities
+   reference var(--fg) directly instead of a :root copy that could not see the surface. */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-fg-strong: var(--fg-strong);
+  --color-fg-muted: var(--fg-muted);
+  --color-hairline: var(--hairline);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --duration-spring-ui: 330ms;
+  --duration-spring-sheet: 440ms;
+  --nav-offset: 96px;
+}
+
+/*
+ * Surfaces. Any element with data-surface paints its background and re-points the semantic
+ * colours, so components adapt without duplicated variants:
+ *   text-fg-strong (titles) · text-fg (body) · text-fg-muted (secondary) · border-hairline · ring.
+ */
+@layer base {
+  [data-surface] {
+    background-color: var(--surface);
+    color: var(--fg);
+  }
+
+  [data-surface='forest'],
+  [data-surface='deep'] {
+    --surface: var(--color-forest);
+    --fg-strong: var(--color-white);
+    --fg: var(--color-mist);
+    /* sage on forest is 4.87:1: secondary text at 16px or larger only. */
+    --fg-muted: var(--color-sage);
+    --hairline: color-mix(in oklab, var(--color-sage) 40%, transparent);
+    --ring: var(--color-teal);
+    --btn-primary-bg: var(--color-teal);
+    --btn-primary-fg: var(--color-ink);
+    --btn-primary-shadow: color-mix(in oklab, var(--color-teal) 40%, transparent);
+    color-scheme: dark;
+  }
+
+  [data-surface='deep'] {
+    --surface: var(--color-forest-deep);
+  }
+
+  [data-surface='cream'] {
+    --surface: var(--color-cream);
+    --fg-strong: var(--color-ink);
+    --fg: var(--color-ink);
+    --fg-muted: var(--color-muted);
+    --hairline: color-mix(in oklab, var(--color-forest) 12%, transparent);
+    --ring: var(--color-forest);
+    --btn-primary-bg: var(--color-forest);
+    --btn-primary-fg: var(--color-white);
+    --btn-primary-shadow: color-mix(in oklab, var(--color-forest) 30%, transparent);
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--color-forest);
+    scroll-padding-top: var(--nav-offset);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring, var(--color-teal));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-teal) 35%, transparent);
+    color: inherit;
+  }
+
+  [id] {
+    scroll-margin-top: var(--nav-offset);
+  }
+
+  /* Locks the page behind an open modal sheet (mobile menu, later: preferences). */
+  html:has(dialog[open][data-scroll-lock]) {
+    overflow: hidden;
+  }
+}
+
+/* Lenis (smooth scroll) base rules. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/*
+ * Liquid glass. Only for chrome the user touches (nav, switches, sheets, banners).
+ * --glass-alpha lets a component thicken the material (e.g. the compact nav).
+ */
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-forest) var(--glass-alpha, 55%), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur, 24px)) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 10px 40px -12px rgb(0 0 0 / 0.45);
+}
+
+@utility glass-light {
+  background-color: color-mix(in oklab, var(--color-cream) var(--glass-alpha, 65%), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur, 24px)) saturate(170%);
+  border: 1px solid color-mix(in oklab, var(--color-forest) 8%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 10px 40px -16px color-mix(in oklab, var(--color-forest) 35%, transparent);
+}
+
+/* A recessed glass well, for segmented controls sitting on top of glass. */
+@utility glass-well {
+  background-color: rgb(0 0 0 / 0.18);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.25),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: color-mix(in oklab, var(--color-forest) 92%, black);
+  }
+
+  .glass-light {
+    background-color: var(--color-cream);
+  }
+}
+
+/* Continuous corners as a progressive enhancement. */
+@utility squircle {
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
+@utility text-tagline {
+  font-family: var(--font-lato-italic), var(--font-sans);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+/* The logotype: "walle" set in Lato 900, lowercase. */
+@utility logotype {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: none;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: calc(var(--container-wide) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* 12-column grid used by every section (single column below 768px). */
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Underline that grows from the left on hover / focus (transform only). Put it on the link itself
+ * or on a span inside a link or button; the parent's hover and focus trigger it too.
+ */
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.25rem;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 420ms var(--ease-ios);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  :is(a, button):hover > &::after,
+  :is(a, button):focus-visible > &::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 120ms !important;
+    animation-duration: 120ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

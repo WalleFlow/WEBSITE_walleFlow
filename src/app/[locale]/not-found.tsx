@@ -1,15 +1,14 @@
-import { getTranslations } from 'next-intl/server';
-import { Link } from '@/lib/i18n/navigation';
+import { NotFound } from '@/components/site/NotFound';
+import { SiteFrame } from '@/components/site/SiteFrame';
 
-/** Stage A: minimal localized 404. The designed NotFound component arrives in stage B. */
-export default async function LocaleNotFound() {
-  const t = await getTranslations('notFound');
-
+/**
+ * Localized 404. Must stay in [locale]/ (not in (site)/) so (site) pages remain static
+ * (docs/DECISIONS.md D-008, D-009).
+ */
+export default function LocaleNotFound() {
   return (
-    <main id="main">
-      <h1>{t('title')}</h1>
-      <p>{t('body')}</p>
-      <Link href="/">{t('cta')}</Link>
-    </main>
+    <SiteFrame>
+      <NotFound />
+    </SiteFrame>
   );
 }

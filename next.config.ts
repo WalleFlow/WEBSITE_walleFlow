@@ -5,6 +5,8 @@ const isProd = process.env.NODE_ENV === 'production';
 
 /**
  * Base CSP, shipped in Report-Only mode until phase 9 (enforcement).
+ * `upgrade-insecure-requests` is added in phase 9: browsers ignore it (and log a console
+ * error) in a Report-Only policy.
  * `'unsafe-inline'` for scripts is temporary: statically rendered pages carry inline
  * bootstrap scripts, so phase 9 must move to hashes/nonce (see docs/DECISIONS.md).
  */
@@ -20,7 +22,6 @@ const cspDirectives = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(isProd ? ['upgrade-insecure-requests'] : []),
 ];
 
 const permissionsPolicy = [
