@@ -1,6 +1,6 @@
 {
   "flow": {
-    "label": "Cómo se mueve un pago: el pago con tarjeta del cliente, en dólares estadounidenses, va a socios de pago licenciados, que lo procesan, lo convierten y liquidan USDC en su billetera. Walle es software al lado del flujo: envía instrucciones y ningún fondo pasa por él.",
+    "label": "Cómo se mueve un pago: el pago con tarjeta del cliente, en dólares estadounidenses, va a socios de pago licenciados, que lo procesan, lo convierten y liquidan USDC en su billetera. Walle es software junto al flujo: envía instrucciones y nunca retiene sus fondos.",
     "card": "Tarjeta del cliente",
     "cardFlow": "Pago con tarjeta en USD",
     "partners": "Socios de pago licenciados",

@@ -10,6 +10,12 @@ for (const width of [390, 1440]) {
       test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);
+        // Looping scenes cross-fade their labels: freeze them on a settled frame with the site's own
+        // pause switch (MotionToggle, motion.css) so axe never samples a label halfway through a fade.
+        await page.waitForTimeout(1500);
+        await page.evaluate(() => {
+          document.documentElement.dataset.motion = 'paused';
+        });
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
           .analyze();

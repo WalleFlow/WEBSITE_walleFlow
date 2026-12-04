@@ -8,5 +8,9 @@
   "settlementFootnote": "Typical settlement time once a payment is approved. Actual times depend on the payment method, identity verification and network conditions.",
   "goHome": "Go to home",
   "logotype": "walle",
-  "logotypeTail": "alle"
+  "logotypeTail": "alle",
+  "motion": {
+    "pause": "Pause animations",
+    "play": "Play animations"
+  }
 }

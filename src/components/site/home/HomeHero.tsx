@@ -7,6 +7,7 @@ import { WStrokes } from '../graphics/WStrokes';
 import { LedgerRail } from '../LedgerRail';
 import { Lines } from '../Lines';
 import { Magnetic } from '../Magnetic';
+import { MotionControl } from '../MotionControl';
 import { SettlementText } from '../SettlementText';
 import { PaymentScene } from '../scene/PaymentScene';
 import { longestLine } from './longestLine';
@@ -87,12 +88,16 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
           </div>
 
           <div className="relative z-10 col-span-4 mt-12 ledger-pad md:col-span-11 md:col-start-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 lg:self-end lg:pl-0">
-            <PaymentScene
-              note={hero.mockup.note}
-              concept={hero.mockup.concept}
-              amount={hero.mockup.amount}
-              payLabel={hero.mockup.payLabel}
-            />
+            <div className="relative max-w-[480px]">
+              <PaymentScene
+                note={hero.mockup.note}
+                concept={hero.mockup.concept}
+                amount={hero.mockup.amount}
+                payLabel={hero.mockup.payLabel}
+              />
+              {/* Level with the step indicator, at the right edge of the stage. */}
+              <MotionControl className="absolute right-0 -bottom-1.5" />
+            </div>
           </div>
 
           {/* The drop's path: from the bottom of the stage (under the business wallet, at 80% of the

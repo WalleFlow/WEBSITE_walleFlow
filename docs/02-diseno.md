@@ -64,6 +64,7 @@ Páginas interiores: `PageHero` admite una pieza gráfica a la derecha (debajo d
 - **Entradas** (`data-rise`): cada bloque gráfico y cada titular H2 entra una vez al aparecer (titulares por líneas con máscara: `data-rise-from="lines"` + `<RevealLines>`; bloques con `data-rise` y `--rise-i` para escalonar). Lo que ya está en pantalla al cargar no se oculta nunca. **El H1 del hero sigue sin animarse (LCP).**
 - **Respuesta**: resortes en nav, botones, hojas y acordeones, como antes. Inclinación suave (≤ 4°) al pasar el puntero por los paneles de vertical, solo con puntero fino.
 - `prefers-reduced-motion`: ninguna escena se mueve; se muestran los estados finales.
+- **Control de pausa** (`MotionToggle`, WCAG 2.2.2): junto a la escena del hero del Home y en el pie de todas las páginas. Pausa y reanuda todas las escenas con `<html data-motion="paused">`. Toda animación en bucle nueva debe vivir dentro de un `data-scene` para que el control y la pausa fuera de pantalla la alcancen.
 - Presupuesto intacto: Lighthouse móvil ≥ 95, LCP < 2,0 s, CLS < 0,05. Nada de librerías nuevas, vídeo, Lottie, canvas ni WebGL. Como mucho 2 escenas reproduciéndose a la vez.
 
 ### Móvil primero (360–430 px)

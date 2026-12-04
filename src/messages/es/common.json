@@ -8,5 +8,9 @@
   "settlementFootnote": "Tiempo habitual de liquidación una vez aprobado el pago. Los tiempos reales dependen del método de pago, la verificación de identidad y las condiciones de la red.",
   "goHome": "Ir al inicio",
   "logotype": "walle",
-  "logotypeTail": "alle"
+  "logotypeTail": "alle",
+  "motion": {
+    "pause": "Pausar animaciones",
+    "play": "Reanudar animaciones"
+  }
 }

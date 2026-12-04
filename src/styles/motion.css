@@ -12,6 +12,14 @@
   animation-play-state: paused !important;
 }
 
+/* The visitor paused the loops with the MotionToggle (WCAG 2.2.2). */
+[data-motion='paused'] [data-scene],
+[data-motion='paused'] [data-scene] *,
+[data-motion='paused'] [data-scene] *::before,
+[data-motion='paused'] [data-scene] *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-scene],
   [data-scene] *,
@@ -36,6 +44,13 @@
     opacity: 0;
     translate: 0 28px;
     transition: none;
+  }
+
+  /* Keyboard focus can reach a block before the observer reveals it: never leave it invisible.
+     Opacity only: moving the block on focus would shift it between mousedown and mouseup and
+     swallow the click. */
+  [data-rise='pending']:focus-within {
+    opacity: 1;
   }
 
   [data-rise='pending'][data-rise-from='left'] {

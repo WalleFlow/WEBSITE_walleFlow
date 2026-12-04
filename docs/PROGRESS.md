@@ -129,6 +129,8 @@ Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por e
 - [x] Hero del Home: `PaymentScene` (enlace de pago → tarjeta → conversión → saldo en USDC), CSS puro, etiqueta «Sample»/«Ejemplo»; el hero conserva su fondo verde (D-182)
 - [x] Secciones del Home: carrera de espera (`WaitRace`), tres formas de cobrar (`WaysStage`), diagrama de flujo (`FlowDiagram`, también en How it works), iconos de principios y verticales
 - [x] `npm run check` y `npm run build` en verde; capturas a 390 px (ES) y 1440 px (EN) revisadas en Home y páginas interiores: sin desbordes horizontales ni errores de consola
+- [x] Revisión independiente del rediseño (subagente que no escribió el código): sin hallazgos críticos ni altos; cumplimiento, textos, alcance y corrección limpios. Dos medios de accesibilidad corregidos (D-187 control de pausa, D-188 foco en bloques ocultos), un texto del diagrama alineado con la redacción aprobada (D-189) y dos excepciones registradas (D-190)
+- [x] Suite e2e completa (390 pruebas): las que fallaron por tiempo agotado con el equipo saturado se repitieron aparte
 - [x] Fusionado a `main` por pull request y desplegado en producción
 
 Observaciones menores abiertas del rediseño: los dígitos del saldo se ven mezclados a mitad del giro; las piezas de «formas de cobrar» pueden quedar un instante vacías al reiniciar el bucle; en la primera visita en móvil el aviso de cookies tapa el borde superior de la escena del hero; el logotipo del admin lleva «alle» fijo en el código.

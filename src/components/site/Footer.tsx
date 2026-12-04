@@ -4,6 +4,7 @@ import { FooterConsentLinks } from '@/components/consent/FooterConsentLinks';
 import { getPageContent, getSettings } from '@/lib/content';
 import { Link } from '@/lib/i18n/navigation';
 import { Wordmark } from './graphics/Wordmark';
+import { MotionControl } from './MotionControl';
 import { WStrokes } from './graphics/WStrokes';
 import type { AppLocale, AppPathname } from '@/lib/i18n/routing';
 
@@ -145,6 +146,7 @@ export async function Footer() {
             <div className="col-span-4 md:col-span-12 lg:col-span-6 lg:col-start-7">
               <p className="max-w-prose text-small text-fg">{content.disclosure.text}</p>
               <p className="mt-6 text-base text-fg-muted">{copyright}</p>
+              <MotionControl withLabel className="mt-3" />
             </div>
           </div>
         </div>

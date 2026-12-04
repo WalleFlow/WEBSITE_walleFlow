@@ -1,6 +1,6 @@
 {
   "flow": {
-    "label": "How a payment moves: the customer's card payment in US dollars goes to licensed payment partners, who process it, convert it and settle USDC in your wallet. Walle is software beside the flow: it sends instructions, and no funds ever pass through it.",
+    "label": "How a payment moves: the customer's card payment in US dollars goes to licensed payment partners, who process it, convert it and settle USDC in your wallet. Walle is software beside the flow: it sends instructions and never holds your funds.",
     "card": "Customer's card",
     "cardFlow": "Card payment in USD",
     "partners": "Licensed payment partners",
