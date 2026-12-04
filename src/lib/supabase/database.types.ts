@@ -700,6 +700,16 @@ export type Database = {
         Args: { p_locale: string; p_page: string; p_section: string };
         Returns: undefined;
       };
+      publish_legal_document: {
+        Args: {
+          p_body_md: string;
+          p_doc_key: string;
+          p_effective_date: string;
+          p_locale: string;
+          p_version: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;

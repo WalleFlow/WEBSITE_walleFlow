@@ -1,0 +1,33 @@
+{
+  "title": "Legales",
+  "description": "Los cinco documentos legales por idioma. Cada publicación crea una versión nueva y conserva el historial.",
+  "columns": { "doc": "Documento", "en": "Inglés (vigente)", "es": "Español (vigente)" },
+  "versionDate": "v{version} · desde {date}",
+  "none": "Sin versión publicada (se usa el texto por defecto)",
+  "back": "Legales",
+  "docs": {
+    "terms": "Términos del servicio",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "acceptable-use": "Política de uso aceptable",
+    "disclosures": "Divulgaciones"
+  },
+  "editing": "Editando: {language}",
+  "switchTo": "Editar en {language}",
+  "version": "Número de versión",
+  "versionHint": "La versión vigente es {current}. Usa un número nuevo (p. ej. {next}).",
+  "effectiveDate": "Fecha de vigencia",
+  "body": "Texto (Markdown)",
+  "bodyHint": "Sin HTML. {{legalName}} y los demás marcadores se reemplazan con la configuración al mostrarse. Cambios de fondo: revisión del abogado antes de publicar.",
+  "preview": "Vista previa",
+  "hidePreview": "Ocultar vista previa",
+  "publish": "Publicar nueva versión",
+  "publishTitle": "¿Publicar la versión {version}?",
+  "publishBody": "Reemplazará la versión vigente en el sitio desde hoy. La anterior queda en el historial.",
+  "published": "Versión publicada. El sitio se actualizó.",
+  "versionExists": "Ya existe esa versión para este documento e idioma. Usa otro número.",
+  "history": "Historial de versiones",
+  "current": "Vigente",
+  "view": "Ver texto",
+  "invalid": "Revisa la versión, la fecha y el texto."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Configuración",
+  "description": "Datos de la empresa, correos, canales de contacto, redes e interruptores del sitio.",
+  "publicCard": "Datos públicos del sitio",
+  "publicCardHint": "Se muestran en el sitio y cualquiera puede leerlos: no pongas aquí datos privados.",
+  "privateCard": "Destinatarios de los leads",
+  "privateCardHint": "Correos del equipo que reciben cada lead nuevo. Privado: nunca se publica.",
+  "saved": "Configuración guardada. El sitio se actualizó.",
+  "invalid": "Hay campos con errores. Revisa los marcados.",
+  "legalNameWarning": "La razón social debe coincidir exactamente con la registrada (aparece en el pie y en todas las páginas legales).",
+  "fallbackNotice": "La configuración guardada no era válida o no existía: se muestran los valores por defecto."
+}

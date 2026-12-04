@@ -1,0 +1,25 @@
+{
+  "title": "Medición y pixels",
+  "description": "IDs de las herramientas de medición, interruptores, modo de consentimiento y códigos de verificación. Nada se carga en el sitio sin consentimiento.",
+  "integrationsCard": "Integraciones",
+  "consentCard": "Consentimiento y pruebas",
+  "verificationCard": "Verificación de dominio",
+  "saved": "Medición guardada. El sitio se actualizó.",
+  "invalid": "Hay campos con errores. Revisa los marcados.",
+  "gtmRule": "Si Google Tag Manager está activo, los eventos se publican en dataLayer y las demás etiquetas se configuran en GTM; los pixels directos no se inyectan para no duplicar eventos.",
+  "enabledWithoutId": "Activaste una integración sin ID: no se cargará hasta que escribas el ID.",
+  "hints": {
+    "tracking.gtm.id": "Formato GTM-XXXXXXX.",
+    "tracking.ga4.id": "ID de medición, formato G-XXXXXXXXXX.",
+    "tracking.googleAds.id": "ID de conversión, formato AW-XXXXXXXXX (sin el prefijo se acepta solo el número).",
+    "tracking.googleAds.conversionLabel": "Etiqueta de la conversión de lead (de la acción de conversión en Google Ads).",
+    "tracking.metaPixel.id": "ID numérico del pixel. El token de la Conversions API es secreto: va en las variables de Vercel, no aquí.",
+    "tracking.tiktok.id": "ID del pixel de TikTok. El token de Events API va en las variables de Vercel.",
+    "tracking.linkedin.id": "Partner ID del Insight Tag.",
+    "tracking.clarity.id": "ID del proyecto de Clarity.",
+    "tracking.consentMode": "Por defecto, opt-in en todo el mundo. El modo EE. UU. carga la medición sin esperar en visitantes de EE. UU. y respeta su rechazo y la señal GPC.",
+    "verification.google": "Solo el valor del atributo content de la metaetiqueta google-site-verification.",
+    "verification.bing": "Valor de la metaetiqueta msvalidate.01.",
+    "verification.meta": "Valor de la metaetiqueta facebook-domain-verification."
+  }
+}

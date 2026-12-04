@@ -1,0 +1,21 @@
+{
+  "title": "Auditoría",
+  "description": "Registro de quién cambió qué y cuándo. Lo escriben los disparadores de la base de datos; no se puede editar.",
+  "entity": "Entidad",
+  "action": "Acción",
+  "columns": { "date": "Fecha", "actor": "Quién", "action": "Acción", "entity": "Entidad", "id": "Registro", "diff": "Cambios" },
+  "system": "Sistema",
+  "unknown": "Usuario eliminado",
+  "showDiff": "Ver cambios",
+  "empty": "No hay registros con estos filtros.",
+  "actions": {
+    "insert": "Creó",
+    "update": "Modificó",
+    "delete": "Eliminó",
+    "invite": "Invitó",
+    "ban": "Desactivó acceso",
+    "unban": "Reactivó acceso",
+    "mfa_reset": "Restableció MFA",
+    "revalidate_all": "Revalidó el sitio"
+  }
+}

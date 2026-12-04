@@ -1,0 +1,31 @@
+{
+  "title": "Sistema",
+  "description": "Estado técnico del sitio. Las claves nunca se muestran: solo si están configuradas.",
+  "heartbeat": "Heartbeat diario",
+  "heartbeatHint": "Una escritura diaria evita que Supabase pause el proyecto.",
+  "heartbeatLast": "Último: {date} ({source})",
+  "heartbeatNever": "Todavía no hay registros.",
+  "heartbeatStale": "Más de 48 horas sin heartbeat: revisa el cron de Vercel.",
+  "heartbeatOk": "Funcionando",
+  "integrations": "Integraciones",
+  "version": "Versión desplegada",
+  "environment": "Entorno",
+  "commit": "Commit",
+  "local": "Local (sin despliegue)",
+  "revalidate": "Revalidar todo el sitio",
+  "revalidateHint": "Fuerza a que todas las páginas lean de nuevo la base de datos en la próxima visita.",
+  "revalidateConfirmTitle": "¿Revalidar todo el sitio?",
+  "revalidateConfirmBody": "Las páginas se regenerarán a medida que se visiten. No borra contenido.",
+  "revalidated": "Listo: el sitio se regenerará en las próximas visitas.",
+  "items": {
+    "supabase": "Supabase (base de datos y autenticación)",
+    "supabaseSecret": "Supabase: clave secreta del servidor",
+    "resend": "Resend (correo transaccional)",
+    "turnstile": "Cloudflare Turnstile (anti-spam)",
+    "cron": "Secreto del cron",
+    "ipSalt": "Sal para el hash de IP",
+    "metaCapi": "Meta Conversions API",
+    "tiktokEvents": "TikTok Events API",
+    "siteUrl": "URL pública del sitio"
+  }
+}

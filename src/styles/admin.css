@@ -1,0 +1,74 @@
+/*
+ * Admin panel (docs/02 "Panel admin"): same tokens as the site (declared in globals.css),
+ * sober mode — cream background, forest sidebar, Lato, no glass, functional transitions only.
+ * Imported only by src/app/admin/layout.tsx.
+ */
+
+html[data-admin] {
+  background-color: var(--color-cream);
+  scroll-padding-top: 24px;
+  color-scheme: light;
+}
+
+html[data-admin] body {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+html[data-admin] [id] {
+  scroll-margin-top: 24px;
+}
+
+html[data-admin] :focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+html[data-admin] .admin-sidebar :focus-visible {
+  outline-color: var(--color-teal);
+}
+
+/* Chevron for native selects, drawn with the forest token. */
+.admin-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b4740' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Validation messages: the palette has no red, so errors carry a gold rule. */
+.admin-error {
+  border-left: 3px solid var(--color-gold);
+  padding-left: 8px;
+}
+
+/* Rendered Markdown previews (sanitized). */
+.admin-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+.admin-prose :where(h1, h2, h3, h4) {
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+.admin-prose h1 { font-size: 1.5rem; font-weight: 900; }
+.admin-prose h2 { font-size: 1.25rem; }
+.admin-prose h3 { font-size: 1.0625rem; }
+.admin-prose :where(p, ul, ol, blockquote, table) { margin: 0 0 0.9em; }
+.admin-prose :where(ul, ol) { padding-left: 1.25em; }
+.admin-prose ul { list-style: disc; }
+.admin-prose ol { list-style: decimal; }
+.admin-prose a { color: var(--color-forest); text-decoration: underline; text-underline-offset: 2px; }
+.admin-prose code {
+  font-size: 0.875em;
+  background: color-mix(in oklab, var(--color-forest) 7%, transparent);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+.admin-prose blockquote { border-left: 3px solid var(--color-sage); padding-left: 0.9em; color: var(--color-muted); }
+.admin-prose table { border-collapse: collapse; }
+.admin-prose :where(th, td) { border: 1px solid color-mix(in oklab, var(--color-forest) 15%, transparent); padding: 4px 8px; }
+
+/* Drag-and-drop reordering feedback. */
+.admin-drag-over {
+  box-shadow: inset 0 2px 0 var(--color-teal);
+}

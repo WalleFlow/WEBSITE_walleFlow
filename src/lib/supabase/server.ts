@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import { sessionCookieOptions } from '@/lib/auth/cookies';
 import { readPublicSupabaseEnv } from '@/lib/validation/env';
 import type { Database } from './database.types';
 
@@ -14,6 +15,7 @@ export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
   return createServerClient<Database>(env.url, env.publishableKey, {
+    cookieOptions: sessionCookieOptions,
     cookies: {
       getAll() {
         return cookieStore.getAll();

@@ -14,4 +14,8 @@ export const cacheTags = {
   settings: () => 'settings',
   legal: (doc: LegalDocKey, locale: ContentLocale) => `legal:${doc}:${locale}`,
   posts: (locale: ContentLocale) => `posts:${locale}`,
+  /** Campaign landings (`/lp/[slug]`, phase 5). */
+  landings: (locale: ContentLocale) => `landings:${locale}`,
+  /** Admin-managed redirects (applied by the proxy, phase 7). */
+  redirects: () => 'redirects',
 } as const;

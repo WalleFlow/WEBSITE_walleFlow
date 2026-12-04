@@ -1,0 +1,21 @@
+{
+  "label": "Secciones del panel",
+  "adminGroup": "Administración",
+  "home": "Inicio",
+  "leads": "Leads",
+  "content": "Contenido",
+  "faqs": "FAQs",
+  "posts": "Recursos",
+  "landings": "Landings",
+  "seo": "SEO",
+  "media": "Medios",
+  "legal": "Legales",
+  "tracking": "Medición y pixels",
+  "settings": "Configuración",
+  "users": "Usuarios",
+  "audit": "Auditoría",
+  "system": "Sistema",
+  "viewSite": "Ver el sitio",
+  "roles": { "admin": "Administrador", "editor": "Editor" },
+  "account": "Cuenta"
+}

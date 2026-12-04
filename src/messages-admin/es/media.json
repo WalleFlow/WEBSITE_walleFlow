@@ -1,0 +1,29 @@
+{
+  "title": "Medios",
+  "description": "Biblioteca de imágenes del sitio. Solo PNG, JPEG, WebP o AVIF de hasta 5 MB; el texto alternativo es obligatorio en ambos idiomas.",
+  "uploadCard": "Subir imagen",
+  "file": "Archivo",
+  "fileHint": "PNG, JPEG, WebP o AVIF · máx. 5 MB · sin SVG. El nombre del archivo se reemplaza por uno aleatorio.",
+  "altEn": "Texto alternativo (inglés)",
+  "altEs": "Texto alternativo (español)",
+  "upload": "Subir",
+  "uploading": "Subiendo…",
+  "uploaded": "Imagen subida.",
+  "empty": "Todavía no hay imágenes.",
+  "dimensions": "{width}×{height}",
+  "editAlt": "Guardar textos",
+  "copyPath": "Copiar ruta",
+  "delete": "Eliminar",
+  "deleteTitle": "¿Eliminar esta imagen?",
+  "deleteBody": "Se borrará del almacenamiento. Solo se puede eliminar si no se usa en ninguna página.",
+  "inUse": "No se puede eliminar: la imagen está en uso (SEO, artículos, landings o contenido).",
+  "rejected": {
+    "empty": "El archivo está vacío.",
+    "too_large": "El archivo supera los 5 MB.",
+    "not_image": "El archivo no es una imagen PNG, JPEG, WebP o AVIF válida.",
+    "type_mismatch": "El contenido del archivo no coincide con su tipo. Exporta la imagen de nuevo.",
+    "type": "Tipo de archivo no permitido. Usa PNG, JPEG, WebP o AVIF.",
+    "alt": "Escribe el texto alternativo en ambos idiomas.",
+    "upload": "No se pudo subir el archivo. Inténtalo de nuevo."
+  }
+}
