@@ -3,6 +3,26 @@ import { getSection } from '@/lib/content';
 import type { AppLocale } from '@/lib/i18n/routing';
 import { Button } from './Button';
 import { contentHref } from './contentLink';
+import { Currents } from './graphics/Currents';
+import { WAssemble } from './graphics/WAssemble';
+
+/** Currents converging on the button (viewBox centre = button centre), wide screens. */
+const WIDE_CURRENTS = [
+  'M-20 34 C 300 34 470 146 672 148',
+  'M-20 186 C 250 200 440 152 672 150',
+  'M-20 286 C 300 286 470 154 672 152',
+  'M1620 34 C 1300 34 1130 146 928 148',
+  'M1620 118 C 1350 100 1160 148 928 150',
+  'M1620 286 C 1300 286 1130 154 928 152',
+] as const;
+
+/** Phones: a tighter fan that stays on the button's row, clear of the copy. */
+const NARROW_CURRENTS = [
+  'M-10 128 C 30 128 50 148 78 149',
+  'M-10 172 C 30 172 50 152 78 151',
+  'M410 128 C 370 128 350 148 322 149',
+  'M410 172 C 370 172 350 152 322 151',
+] as const;
 
 interface CtaBandProps {
   locale: AppLocale;
@@ -12,7 +32,10 @@ interface CtaBandProps {
   homeSection?: boolean;
 }
 
-/** The closing band of every page (`home.cta`): the only centred composition of the site. */
+/**
+ * The closing band of every page (`home.cta`): the only centred composition of the site. Behind the
+ * copy the "W" assembles stroke by stroke; 1px currents converge on the button with teal drops.
+ */
 export async function CtaBand({ locale, elbow = false, homeSection = false }: CtaBandProps) {
   const [cta, beta] = await Promise.all([
     getSection('home', 'cta', locale),
@@ -27,8 +50,11 @@ export async function CtaBand({ locale, elbow = false, homeSection = false }: Ct
       data-home-section={homeSection ? '' : undefined}
       data-defer={homeSection ? '' : undefined}
       aria-labelledby="cta-title"
-      className="relative"
+      className="relative isolate overflow-clip"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 grid place-items-center">
+        <WAssemble className="w-[min(108vw,860px)] text-white/[0.055]" />
+      </div>
       {elbow ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="container-site h-full">
@@ -45,12 +71,22 @@ export async function CtaBand({ locale, elbow = false, homeSection = false }: Ct
         </div>
       ) : null}
       <div className="container-site section-y text-center">
-        <h2 id="cta-title" className="mx-auto max-w-[16ch] text-h2 text-fg-strong">
+        <h2 id="cta-title" data-rise="" className="mx-auto max-w-[16ch] text-h2 text-fg-strong">
           {cta.title}
         </h2>
-        <p className="mx-auto mt-6 max-w-lead text-lead text-fg">{cta.body}</p>
+        <p
+          data-rise=""
+          style={{ '--rise-i': 1 } as React.CSSProperties}
+          className="mx-auto mt-6 max-w-lead text-lead text-fg"
+        >
+          {cta.body}
+        </p>
         {href ? (
-          <div className="mt-10 flex justify-center">
+          <div className="relative isolate mt-10 flex justify-center">
+            <div aria-hidden="true" className="cta-currents">
+              <Currents viewBox="0 0 400 300" paths={NARROW_CURRENTS} className="size-full md:hidden" />
+              <Currents viewBox="0 0 1600 300" paths={WIDE_CURRENTS} className="hidden size-full md:block" />
+            </div>
             <Button href={href} {...ctaAttributes('request_access', 'cta_band')}>
               {cta.cta.label}
             </Button>

@@ -18,7 +18,7 @@ export function MoneyTable({ money, labelledBy }: MoneyTableProps) {
     'block py-1 max-md:before:block max-md:before:text-small max-md:before:font-bold max-md:before:text-fg-muted max-md:before:content-[attr(data-label)_/_""] md:table-cell md:py-6 md:pr-8';
 
   return (
-    <table role="table" aria-labelledby={labelledBy} className="block w-full text-left md:table">
+    <table role="table" aria-labelledby={labelledBy} data-rise="" className="block w-full text-left md:table">
       <thead role="rowgroup" className="max-md:sr-only">
         <tr role="row">
           <th role="columnheader" scope="col" className="pb-4 text-small font-bold text-fg-muted md:pr-8">

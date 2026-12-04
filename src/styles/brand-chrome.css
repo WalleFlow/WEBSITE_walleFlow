@@ -1,1 +1,324 @@
-/* brand-chrome: see docs/02-diseno.md, "Revision v2". */
+/*
+ * brand-chrome: the lockup, the W strokes, the current and the inner-page graphics
+ * (docs/02-diseno.md, "Revisión v2"). Only transform, opacity and stroke-dashoffset animate.
+ * Looping pieces sit inside a `data-scene` (paused off screen by SceneObserver, frozen by
+ * motion.css with reduced motion); one-time pieces only exist under
+ * `prefers-reduced-motion: no-preference`.
+ *
+ * Component classes live in the `components` layer so Tailwind utilities can still size them;
+ * state rules stay unlayered because they must beat the unlayered rules of motion.css.
+ */
+
+@layer components {
+  /* ---- Lockup: the mark is the initial of "Walle" -------------------------------------------- */
+
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* Cap height of Lato 900 (~0.74em, level with the "l" ascenders), resting on the baseline (an
+     SVG's flex baseline is its bottom edge). The mark's lower right corner is open, so the gap is
+     optical, not metric. */
+  .wordmark-mark {
+    flex: none;
+    width: auto;
+    height: 0.74em;
+    margin-right: 0.035em;
+  }
+
+  /* ---- W strokes: huge background mark ------------------------------------------------------- */
+
+  /* Paints under the section's content: the parent must be `relative isolate`. */
+  .w-strokes {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .w-strokes[data-tone='on-forest'] {
+    color: var(--color-white);
+    opacity: 0.045;
+  }
+
+  .w-strokes[data-tone='on-cream'] {
+    color: var(--color-forest);
+    opacity: 0.05;
+  }
+
+  .w-strokes-svg {
+    position: absolute;
+    top: 50%;
+    width: clamp(620px, 88vw, 1480px);
+    height: auto;
+    overflow: visible;
+    translate: 0 -50%;
+  }
+
+  [data-w-strokes='right'] .w-strokes-svg {
+    right: clamp(-420px, -26vw, -160px);
+  }
+
+  [data-w-strokes='left'] .w-strokes-svg {
+    left: clamp(-420px, -26vw, -160px);
+  }
+
+  [data-w-strokes='center'] .w-strokes-svg {
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  /* ---- W assemble ---------------------------------------------------------------------------- */
+
+  .w-assemble {
+    display: block;
+    height: auto;
+    overflow: hidden;
+  }
+
+  /* Each stroke enters along its own slant (the two falling strokes from above, the rising one
+     from below), unmasked by the edge of the mark's box. Units are the mark's (533 × 359). */
+  .w-assemble [data-w-stroke='0'] {
+    --w-from: -72px -250px;
+  }
+
+  .w-assemble [data-w-stroke='1'] {
+    --w-from: -68px -250px;
+  }
+
+  .w-assemble [data-w-stroke='2'] {
+    --w-from: -71px 250px;
+  }
+
+  /* ---- The current: 1px lines with travelling teal drops ------------------------------------- */
+
+  .currents {
+    overflow: visible;
+  }
+
+  /* Lines that start inside a stage fade in from its edges instead of being cut. */
+  .currents-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  }
+
+  .current-line {
+    stroke: color-mix(in oklab, var(--color-sage) 35%, transparent);
+    stroke-width: 1;
+  }
+
+  /* A short dash of the normalised length (pathLength=100) with round caps reads as a drop. The
+     resting offset leaves it part-way along the line (reduced motion, paused scenes). */
+  .current-drop {
+    stroke: var(--color-teal);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 0.4 400;
+    stroke-dashoffset: -70;
+  }
+
+  /* The drop's halo (as on the ledger drop): same dash, wider and faint. */
+  .current-halo {
+    stroke: color-mix(in oklab, var(--color-teal) 28%, transparent);
+    stroke-width: 18;
+  }
+
+  /* CTA band: a viewport-wide strip centred on the button, clipped by the band. */
+  .cta-currents {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: 300px;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  /* ---- Inner-hero graphics ------------------------------------------------------------------- */
+
+  /* Square stage: the full useful width on phones, capped, never cropped. */
+  .hero-graphic {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+  }
+
+  @media (width >= 64rem) {
+    .hero-graphic {
+      max-width: 480px;
+    }
+  }
+
+  /* A disc of the verticals cluster: a thin-stroke Lucide icon on forest-deep. */
+  .v-node {
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-sage) 40%, transparent);
+    background-color: var(--color-forest-deep);
+    color: var(--color-mist);
+  }
+
+  .v-node[data-active] {
+    border-color: var(--color-teal);
+    color: var(--color-white);
+  }
+
+  .v-node > svg {
+    width: 54%;
+    height: auto;
+  }
+}
+
+/* ---- Keyframes ----------------------------------------------------------------------------- */
+
+/* W strokes drift in the mark's own units (drawn at ~1.5–2.8px per unit): at most ~24px. */
+@keyframes w-drift-0 {
+  to {
+    translate: -7px 5px;
+  }
+}
+
+@keyframes w-drift-1 {
+  to {
+    translate: 6px -6px;
+  }
+}
+
+@keyframes w-drift-2 {
+  to {
+    translate: -5px -7px;
+  }
+}
+
+@keyframes w-stroke-in {
+  from {
+    opacity: 0;
+    translate: var(--w-from);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes current-flow {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    stroke-dashoffset: -99.5;
+    opacity: 0;
+  }
+}
+
+@keyframes g-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes g-spin-back {
+  to {
+    rotate: -360deg;
+  }
+}
+
+@keyframes g-float {
+  from {
+    translate: 0 -5px;
+  }
+  to {
+    translate: 0 5px;
+  }
+}
+
+@keyframes g-sway {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+/* ---- Looping scenes (always inside a data-scene) ------------------------------------------- */
+
+[data-drift] [data-w-drift='0'] {
+  animation: w-drift-0 19s ease-in-out infinite alternate;
+}
+
+[data-drift] [data-w-drift='1'] {
+  animation: w-drift-1 23s ease-in-out infinite alternate;
+}
+
+[data-drift] [data-w-drift='2'] {
+  animation: w-drift-2 21s ease-in-out infinite alternate;
+}
+
+/* Rings and orbits turn around the centre of their viewBox. */
+[data-g-spin] {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: g-spin var(--g-spin, 80s) linear infinite;
+}
+
+[data-g-spin='back'] {
+  animation-name: g-spin-back;
+}
+
+[data-g-float] {
+  animation: g-float var(--g-float, 7s) ease-in-out infinite alternate;
+  animation-delay: var(--g-delay, 0s);
+}
+
+[data-g-sway] {
+  transform-box: fill-box;
+  transform-origin: 30% 70%;
+  animation: g-sway 9s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .current-drop {
+    animation: current-flow 6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+    animation-delay: calc(var(--d, 0) * -1.37s);
+  }
+}
+
+/* ---- W assemble: one-time, on load or on entry ---------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Never hide the box itself (motion.css would): only its strokes wait. */
+  [data-rise][data-rise-from='w'] {
+    opacity: 1;
+    translate: none;
+  }
+
+  [data-rise='pending'][data-rise-from='w'] [data-w-stroke] {
+    opacity: 0;
+  }
+
+  /* Plays on load (no JS, or already on screen) and again from the start once a pending mark
+     enters: the animation is re-applied when `pending` turns `in`. */
+  [data-rise-from='w']:not([data-rise='pending']) [data-w-stroke] {
+    animation: w-stroke-in 1150ms var(--ease-ios) both;
+    animation-delay: calc(160ms + var(--i, 0) * 190ms);
+  }
+}
