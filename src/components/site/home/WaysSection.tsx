@@ -1,10 +1,10 @@
 import type { SectionData } from '@/content/schema/sections';
-import { cn } from '@/lib/cn';
+import { WaysLinkPiece } from '../graphics/WaysLinkPiece';
+import { WaysQrPiece } from '../graphics/WaysQrPiece';
+import { WaysStage } from '../graphics/WaysStage';
+import { WaysWebPiece } from '../graphics/WaysWebPiece';
 import { LedgerRail } from '../LedgerRail';
-import { Lines } from '../Lines';
-import { BrowserFrame } from '../mockups/BrowserFrame';
-import { InvoiceCorner } from '../mockups/InvoiceCorner';
-import { MessageBubble } from '../mockups/MessageBubble';
+import { keepOpening, RevealLines } from '../Lines';
 
 interface WaysSectionProps {
   ways: SectionData<'home', 'ways'>;
@@ -12,15 +12,17 @@ interface WaysSectionProps {
 }
 
 /**
- * "One checkout, three ways to get paid" on cream: the H2 holds the left, three ruled ledger
- * entries on the right, each with its own visual at its own size (a browser window, a message,
- * an invoice corner). A double rule closes the ledger before the tracking sentence.
+ * "One checkout, three ways to get paid" on cream. Each way is an animated piece: a browser where
+ * a cursor presses "Pay", a message thread where the payment link arrives and is tapped, and an
+ * invoice QR scanned by a phone. Phones: stacked blocks, piece above text. Desktop: the list on
+ * the left advances by itself and one big stage on the right plays the active piece (WaysStage).
+ * A double rule closes the ledger before the tracking sentence.
  */
 export function WaysSection({ ways, amount }: WaysSectionProps) {
-  const visual = {
-    web: <BrowserFrame amount={amount} />,
-    link: <MessageBubble />,
-    qr: <InvoiceCorner />,
+  const piece = {
+    web: <WaysWebPiece amount={amount} />,
+    link: <WaysLinkPiece amount={amount} />,
+    qr: <WaysQrPiece amount={amount} />,
   } as const;
 
   return (
@@ -34,34 +36,29 @@ export function WaysSection({ ways, amount }: WaysSectionProps) {
     >
       <LedgerRail />
       <div className="container-site section-y">
-        <div className="grid-site gap-y-14">
-          <div className="col-span-4 ledger-pad md:col-span-10 lg:col-span-5 md:col-start-2 lg:col-start-2">
-            <h2 id="home-ways-title" className="text-h2 text-fg-strong lg:sticky lg:top-32">
-              <Lines text={ways.title} />
-            </h2>
-          </div>
+        <div className="grid-site gap-y-[clamp(40px,6vw,80px)]">
+          <h2
+            id="home-ways-title"
+            data-rise=""
+            data-rise-from="lines"
+            className="col-span-4 ledger-pad text-h2 text-fg-strong md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-2"
+          >
+            <RevealLines text={keepOpening(ways.title)} />
+          </h2>
 
-          <div className="col-span-4 ledger-pad md:col-span-11 lg:col-span-6 lg:pl-0 md:col-start-2 lg:col-start-7">
-            <ul>
-              {ways.items.map((item, index) => (
-                <li
-                  key={item.key}
-                  className={cn(
-                    'grid gap-8 border-t border-hairline py-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-10',
-                    index === 0 && 'pt-8',
-                  )}
-                >
-                  <div>
-                    <h3 className="text-h3 text-fg-strong">{item.title}</h3>
-                    <p className="mt-3 max-w-[38ch] text-fg-muted">{item.body}</p>
-                  </div>
-                  <div className={cn('flex sm:justify-end', item.key === 'qr' && 'sm:pt-2', item.key === 'link' && 'sm:pt-4')}>
-                    {visual[item.key]}
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="rule-double max-w-[40ch] pt-10 text-lead text-fg-strong">{ways.dashboard}</p>
+          <div className="col-span-4 ledger-pad md:col-span-11 md:col-start-2">
+            <WaysStage
+              idPrefix="home-ways"
+              items={ways.items.map((item) => ({
+                key: item.key,
+                title: item.title,
+                body: item.body,
+                piece: piece[item.key],
+              }))}
+            />
+            <p className="mt-[clamp(48px,6vw,80px)] max-w-[40ch] rule-double pt-10 text-lead text-fg-strong">
+              {ways.dashboard}
+            </p>
           </div>
         </div>
       </div>

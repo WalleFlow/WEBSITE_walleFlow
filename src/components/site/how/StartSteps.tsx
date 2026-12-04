@@ -1,4 +1,5 @@
 import type { SectionData } from '@/content/schema/sections';
+import { riseStyle } from '../PageSection';
 
 interface StartStepsProps {
   steps: SectionData<'how-it-works', 'start'>['steps'];
@@ -15,7 +16,12 @@ export function StartSteps({ steps }: StartStepsProps) {
       <span aria-hidden="true" className="absolute inset-y-1 left-0 w-px bg-hairline md:hidden" />
       <span aria-hidden="true" className="absolute inset-x-0 top-0 hidden h-px bg-hairline lg:block" />
       {steps.map((step, index) => (
-        <li key={step.title} className="relative md:border-t md:border-hairline md:pt-10 lg:border-t-0">
+        <li
+          key={step.title}
+          data-rise=""
+          style={riseStyle(index)}
+          className="relative md:border-t md:border-hairline md:pt-10 lg:border-t-0"
+        >
           <span
             aria-hidden="true"
             data-node="start"

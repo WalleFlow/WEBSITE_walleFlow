@@ -7,6 +7,7 @@ import { easeIos, reducedFade, springs } from '@/components/motion/springs';
 import { useReducedMotionPreference } from '@/components/motion/useReducedMotionPreference';
 import { cn } from '@/lib/cn';
 import { Link, usePathname } from '@/lib/i18n/navigation';
+import { Wordmark } from './graphics/Wordmark';
 import { LangSwitch, type LangSwitchLabels } from './LangSwitch';
 import { linkState, type LinkItem } from './navItems';
 
@@ -19,6 +20,10 @@ export interface MobileMenuLabels {
   navLabel: string;
   cta: string;
   betaNote: string;
+  /** Accessible name of the home link in the sheet ("Walle"). */
+  home: string;
+  /** The letters after the mark in the lockup ("alle"). */
+  logoTail: string;
 }
 
 interface MobileMenuProps {
@@ -153,7 +158,15 @@ export function MobileMenu({ items, labels, langLabels, className }: MobileMenuP
           aria-hidden="true"
           className="mx-auto block h-[5px] w-9 rounded-pill bg-[rgb(255_255_255/0.28)]"
         />
-        <div className="mt-2 flex items-center justify-end">
+        <div className="mt-2 flex items-center justify-between">
+          <Link
+            href="/"
+            onClick={requestClose}
+            className="inline-flex min-h-11 items-center rounded-pill text-[1.625rem] text-fg-strong"
+          >
+            <span className="sr-only">{labels.home}</span>
+            <Wordmark tail={labels.logoTail} />
+          </Link>
           <button
             type="button"
             onClick={requestClose}

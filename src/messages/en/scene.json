@@ -1,0 +1,12 @@
+{
+  "steps": {
+    "card": "Card",
+    "checkout": "Checkout",
+    "conversion": "Conversion",
+    "settled": "Settled"
+  },
+  "expiry": "Expiry",
+  "cvc": "CVC",
+  "approved": "Approved",
+  "conversion": "USD → USDC"
+}

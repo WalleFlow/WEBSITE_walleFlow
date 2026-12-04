@@ -1,0 +1,1216 @@
+/*
+ * Hero scene "From the pocket to your wallet" (PaymentScene, docs/02-diseno.md "Escena del hero").
+ *
+ * Geometry: the stage is 100 × 120 units with 1 unit = 1cqw (container-type: inline-size and
+ * aspect-ratio 5 / 6), so every piece keeps its proportions from 296px to 480px. Text never goes
+ * below 13px. The SVG layers use the same 100 × 120 viewBox.
+ *
+ * Time: every animation runs for --ps-d with percentage stops on the same clock:
+ *   1 Card        0–22%   the pocket wallet enters, the card slides out and moves to the centre
+ *   2 Checkout   22–50%   the sheet rises, the card docks, the dots fill, Pay presses, Approved
+ *   3 Conversion 50–70%   the sheet recedes, the drop runs through the USD → USDC capsule
+ *   4 Settled    70–100%  the wallet comes forward, gold landing, balance rolls, hold, fade out
+ *
+ * Base (un-animated) styles are the final composition: reduced motion removes every animation
+ * inside [data-scene] (motion.css), so that is what it shows. Only transform-family properties,
+ * opacity and stroke-dashoffset are animated.
+ */
+
+.ps {
+  --ps-d: 11s;
+  --ps-t: max(13px, 3.4cqw);
+  width: 100%;
+  max-width: 480px;
+}
+
+.ps-stage {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.ps-stage > * {
+  position: absolute;
+}
+
+.ps-stage :where(p) {
+  margin: 0;
+}
+
+/* ---- Checkout sheet (z 1). Base: receded behind the wallet. ---- */
+
+.ps-sheet {
+  z-index: 1;
+  left: 6cqw;
+  top: 4cqw;
+  width: 88cqw;
+  height: 80cqw;
+  border-radius: 7cqw;
+  color: var(--color-mist);
+  transform-origin: 50% 0;
+  translate: -14cqw -2cqw;
+  scale: 0.7;
+  opacity: 0.4;
+  animation: ps-sheet var(--ps-d) linear infinite both;
+}
+
+.ps-sheet > * {
+  position: absolute;
+}
+
+.ps-tag {
+  left: 6cqw;
+  top: 5.5cqw;
+  height: 7cqw;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 2.6cqw;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 9999px;
+  font-size: max(13px, 3.1cqw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.ps-sheet-mark {
+  right: 6cqw;
+  top: 5.5cqw;
+  width: 7cqw;
+  height: 7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 9999px;
+
+  & > span {
+    width: 1.8cqw;
+    height: 1.8cqw;
+    border-radius: 9999px;
+    background-color: var(--color-teal);
+  }
+}
+
+.ps-concept {
+  left: 6cqw;
+  right: 6cqw;
+  top: 16cqw;
+  font-size: var(--ps-t);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-amount {
+  left: 6cqw;
+  top: 22.5cqw;
+  font-size: max(28px, 9.5cqw);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--color-white);
+}
+
+.ps-field-label {
+  left: 6cqw;
+  top: 36.5cqw;
+  font-size: var(--ps-t);
+  line-height: 1;
+  color: color-mix(in oklab, var(--color-mist) 82%, transparent);
+}
+
+.ps-field {
+  left: 6cqw;
+  right: 6cqw;
+  top: 41.5cqw;
+  height: 19.5cqw;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 3.6cqw;
+  background-color: rgb(0 0 0 / 0.14);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+
+  & > * {
+    position: absolute;
+  }
+}
+
+/* The docked card: the big card shrinks exactly onto this box (left 9, top 44.5 in the sheet). */
+.ps-mini {
+  left: 3cqw;
+  top: 3cqw;
+  width: 9.5cqw;
+  height: 6cqw;
+  border-radius: 1.1cqw;
+  background: linear-gradient(135deg, var(--color-cream), var(--color-mist));
+  animation: ps-mini var(--ps-d) linear infinite both;
+
+  & > span {
+    position: absolute;
+    left: 1.2cqw;
+    top: 1.7cqw;
+    width: 2.2cqw;
+    height: 1.7cqw;
+    border-radius: 0.4cqw;
+    background-color: var(--color-teal);
+  }
+}
+
+.ps-number {
+  right: 3cqw;
+  top: 3cqw;
+  height: 6cqw;
+  display: flex;
+  align-items: center;
+}
+
+.ps-meta {
+  left: 3cqw;
+  right: 3cqw;
+  top: 11cqw;
+  height: 5.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--ps-t);
+  line-height: 1;
+  color: color-mix(in oklab, var(--color-mist) 82%, transparent);
+}
+
+.ps-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+}
+
+.ps-dots {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+}
+
+.ps-dot-group {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.ps-dot {
+  width: max(4px, 1.5cqw);
+  height: max(4px, 1.5cqw);
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.ps-field .ps-dot {
+  color: var(--color-white);
+}
+
+.ps-dot[data-type] {
+  animation: ps-dot var(--ps-d) linear infinite both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+.ps-dot-sep {
+  width: 1px;
+  height: 3.4cqw;
+  margin-inline: 0.8cqw;
+  rotate: 18deg;
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+.ps-pay {
+  left: 6cqw;
+  right: 6cqw;
+  top: 64cqw;
+  height: 11cqw;
+  border-radius: 9999px;
+  background-color: var(--color-teal);
+  color: var(--color-ink);
+  font-size: max(14px, 4cqw);
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 2.6cqw 7cqw -3.6cqw color-mix(in oklab, var(--color-teal) 60%, transparent);
+  animation: ps-pay var(--ps-d) linear infinite both;
+
+  & > span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6cqw;
+  }
+}
+
+.ps-pay-label {
+  opacity: 0;
+  animation: ps-pay-label var(--ps-d) linear infinite both;
+}
+
+.ps-approved {
+  animation: ps-approved var(--ps-d) linear infinite both;
+}
+
+.ps-approved-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* ---- The current (z 2) and the capsule (z 3) ---- */
+
+.ps-current,
+.ps-drops {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ps-current {
+  z-index: 2;
+  stroke: color-mix(in oklab, var(--color-sage) 45%, transparent);
+  stroke-width: 1px;
+  animation: ps-current var(--ps-d) linear infinite both;
+}
+
+.ps-capsule {
+  z-index: 3;
+  left: 41cqw;
+  top: 59.5cqw;
+  width: 34cqw;
+  height: 9cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 9999px;
+  background-color: color-mix(in oklab, var(--color-forest) 82%, var(--color-white) 6%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 2cqw 6cqw -3cqw rgb(0 0 0 / 0.5);
+  color: var(--color-mist);
+  font-size: var(--ps-t);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.75;
+  animation: ps-capsule var(--ps-d) linear infinite both;
+
+  /* Lights up while the drop is inside. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow:
+      0 0 0 1px var(--color-teal),
+      0 0 5cqw -1cqw color-mix(in oklab, var(--color-teal) 70%, transparent);
+    opacity: 0;
+    animation: ps-capsule-pulse var(--ps-d) linear infinite both;
+  }
+}
+
+/* ---- Business wallet (z 4). Base: in front, settled. ---- */
+
+.ps-wallet {
+  z-index: 4;
+  left: 6cqw;
+  top: 74cqw;
+  width: 88cqw;
+  height: 42cqw;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 5cqw;
+  background-color: var(--color-forest-abyss);
+  color: var(--color-mist);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 6cqw 14cqw -8cqw rgb(0 0 0 / 0.75);
+  animation: ps-wallet var(--ps-d) linear infinite both;
+
+  & > * {
+    position: absolute;
+  }
+}
+
+.ps-flash {
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px var(--color-gold),
+    0 0 12cqw -2cqw var(--color-gold);
+  opacity: 0;
+  animation: ps-flash var(--ps-d) linear infinite both;
+}
+
+.ps-wallet-label {
+  left: 5.5cqw;
+  top: 5.5cqw;
+  height: 7cqw;
+  display: flex;
+  align-items: center;
+  font-size: var(--ps-t);
+  font-weight: 700;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.ps-status {
+  right: 5.5cqw;
+  top: 5.5cqw;
+  height: 7cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  padding-inline: 2.6cqw;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 9999px;
+  font-size: var(--ps-t);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-white);
+  white-space: nowrap;
+  animation: ps-status var(--ps-d) linear infinite both;
+}
+
+.ps-status-dot {
+  width: max(6px, 1.8cqw);
+  height: max(6px, 1.8cqw);
+  border-radius: 9999px;
+  background-color: var(--color-gold);
+}
+
+.ps-balance {
+  left: 5.5cqw;
+  top: 16cqw;
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  color: var(--color-white);
+  white-space: nowrap;
+  animation: ps-balance var(--ps-d) linear infinite both;
+}
+
+.ps-balance-value {
+  font-size: max(26px, 9cqw);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.ps-balance-currency {
+  font-size: max(14px, 4.2cqw);
+  font-weight: 700;
+}
+
+.ps-wallet-foot {
+  left: 5.5cqw;
+  right: 5.5cqw;
+  top: 29.5cqw;
+  padding-top: 2.6cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  font-size: var(--ps-t);
+  line-height: 1.1;
+  color: var(--color-sage);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Odometer: each digit cell shows a 0–9 strip (one digit per line) clipped to one line. */
+.ps-roll {
+  display: inline-flex;
+}
+
+.ps-digit {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  color: transparent;
+
+  &::before {
+    content: '0 1 2 3 4 5 6 7 8 9';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: min-content;
+    margin-inline: auto;
+    text-align: center;
+    white-space: normal;
+    color: var(--color-white);
+    translate: 0 calc(var(--d) * -1em);
+    animation: ps-roll var(--ps-d) linear infinite both;
+    animation-delay: calc(var(--k) * 60ms);
+  }
+}
+
+/* ---- Customer's pocket wallet (z 5 back, z 7 front) and card (z 6). Base: hidden. ---- */
+
+.ps-pocket {
+  left: 4cqw;
+  top: 74cqw;
+  width: 60cqw;
+  height: 40cqw;
+  rotate: -7deg;
+  opacity: 0;
+  animation: ps-pocket var(--ps-d) linear infinite both;
+}
+
+.ps-pocket-back {
+  z-index: 5;
+  border-radius: 4cqw;
+  background-color: var(--color-forest-abyss);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 5cqw 12cqw -6cqw rgb(0 0 0 / 0.7);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 1.8cqw;
+    border: 2px dotted color-mix(in oklab, var(--color-sage) 75%, transparent);
+    border-radius: 2.6cqw;
+  }
+}
+
+.ps-pocket-front {
+  z-index: 7;
+}
+
+.ps-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26cqw;
+  border-radius: 2.4cqw 2.4cqw 4cqw 4cqw;
+  background-color: color-mix(in oklab, var(--color-forest-abyss) 88%, var(--color-forest));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 -1.6cqw 4cqw -1.6cqw rgb(0 0 0 / 0.55);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 1.8cqw;
+    border: 2px dotted color-mix(in oklab, var(--color-sage) 75%, transparent);
+    border-radius: 1.4cqw 1.4cqw 2.6cqw 2.6cqw;
+  }
+
+  /* The snap of the flap. */
+  &::before {
+    content: '';
+    position: absolute;
+    right: 5cqw;
+    top: 50%;
+    width: 3.4cqw;
+    height: 3.4cqw;
+    margin-top: -1.7cqw;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--color-sage) 40%, var(--color-forest-abyss));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+}
+
+.ps-card {
+  z-index: 6;
+  left: 23cqw;
+  top: 23cqw;
+  width: 54cqw;
+  height: 34cqw;
+  border-radius: 3.4cqw;
+  background: linear-gradient(135deg, var(--color-cream) 20%, var(--color-mist));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 3cqw 8cqw -3cqw rgb(0 0 0 / 0.55);
+  opacity: 0;
+  animation: ps-card var(--ps-d) linear infinite both;
+}
+
+.ps-card-chip {
+  position: absolute;
+  left: 6cqw;
+  top: 8cqw;
+  width: 8.5cqw;
+  height: 6.5cqw;
+  border-radius: 1.4cqw;
+  background-color: var(--color-teal);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background-color: rgb(0 0 0 / 0.14);
+  }
+}
+
+.ps-card-dots {
+  position: absolute;
+  left: 6cqw;
+  bottom: 7cqw;
+  color: var(--color-ink);
+
+  & .ps-dots {
+    gap: 2.8cqw;
+  }
+
+  & .ps-dot-group {
+    gap: 0.9cqw;
+  }
+
+  & .ps-dot {
+    width: 1.4cqw;
+    height: 1.4cqw;
+  }
+}
+
+/* ---- The drop (z 8): travels the current as a round dash, lands, turns gold. ---- */
+
+.ps-drops {
+  z-index: 8;
+  pointer-events: none;
+}
+
+.ps-drop {
+  opacity: 0;
+  animation: ps-drop var(--ps-d) linear infinite both;
+
+  & path {
+    stroke: var(--color-teal);
+    stroke-linecap: round;
+    stroke-dasharray: 0.01 200;
+    animation: ps-drop-travel var(--ps-d) linear infinite both;
+  }
+}
+
+.ps-drop-core {
+  stroke-width: 3.2;
+}
+
+.ps-drop-halo {
+  stroke-width: 7;
+  opacity: 0.25;
+}
+
+.ps-gold {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ps-gold var(--ps-d) linear infinite both;
+}
+
+.ps-gold-core {
+  fill: var(--color-gold);
+}
+
+.ps-gold-halo {
+  fill: color-mix(in oklab, var(--color-gold) 32%, transparent);
+}
+
+/* ---- Step indicator ---- */
+
+.ps-steps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 20px;
+  margin-top: 16px;
+}
+
+.ps-tracks {
+  display: flex;
+  gap: 6px;
+}
+
+.ps-track {
+  position: relative;
+  width: 22px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.16);
+}
+
+.ps-track-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-teal);
+  transform-origin: 0 50%;
+  animation: var(--ps-track) var(--ps-d) linear infinite both;
+
+  &[data-step='1'] {
+    --ps-track: ps-track-1;
+  }
+  &[data-step='2'] {
+    --ps-track: ps-track-2;
+  }
+  &[data-step='3'] {
+    --ps-track: ps-track-3;
+  }
+  &[data-step='4'] {
+    --ps-track: ps-track-4;
+  }
+}
+
+.ps-step-labels {
+  display: grid;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-mist);
+  white-space: nowrap;
+
+  & > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: var(--ps-label) var(--ps-d) linear infinite both;
+  }
+
+  & > [data-step='1'] {
+    --ps-label: ps-label-1;
+  }
+  & > [data-step='2'] {
+    --ps-label: ps-label-2;
+  }
+  & > [data-step='3'] {
+    --ps-label: ps-label-3;
+  }
+  & > [data-step='4'] {
+    --ps-label: ps-label-4;
+    opacity: 1;
+  }
+}
+
+/* ================================ Keyframes ================================ */
+
+@keyframes ps-pocket {
+  0% {
+    opacity: 0;
+    translate: -8cqw 14cqw;
+    rotate: -16deg;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  7%,
+  22% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: -7deg;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  28%,
+  100% {
+    opacity: 0;
+    translate: -12cqw 20cqw;
+    rotate: -14deg;
+  }
+}
+
+/* The card's base box is centred at (50, 40). In the wallet its centre is (34.4, 97); slid out,
+   (31.2, 71.2); docked, the centre of the mini card (19.75, 51.5) at 9.5 / 54 of its size. */
+@keyframes ps-card {
+  0% {
+    opacity: 0;
+    translate: -23.6cqw 71cqw;
+    rotate: -16deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  /* Only once the front flap is opaque, so the card never shows through it. */
+  6% {
+    opacity: 0;
+  }
+  6.6% {
+    opacity: 1;
+  }
+  7%,
+  8% {
+    opacity: 1;
+    translate: -15.6cqw 57cqw;
+    rotate: -7deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  13% {
+    opacity: 1;
+    translate: -18.8cqw 31.2cqw;
+    rotate: -7deg;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  20%,
+  24% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.06;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  31% {
+    opacity: 1;
+    translate: -30.25cqw 17.5cqw;
+    rotate: 0deg;
+    scale: 0.176;
+  }
+  32.5%,
+  100% {
+    opacity: 0;
+    translate: -30.25cqw 17.5cqw;
+    rotate: 0deg;
+    scale: 0.176;
+  }
+}
+
+@keyframes ps-mini {
+  0%,
+  30.5% {
+    opacity: 0;
+  }
+  31.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ps-sheet {
+  0% {
+    opacity: 0;
+    translate: 0 14cqw;
+    scale: 0.9;
+  }
+  6%,
+  20% {
+    opacity: 0.16;
+    translate: 0 14cqw;
+    scale: 0.9;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  28%,
+  50% {
+    opacity: 1;
+    translate: 0 6cqw;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  56%,
+  95% {
+    opacity: 0.35;
+    translate: -14cqw -2cqw;
+    scale: 0.7;
+  }
+  100% {
+    opacity: 0;
+    translate: -14cqw -2cqw;
+    scale: 0.7;
+  }
+}
+
+@keyframes ps-dot {
+  0%,
+  32% {
+    opacity: 0.22;
+    scale: 0.7;
+  }
+  32.8% {
+    opacity: 1;
+    scale: 1.3;
+  }
+  33.6%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes ps-pay {
+  0%,
+  44.5% {
+    scale: 1;
+  }
+  45.5% {
+    scale: 0.97;
+  }
+  47%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ps-pay-label {
+  0%,
+  46.5% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  48.5%,
+  100% {
+    opacity: 0;
+    translate: 0 -2cqw;
+  }
+}
+
+@keyframes ps-approved {
+  0%,
+  47% {
+    opacity: 0;
+    translate: 0 2cqw;
+  }
+  49%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ps-current {
+  0%,
+  53% {
+    opacity: 0;
+  }
+  57%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ps-capsule {
+  0%,
+  54% {
+    opacity: 0;
+    scale: 0.9;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  57.5%,
+  69% {
+    opacity: 1;
+    scale: 1;
+  }
+  75%,
+  95% {
+    opacity: 0.6;
+    scale: 0.96;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes ps-capsule-pulse {
+  0%,
+  59.4% {
+    opacity: 0;
+  }
+  60.6%,
+  63.5% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Along the path (pathLength 100) the capsule covers ~20.6–78.5. */
+@keyframes ps-drop-travel {
+  0%,
+  57% {
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  60% {
+    stroke-dashoffset: -20.6;
+  }
+  64% {
+    stroke-dashoffset: -78.5;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1);
+  }
+  69.5%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes ps-drop {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  57%,
+  59.6% {
+    opacity: 1;
+  }
+  60.2%,
+  63.8% {
+    opacity: 0;
+  }
+  64.4%,
+  70% {
+    opacity: 1;
+  }
+  71.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ps-gold {
+  0%,
+  69.5% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  71% {
+    opacity: 1;
+    scale: 1.3;
+  }
+  74% {
+    opacity: 1;
+    scale: 1;
+  }
+  79%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes ps-wallet {
+  0%,
+  56% {
+    opacity: 0;
+    translate: 0 6cqw;
+    scale: 0.9;
+  }
+  60%,
+  63% {
+    opacity: 0.35;
+    translate: 0 4cqw;
+    scale: 0.92;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  69%,
+  95% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes ps-flash {
+  0%,
+  70% {
+    opacity: 0;
+    scale: 1;
+  }
+  72% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    scale: 1.035;
+  }
+}
+
+@keyframes ps-status {
+  0%,
+  71% {
+    opacity: 0;
+    translate: 2cqw 0;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  74%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ps-balance {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  71.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ps-roll {
+  0%,
+  70% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  80%,
+  100% {
+    translate: 0 calc(var(--d) * -1em);
+  }
+}
+
+@keyframes ps-track-1 {
+  0% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  22%,
+  96% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+@keyframes ps-track-2 {
+  0%,
+  22% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  50%,
+  96% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+@keyframes ps-track-3 {
+  0%,
+  50% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  70%,
+  96% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+@keyframes ps-track-4 {
+  0%,
+  70% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  86%,
+  96% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+@keyframes ps-label-1 {
+  0% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  1.5%,
+  20.5% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  21.5%,
+  100% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@keyframes ps-label-2 {
+  0%,
+  22% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  23.5%,
+  48.5% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  49.5%,
+  100% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@keyframes ps-label-3 {
+  0%,
+  50% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  51.5%,
+  68.5% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  69.5%,
+  100% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@keyframes ps-label-4 {
+  0%,
+  70% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  71.5%,
+  96% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  99%,
+  100% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* The hero keeps its own forest while the page background blends (HomeMotion): the scene and its
+   step labels must never sit on cream when the next section takes over the background. */
+[data-blend] [data-home-section][data-home-hero] {
+  background-color: var(--color-forest);
+}

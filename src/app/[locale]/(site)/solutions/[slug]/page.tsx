@@ -8,6 +8,7 @@ import { Button } from '@/components/site/Button';
 import { contentHref } from '@/components/site/contentLink';
 import { CtaBand } from '@/components/site/CtaBand';
 import { FaqSection } from '@/components/site/home/FaqSection';
+import { VerticalsGraphic } from '@/components/site/graphics/VerticalsGraphic';
 import { SolutionMockup } from '@/components/site/mockups/SolutionMockup';
 import { PageHero } from '@/components/site/PageHero';
 import { bodyColumn } from '@/components/site/PageSection';
@@ -69,7 +70,15 @@ export default async function Page({ params }: PageProps) {
             current={name}
           />
         }
-        aside={<SolutionMockup slug={slug} data={page.mockup} />}
+        aside={
+          <div className="relative w-full max-w-[460px] pt-[clamp(160px,44vw,230px)] lg:ml-auto">
+            <VerticalsGraphic
+              active={slug}
+              className="absolute top-0 left-0 w-[min(70%,300px)] max-w-none"
+            />
+            <SolutionMockup slug={slug} data={page.mockup} className="relative ml-auto" />
+          </div>
+        }
       >
         {cta ? (
           <div className="mt-[clamp(28px,4vh,40px)]">

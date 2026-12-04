@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@import './motion.css';
+@import './brand-chrome.css';
+@import './hero-scene.css';
+@import './home-graphics.css';
 
 /*
  * Walle design tokens (docs/02-diseno.md). Only the brand palette exists: Tailwind's default

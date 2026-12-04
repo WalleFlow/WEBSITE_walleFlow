@@ -53,7 +53,7 @@ function restoreStatic(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-wallet-value]').forEach((node) => {
     if (node.dataset.target) node.textContent = node.dataset.target;
   });
-  root.querySelectorAll<HTMLElement>('[data-wait-bar], [data-panel-drop], [data-panel-trail]').forEach((node) => {
+  root.querySelectorAll<HTMLElement>('[data-panel-drop], [data-panel-trail]').forEach((node) => {
     node.style.transform = '';
   });
   root.querySelector<HTMLElement>('[data-reveal]')?.setAttribute('data-reveal', '');
@@ -78,8 +78,6 @@ function start(root: HTMLElement): () => void {
   const panelDrop = q('[data-panel-drop]');
   const panelTrail = q('[data-panel-trail]');
   const wallets = qa('[data-wallet-value]');
-  const slowBar = q('[data-wait-bar="slow"]');
-  const fastBar = q('[data-wait-bar="fast"]');
   const statement = q('[data-reveal]');
 
   for (const wallet of wallets) wallet.dataset.target ??= wallet.textContent ?? '';
@@ -94,7 +92,6 @@ function start(root: HTMLElement): () => void {
   let panelHeight = 1;
   let fractions = [0.2, 0.45, 0.57, 0.7];
   let stepNodeY = [0, 0, 0];
-  let barTop = 0;
 
   let lastSurface: Surface | null = null;
   let lastLit = '';
@@ -162,7 +159,6 @@ function start(root: HTMLElement): () => void {
       track.style.top = `${landing - rootTop}px`;
       track.style.height = `${Math.max(trackEnd - landing, 0)}px`;
     }
-    barTop = slowBar ? docTop(slowBar) : 0;
   };
 
   const update = () => {
@@ -184,15 +180,13 @@ function start(root: HTMLElement): () => void {
     const surface = to;
     if (surface !== lastSurface) {
       lastSurface = surface;
-      for (const section of sections) section.dataset.surface = surface;
+      // The hero keeps its own forest (hero-scene.css): its scene never sits on another surface.
+      for (const section of sections) {
+        if (section.dataset.homeHero === undefined) section.dataset.surface = surface;
+      }
     }
 
-    // 2. The wait: the slow bar fills while it rises through the viewport; the fast one at once.
-    const barProgress = clamp((vh * 0.9 - (barTop - y)) / (vh * 0.55));
-    if (slowBar) slowBar.style.transform = `scaleX(${barProgress})`;
-    if (fastBar) fastBar.style.transform = `scaleX(${clamp(barProgress * 6)})`;
-
-    // 3. The journey.
+    // 2. The journey. (The wait's race is a CSS scene of its own: WaitRace.)
     const lit = new Set<string>();
     let step = 1;
     let phase = 'before';
@@ -309,8 +303,7 @@ function start(root: HTMLElement): () => void {
 }
 
 /**
- * The Home's motion island (no markup): interpolated background between sections, the wait bars,
- * the hand-off from the hero choreography to the travelling drop, the pinned settlement journey
+ * The Home's motion island (no markup): interpolated background between sections, the hand-off from the hero choreography to the travelling drop, the pinned settlement journey
  * (drop, nodes, stage, gold moment, wallet counter) and the Statement reveal. It only writes data
  * attributes, transforms and opacity; CSS does the rest. With reduced motion it does nothing and
  * the server-rendered final states stay.
