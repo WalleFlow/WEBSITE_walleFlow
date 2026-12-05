@@ -2,19 +2,21 @@
 
 Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y criterios de aceptación en `docs/08-fases-y-qa.md`.
 
-Última actualización: 2026-12-04
+Última actualización: 2026-12-05
 
 ## Estado actual
 
-**Fases 0 a 11 cerradas y fusionadas a `main`** (2026-12-04). **Producción desplegada: https://walleflow.vercel.app** (EN) y `/es` (ES). La fase 11 es el rediseño v2, «Liquidez en movimiento» (`docs/02-diseno.md`, sección «Revisión v2»; D-178 a D-183). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`.
+**Fases 0 a 11 cerradas y fusionadas a `main`** (2026-12-04). **Producción: https://www.walleflow.com** (EN) y `/es` (ES); `walleflow.com` y `walleflow.vercel.app` redirigen ahí (dominio conectado el 2026-12-05, D-191 y D-192). La fase 11 es el rediseño v2, «Liquidez en movimiento» (`docs/02-diseno.md`, sección «Revisión v2»; D-178 a D-183). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`.
 
 Hecho el 4-dic-2026 además del rediseño:
 - El propietario importó en Vercel `SUPABASE_SECRET_KEY`, `CRON_SECRET` e `IP_HASH_SALT` (Production y Preview, tipo Sensitive) y se redesplegó: el latido responde 401 sin credenciales (antes 503) y el formulario ya puede guardar leads.
 - Supabase Auth configurado desde el panel (D-185): registro público desactivado (SA-002 cerrado), contraseña mínima 12, Site URL y Redirect URLs, TOTP.
 - Vercel: Web Analytics y Speed Insights activos, `NEXT_PUBLIC_VERCEL_INSIGHTS=1`, regla de Firewall de 100 POST por minuto e IP (D-184, D-186).
 
-Qué falta, y de quién depende (detalle en `docs/HANDOFF.md`, sección 1):
-- **Del propietario**: borrar `.env.vercel-import` de su equipo; primer usuario del admin (`npm run admin:invite`) y su segundo factor; Turnstile (cuenta de Cloudflare); Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); decisiones de negocio; revisión legal; dominio `walleflow.com`.
+Hecho el 5-dic-2026 (dominio): `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` y redespliegue (canonical, `hreflang`, robots, sitemap y datos estructurados verificados con el dominio nuevo); redirección 308 de `walleflow.vercel.app`; Site URL y Redirect URLs de Supabase Auth con el dominio nuevo.
+
+Qué falta, y de quién depende (pasos en orden en `docs/HANDOFF.md`, sección 7):
+- **Del propietario**: borrar `.env.vercel-import` de su equipo; primer usuario del admin (`npm run admin:invite`) y su segundo factor; Turnstile (cuenta de Cloudflare); Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
 - **Sin Turnstile ni Resend** el formulario guarda el lead pero no sale ningún correo.
 
 Infraestructura:

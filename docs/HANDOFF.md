@@ -2,8 +2,8 @@
 
 Documento para el equipo de Walle. Explica qué quedó construido, qué falta hacer **de su parte**, cómo usar el panel administrativo y cómo pedir cambios.
 
-- Sitio en producción: **https://walleflow.vercel.app** (inglés) y **https://walleflow.vercel.app/es** (español).
-- Panel administrativo: **https://walleflow.vercel.app/admin** (interfaz en español).
+- Sitio en producción: **https://www.walleflow.com** (inglés) y **https://www.walleflow.com/es** (español). `walleflow.com` y `walleflow.vercel.app` redirigen ahí.
+- Panel administrativo: **https://www.walleflow.com/admin** (interfaz en español).
 - Repositorio: `WalleFlow/WEBSITE_walleFlow` en GitHub. La rama `main` es producción: cada cambio que llega a `main` se despliega solo en Vercel.
 - Base de datos: proyecto de Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`).
 - Hosting: Vercel, equipo `walle-flow`, proyecto `walle-web`.
@@ -41,7 +41,7 @@ Llega un correo de invitación. La persona define una contraseña de al menos 12
 Ya configurado en Supabase → **Authentication**:
 
 - Registro público desactivado ("Allow new users to sign up" apagado). Los usuarios solo entran por invitación.
-- Site URL = `https://walleflow.vercel.app`. Redirect URLs: `/admin/auth/callback` y `/admin/auth/confirm` para `https://walleflow.vercel.app` y para `http://localhost:3000`. **Cuando conecte `walleflow.com`, cambie la Site URL y añada las mismas dos rutas con el dominio nuevo.**
+- Site URL = `https://www.walleflow.com` (desde el 5-dic-2026). Redirect URLs: `/admin/auth/callback` y `/admin/auth/confirm` para `https://www.walleflow.com`, `https://walleflow.vercel.app` y `http://localhost:3000`.
 - Longitud mínima de contraseña: 12. TOTP activo.
 
 Pendiente, porque el plan gratuito no lo permite:
@@ -52,7 +52,7 @@ Pendiente, porque el plan gratuito no lo permite:
 
 ### 1.4 Cloudflare Turnstile (anti-spam del formulario)
 
-Cree un widget en Cloudflare Turnstile con los hostnames `walleflow.vercel.app` y `localhost` (después, `walleflow.com` y `www.walleflow.com`). Escriba en Vercel `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` y redespliegue. Mientras no existan, el formulario se protege con campo trampa, tiempo mínimo y límite de envíos, y **no se envía la respuesta automática al visitante** (medida contra el abuso del correo): el lead se guarda y el equipo recibe su notificación.
+Cree un widget en Cloudflare Turnstile con los hostnames `walleflow.com` y `localhost`. Escriba en Vercel `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` y redespliegue. Mientras no existan, el formulario se protege con campo trampa, tiempo mínimo y límite de envíos, y **no se envía la respuesta automática al visitante** (medida contra el abuso del correo): el lead se guarda y el equipo recibe su notificación.
 
 ### 1.5 Correo (Resend)
 
@@ -97,9 +97,9 @@ Todas se cambian desde el panel, sin código:
 
 Los cinco documentos (Términos, Privacidad, Cookies, Uso aceptable, Divulgaciones) están publicados como versión 1.0 en inglés y español. **Deben ser revisados por un abogado de EE. UU.** Puntos concretos para esa revisión en la sección 6. Consulte también si conviene registrar "Walle" como nombre ficticio en Sunbiz.
 
-### 1.10 Dominio `walleflow.com` (al final)
+### 1.10 Dominio `walleflow.com` — conectado el 5-dic-2026
 
-Ver sección 7.
+El dominio ya está en producción. El estado y los pasos que faltan, en orden, están en la sección 7.
 
 ---
 
@@ -185,20 +185,77 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 
 ---
 
-## 7. Conectar el dominio `walleflow.com`
+## 7. Dominio `walleflow.com`: estado y pasos finales de lanzamiento
 
-Hágalo cuando el sitio esté aprobado en `walleflow.vercel.app`:
+### Estado comprobado el 5-dic-2026
 
-1. Vercel → proyecto → Domains: agregar `walleflow.com` y `www.walleflow.com` (canónico recomendado: el dominio raíz; `www` redirige).
-2. En el registrador: crear **solo** los registros que indique Vercel (A del dominio raíz y CNAME de `www`). **No cambie los nameservers ni toque MX, SPF o DKIM de Google Workspace.**
-3. Vercel: cambiar `NEXT_PUBLIC_SITE_URL` a `https://walleflow.com` (Production) y redesplegar.
-4. Supabase Auth: Site URL y Redirect URLs con el dominio nuevo.
-5. Turnstile: añadir los hostnames. Resend: dominio verificado.
-6. Google Search Console (verificación por TXT) y Bing Webmaster Tools: enviar `https://walleflow.com/sitemap.xml`. Meta: verificación de dominio.
-7. Repetir la comprobación final (`docs/08-fases-y-qa.md`): enlaces, formulario, correos, pixels, cabeceras.
-8. Recién entonces, enviar el dominio a la revisión de los socios de pago.
+- `www.walleflow.com` es el dominio principal (200, certificado válido). `walleflow.com` y `walleflow.vercel.app` redirigen a él con 308. El alias técnico `walle-web-lac.vercel.app` sigue activo y su canonical apunta a `www`.
+- El DNS está en Cloudflare en modo solo DNS. El correo de Google Workspace (MX, SPF, DMARC) no se tocó.
+- `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` (Production): canonical, `hreflang`, `robots.txt`, las 28 URLs del `sitemap.xml`, Open Graph y datos estructurados usan el dominio nuevo.
+- Supabase Auth: Site URL `https://www.walleflow.com`; Redirect URLs de `www.walleflow.com`, `walleflow.vercel.app` y `localhost` (`/admin/auth/callback` y `/admin/auth/confirm`).
+- El latido diario corre desde Vercel. Aún no hay usuarios del panel, ni registros DNS de `send.walleflow.com`, ni variables de Turnstile o Resend.
 
-Puede pedirle estos pasos a Claude Code con el "Prompt 4" del `README.md`.
+### Pasos que faltan, en orden
+
+**A. Limpieza y primer usuario del panel (usted, 10 min)**
+
+1. Borre `.env.vercel-import` de la carpeta del proyecto.
+2. Invite al primer administrador. El correo debe ser miembro de la organización de Supabase (sin SMTP propio, Supabase solo envía a miembros):
+
+   ```powershell
+   $env:NEXT_PUBLIC_SITE_URL="https://www.walleflow.com"; npm run admin:invite -- su-correo@walleflow.com "Nombre Apellido"
+   ```
+
+3. Abra el correo, defina una contraseña de 12 caracteres o más y enrole el segundo factor con una app autenticadora.
+4. Entre a `https://www.walleflow.com/admin` → **Sistema** y confirme que Supabase y el latido aparecen bien. Los demás usuarios se invitan desde **Admin → Usuarios**.
+
+**B. Cloudflare Turnstile (quien administre Cloudflare, 15 min)**
+
+1. Cloudflare → **Turnstile → Add widget**. Hostnames: `walleflow.com` y `localhost`. Modo Managed.
+2. En Vercel cree `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (Production y Preview) y `TURNSTILE_SECRET_KEY` (Sensitive). No pegue los valores en ningún chat.
+3. Redespliegue. Compruebe que **Admin → Sistema** muestra Turnstile configurado y que el control aparece en `/contact` y en `/admin/login`.
+4. Solo después: Supabase → **Authentication → Attack Protection** → activar CAPTCHA con Turnstile y la misma clave secreta. Si se activa antes del paso 3, nadie puede entrar al panel; en ese caso apáguelo.
+
+**C. Correo con Resend (usted, y quien administre Cloudflare para el DNS, 30 min)**
+
+1. Resend → **Domains → Add Domain** → `send.walleflow.com`.
+2. En Cloudflare → DNS cree exactamente los registros que muestre Resend, en modo "DNS only". No toque los MX, SPF ni DMARC del dominio principal.
+3. Con el dominio verificado: **API Keys** → clave de solo envío → variable `RESEND_API_KEY` (Sensitive) en Vercel → redesplegar.
+4. Supabase → **Authentication → Emails → SMTP Settings**: host `smtp.resend.com`, puerto 465, usuario `resend`, contraseña = una clave de Resend, remitente `hello@send.walleflow.com`. Luego ponga en las plantillas los enlaces de la sección 1.3.
+5. **Admin → Configuración** → correos que reciben los leads.
+6. En Google Workspace cree los alias `hello@`, `privacy@` y `security@walleflow.com`.
+7. Prueba: envíe el formulario de `/contact` con un correo suyo. Deben llegar la notificación interna y la respuesta automática, y el lead debe verse en Admin → Leads.
+
+**D. Indexación (usted)**
+
+1. **Google Search Console** → Añadir propiedad → **Dominio** → `walleflow.com`. Añada en Cloudflare el registro TXT que indique; ya existe un TXT de verificación de Google: no lo reemplace, agregue otro si se lo pide. Alternativa: propiedad de prefijo `https://www.walleflow.com` con metaetiqueta, cuyo código se pega en **Admin → Medición y pixels → Verificación**.
+2. **Sitemaps** → enviar `https://www.walleflow.com/sitemap.xml` (28 URLs).
+3. **Inspección de URLs** → "Solicitar indexación" para Home, `/es`, How it works, Solutions, los tres verticales, Security, About y Contact.
+4. **Bing Webmaster Tools** → importar desde Search Console y enviar el mismo sitemap.
+5. **Meta** (si va a pautar): Business Settings → Brand Safety → Domains → `walleflow.com` → código de la metaetiqueta en **Admin → Medición y pixels → Verificación**.
+6. A los 3–7 días revise en Search Console: Páginas (indexadas, sin "duplicada"), Mejoras (FAQ y rutas de navegación) y que las versiones `/es` aparezcan como alternativas.
+
+**E. Medición y pauta (usted, cuando tenga los IDs)**
+
+1. **Admin → Medición y pixels**: IDs de GA4, GTM, Google Ads, Meta, TikTok, LinkedIn y Clarity. Active primero el modo de prueba, verifique y apáguelo.
+2. Elija el modo de consentimiento: opt-in global (el actual) o "Modo EE. UU.".
+3. **Admin → Landings**: páginas `/lp/...` de campaña, siempre con UTMs en los anuncios.
+
+**F. Negocio y legal**
+
+1. Revisión de los cinco documentos legales por un abogado de EE. UU. (sección 6).
+2. Textos [CONFIRMAR] (sección 4) y decisiones de la sección 1.8.
+3. Con todo lo anterior listo, envíe `www.walleflow.com` a la revisión de los socios de pago.
+
+**G. Seguridad de cuentas**
+
+Segundo factor en GitHub, Vercel, Supabase, Cloudflare, Resend y Google Workspace.
+
+**H. Planes de pago y repositorio privado (al final)**
+
+1. **Vercel Pro** (Settings → Billing): Hobby no admite uso comercial; hágalo antes de pautar.
+2. **Supabase Pro**: después active la protección de contraseñas filtradas (Authentication → Sign In / Providers → Email; SA-027).
+3. **Repositorio privado** (GitHub → Settings → General → Danger Zone → Change visibility; SA-001). Después compruebe que un cambio de prueba despliega en Vercel y que la CI corre. Por confirmar en ese momento: con el plan gratuito de GitHub un repositorio privado de organización puede perder CodeQL y la protección de `main`.
 
 ---
 
