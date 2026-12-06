@@ -196,7 +196,7 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 - `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` (Production): canonical, `hreflang`, `robots.txt`, las 28 URLs del `sitemap.xml`, Open Graph y datos estructurados usan el dominio nuevo.
 - Supabase Auth: Site URL `https://www.walleflow.com`; Redirect URLs de `www.walleflow.com`, `walleflow.vercel.app` y `localhost` (`/admin/auth/callback` y `/admin/auth/confirm`).
 - El latido diario corre desde Vercel. Aún no hay registros DNS de `send.walleflow.com` ni variable de Resend.
-- 6-dic-2026: primer administrador activo con segundo factor (paso A). Turnstile configurado en producción y comprobado en `/contact` y `/admin/login` (paso B, puntos 1 a 3).
+- 6-dic-2026: primer administrador activo con segundo factor (paso A). Turnstile configurado en producción y comprobado en `/contact` y `/admin/login` (paso B). CAPTCHA de Supabase Auth activo con Turnstile.
 
 ### Pasos que faltan, en orden
 
@@ -212,7 +212,7 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 3. Abra el correo, defina una contraseña de 12 caracteres o más y enrole el segundo factor con una app autenticadora.
 4. Entre a `https://www.walleflow.com/admin` → **Sistema** y confirme que Supabase y el latido aparecen bien. Los demás usuarios se invitan desde **Admin → Usuarios**.
 
-**B. Cloudflare Turnstile (quien administre Cloudflare, 15 min) — puntos 1 a 3 hechos el 6-dic-2026; falta el 4**
+**B. Cloudflare Turnstile (quien administre Cloudflare, 15 min) — hecho el 6-dic-2026**
 
 1. Cloudflare → **Turnstile → Add widget**. Hostnames: `walleflow.com` y `localhost`. Modo Managed.
 2. En Vercel cree `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive), **solo en Production**: los previews de Vercel no están entre los hostnames del widget, y sin las claves el formulario usa las demás defensas. No pegue los valores en ningún chat.
@@ -272,6 +272,7 @@ Segundo factor en GitHub, Vercel, Supabase, Cloudflare, Resend y Google Workspac
 - **Válvula de emergencia de la CSP**: si un cambio futuro hiciera que el navegador bloquee algo legítimo, la variable `CSP_REPORT_ONLY=1` en Vercel (y redesplegar) pasa la política a modo de solo informe mientras se corrige. Quítela después.
 - **Rendimiento**: en móvil, Contacto y How it works superan por poco el indicador de 200 ms de bloqueo (TBT) aunque su puntuación de Lighthouse es ≥ 95.
 - **Filas de auditoría de las pruebas**: el registro es solo de inserción, así que las de las pruebas automáticas permanecen.
+- **Pruebas automáticas del panel**: con el CAPTCHA de Supabase activo, los usuarios de prueba no pueden iniciar sesión (`captcha_failed`), así que `admin-panel.spec.ts` y `admin-shots.spec.ts` no corren contra el proyecto real. Para correrlas: apagar el CAPTCHA unos minutos en Supabase, ejecutarlas y volver a encenderlo; o usar un proyecto de Supabase aparte para pruebas.
 - Detalles visuales menores anotados en `docs/PROGRESS.md`.
 
 ---

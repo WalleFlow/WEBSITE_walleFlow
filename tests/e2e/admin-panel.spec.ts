@@ -138,6 +138,51 @@ test('leads: change status, add a note (admin), CSV export', async () => {
   expect(text.split('\r\n').filter(Boolean)).toHaveLength(2);
 });
 
+test('below lg the sidebar is a drawer: content first, Menú opens it, it closes on Escape, link and backdrop', async () => {
+  const page = adminPage;
+  const sections = page.getByRole('navigation', { name: 'Secciones del panel' });
+  const menu = page.getByRole('button', { name: 'Menú', exact: true });
+  const drawer = page.getByRole('dialog', { name: 'Menú' });
+  const initialViewport = page.viewportSize() ?? { width: 1280, height: 720 };
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/admin/leads');
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(sections).toBeHidden();
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+
+    // Keyboard: open, Escape closes and focus returns to the button.
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    await expect(drawer).toBeVisible();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await expect(drawer.getByRole('link', { name: 'Leads' })).toHaveAttribute('aria-current', 'page');
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    await expect(menu).toBeFocused();
+
+    // Following a link navigates and closes the drawer.
+    await menu.click();
+    await drawer.getByRole('link', { name: 'Contenido' }).click();
+    await page.waitForURL((u) => u.pathname === '/admin/contenido');
+    await expect(drawer).toBeHidden();
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+
+    // A click on the backdrop (right of the 300px panel) closes it.
+    await menu.click();
+    await expect(drawer).toBeVisible();
+    await page.mouse.click(370, 420);
+    await expect(drawer).toBeHidden();
+
+    // From lg the sidebar is back and the menu button is gone.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(sections).toBeVisible();
+    await expect(menu).toBeHidden();
+  } finally {
+    await page.setViewportSize(initialViewport);
+  }
+});
+
 test('direct Server Action calls without a valid session do nothing', async ({ playwright, browser }) => {
   expect(updateLeadAction).toBeDefined();
   const action = updateLeadAction!;

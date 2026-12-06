@@ -1,5 +1,7 @@
 {
   "label": "Secciones del panel",
+  "menu": "Menú",
+  "closeMenu": "Cerrar menú",
   "adminGroup": "Administración",
   "home": "Inicio",
   "leads": "Leads",
