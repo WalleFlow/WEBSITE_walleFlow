@@ -9,7 +9,7 @@ import { createStaff, createTestLead, db, deleteAllTestStaff, deleteStaff, hasSu
 test.describe.configure({ mode: 'serial', timeout: 180_000 });
 test.skip(!hasSupabase || !process.env.ADMIN_SHOTS, 'set ADMIN_SHOTS=1 to capture admin screenshots');
 
-const widths = [1440, 1024] as const;
+const widths = [1440, 1024, 768, 390] as const;
 let admin: TestStaff;
 let enrollee: TestStaff;
 const leads: string[] = [];
@@ -64,5 +64,14 @@ test('panel screens', async ({ page }) => {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await page.screenshot(shot(name, width));
     }
+  }
+  // The drawer that holds the sidebar below lg.
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/admin/leads');
+    await page.getByRole('button', { name: 'Menú', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Menú' })).toBeVisible();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `test-results/shots-admin/menu-open-${width}.png` });
   }
 });

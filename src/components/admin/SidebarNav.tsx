@@ -59,7 +59,7 @@ export function SidebarNav({ items, adminItems }: { items: NavItem[]; adminItems
           href={item.href}
           aria-current={active ? 'page' : undefined}
           className={cn(
-            'flex h-9 items-center gap-2.5 rounded-[9px] px-2.5 text-[0.875rem] transition-colors duration-150',
+            'flex h-10 items-center gap-2.5 lg:h-9 rounded-[9px] px-2.5 text-[0.875rem] transition-colors duration-150',
             active ? 'bg-white/12 font-bold text-white' : 'text-mist/85 hover:bg-white/[0.06] hover:text-white',
           )}
         >

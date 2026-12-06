@@ -15,10 +15,10 @@ Hecho el 4-dic-2026 además del rediseño:
 
 Hecho el 5-dic-2026 (dominio): `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` y redespliegue (canonical, `hreflang`, robots, sitemap y datos estructurados verificados con el dominio nuevo); redirección 308 de `walleflow.vercel.app`; Site URL y Redirect URLs de Supabase Auth con el dominio nuevo.
 
-Hecho el 6-dic-2026: primer administrador del panel con segundo factor; `.env.vercel-import` borrado; `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive) en Production y redespliegue: el control de Turnstile aparece en `/contact` (al empezar a llenar el formulario) y en `/admin/login`. Falta activar el CAPTCHA en Supabase Auth.
+Hecho el 6-dic-2026: primer administrador del panel con segundo factor; `.env.vercel-import` borrado; `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive) en Production y redespliegue: el control de Turnstile aparece en `/contact` (al empezar a llenar el formulario) y en `/admin/login`. CAPTCHA de Supabase Auth activado por el propietario. Menú del panel en móvil: por debajo de `lg` la barra lateral pasa a un cajón que se abre desde una barra superior fija (D-193).
 
 Qué falta, y de quién depende (pasos en orden en `docs/HANDOFF.md`, sección 7):
-- **Del propietario**: CAPTCHA de Supabase Auth con Turnstile; Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
+- **Del propietario**: Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
 - **Sin Resend** el formulario guarda el lead pero no sale ningún correo.
 
 Infraestructura:
