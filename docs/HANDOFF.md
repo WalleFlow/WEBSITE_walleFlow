@@ -31,8 +31,10 @@ No pegue estos valores en ningún chat. Compruebe en Admin → Sistema que Supab
 En la carpeta del proyecto, con `.env.local` completo:
 
 ```powershell
-npm run admin:invite -- su-correo@walleflow.com "Nombre Apellido"
+npm.cmd run admin:invite -- su-correo@walleflow.com "Nombre Apellido"
 ```
+
+En Windows use `npm.cmd` (y `npx.cmd`): si PowerShell tiene bloqueada la ejecución de scripts, `npm` a secas falla con «running scripts is disabled on this system».
 
 Llega un correo de invitación. La persona define una contraseña de al menos 12 caracteres y enrola su segundo factor (TOTP) con una app autenticadora (1Password, Google Authenticator, Authy). Sin segundo factor no se puede entrar a nada. Los demás usuarios se invitan desde **Admin → Usuarios** (rol `admin` o `editor`).
 
@@ -193,28 +195,29 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 - El DNS está en Cloudflare en modo solo DNS. El correo de Google Workspace (MX, SPF, DMARC) no se tocó.
 - `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` (Production): canonical, `hreflang`, `robots.txt`, las 28 URLs del `sitemap.xml`, Open Graph y datos estructurados usan el dominio nuevo.
 - Supabase Auth: Site URL `https://www.walleflow.com`; Redirect URLs de `www.walleflow.com`, `walleflow.vercel.app` y `localhost` (`/admin/auth/callback` y `/admin/auth/confirm`).
-- El latido diario corre desde Vercel. Aún no hay usuarios del panel, ni registros DNS de `send.walleflow.com`, ni variables de Turnstile o Resend.
+- El latido diario corre desde Vercel. Aún no hay registros DNS de `send.walleflow.com` ni variable de Resend.
+- 6-dic-2026: primer administrador activo con segundo factor (paso A). Turnstile configurado en producción y comprobado en `/contact` y `/admin/login` (paso B, puntos 1 a 3).
 
 ### Pasos que faltan, en orden
 
-**A. Limpieza y primer usuario del panel (usted, 10 min)**
+**A. Limpieza y primer usuario del panel (usted, 10 min) — hecho el 6-dic-2026**
 
 1. Borre `.env.vercel-import` de la carpeta del proyecto.
 2. Invite al primer administrador. El correo debe ser miembro de la organización de Supabase (sin SMTP propio, Supabase solo envía a miembros):
 
    ```powershell
-   $env:NEXT_PUBLIC_SITE_URL="https://www.walleflow.com"; npm run admin:invite -- su-correo@walleflow.com "Nombre Apellido"
+   $env:NEXT_PUBLIC_SITE_URL="https://www.walleflow.com"; npm.cmd run admin:invite -- su-correo@walleflow.com "Nombre Apellido"
    ```
 
 3. Abra el correo, defina una contraseña de 12 caracteres o más y enrole el segundo factor con una app autenticadora.
 4. Entre a `https://www.walleflow.com/admin` → **Sistema** y confirme que Supabase y el latido aparecen bien. Los demás usuarios se invitan desde **Admin → Usuarios**.
 
-**B. Cloudflare Turnstile (quien administre Cloudflare, 15 min)**
+**B. Cloudflare Turnstile (quien administre Cloudflare, 15 min) — puntos 1 a 3 hechos el 6-dic-2026; falta el 4**
 
 1. Cloudflare → **Turnstile → Add widget**. Hostnames: `walleflow.com` y `localhost`. Modo Managed.
-2. En Vercel cree `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (Production y Preview) y `TURNSTILE_SECRET_KEY` (Sensitive). No pegue los valores en ningún chat.
+2. En Vercel cree `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive), **solo en Production**: los previews de Vercel no están entre los hostnames del widget, y sin las claves el formulario usa las demás defensas. No pegue los valores en ningún chat.
 3. Redespliegue. Compruebe que **Admin → Sistema** muestra Turnstile configurado y que el control aparece en `/contact` y en `/admin/login`.
-4. Solo después: Supabase → **Authentication → Attack Protection** → activar CAPTCHA con Turnstile y la misma clave secreta. Si se activa antes del paso 3, nadie puede entrar al panel; en ese caso apáguelo.
+4. Solo después, y tras comprobar que puede entrar al panel con el control visible: Supabase → **Authentication → Attack Protection** → activar CAPTCHA con Turnstile y la misma clave secreta. Si se activa antes del paso 3, nadie puede entrar al panel; en ese caso apáguelo.
 
 **C. Correo con Resend (usted, y quien administre Cloudflare para el DNS, 30 min)**
 
