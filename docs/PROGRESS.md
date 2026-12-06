@@ -15,14 +15,16 @@ Hecho el 4-dic-2026 además del rediseño:
 
 Hecho el 5-dic-2026 (dominio): `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` y redespliegue (canonical, `hreflang`, robots, sitemap y datos estructurados verificados con el dominio nuevo); redirección 308 de `walleflow.vercel.app`; Site URL y Redirect URLs de Supabase Auth con el dominio nuevo.
 
+Hecho el 6-dic-2026: primer administrador del panel con segundo factor; `.env.vercel-import` borrado; `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive) en Production y redespliegue: el control de Turnstile aparece en `/contact` (al empezar a llenar el formulario) y en `/admin/login`. Falta activar el CAPTCHA en Supabase Auth.
+
 Qué falta, y de quién depende (pasos en orden en `docs/HANDOFF.md`, sección 7):
-- **Del propietario**: borrar `.env.vercel-import` de su equipo; primer usuario del admin (`npm run admin:invite`) y su segundo factor; Turnstile (cuenta de Cloudflare); Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
-- **Sin Turnstile ni Resend** el formulario guarda el lead pero no sale ningún correo.
+- **Del propietario**: CAPTCHA de Supabase Auth con Turnstile; Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
+- **Sin Resend** el formulario guarda el lead pero no sale ningún correo.
 
 Infraestructura:
 - GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`. CI, CodeQL y Gitleaks en verde sobre `main`. Dependabot activo (PR abiertos de versiones mayores: ESLint 10 y TypeScript 7; no fusionar sin probar).
 - Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, `ca-central-1`): RLS en todas las tablas, contenido sembrado.
-- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción; los previews están protegidos con inicio de sesión de Vercel. Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. Opcionales cuando existan: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_VERCEL_INSIGHTS=1` (tras activar Web Analytics y Speed Insights en el panel de Vercel).
+- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción; los previews están protegidos con inicio de sesión de Vercel. Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (solo Production, 6-dic). `NEXT_PUBLIC_VERCEL_INSIGHTS=1`. Pendiente: `RESEND_API_KEY`.
 - El conector de Vercel no puede modificar el Firewall (403; la regla se creó desde el panel) ni se usa la CLI local de Vercel (está en otra cuenta).
 
 Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan. Las revisiones de seguridad y el QA final los hace un subagente que no escribió el código.
