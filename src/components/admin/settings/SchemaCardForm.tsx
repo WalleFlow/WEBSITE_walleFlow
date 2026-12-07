@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
 import type { z } from 'zod';
+import { JumpNav } from '@/components/admin/JumpNav';
 import { SchemaFields } from '@/components/admin/SchemaFields';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
@@ -78,8 +79,14 @@ export function SchemaCardForm<S extends z.ZodType>({
 
   return (
     <div className="flex flex-col gap-5">
-      {cards.map((card) => (
-        <Card key={card.title}>
+      {cards.length >= 3 ? (
+        <JumpNav
+          label={common.jumpTo}
+          items={cards.map((card, index) => ({ id: `${idPrefix}-card-${index}`, label: card.title }))}
+        />
+      ) : null}
+      {cards.map((card, index) => (
+        <Card key={card.title} id={`${idPrefix}-card-${index}`} className="scroll-mt-6">
           <CardHeader title={card.title} description={card.description} />
           <CardBody>
             <SchemaFields

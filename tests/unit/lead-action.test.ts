@@ -219,6 +219,42 @@ describe('submitLead auto-reply (SA-005)', () => {
   });
 });
 
+describe('submitLead fields', () => {
+  it('stores the E.164 phone built from the chosen country and the "other" detail', async () => {
+    const fields = {
+      phoneCountry: 'GB',
+      phone: '20 7946 0958',
+      businessType: 'other',
+      businessTypeOther: '  Food truck ',
+    };
+    expect(await submitLead(submission(fields))).toEqual({ status: 'success' });
+    expect(state.inserted[0]).toMatchObject({
+      phone: '+442079460958',
+      business_type: 'other',
+      business_type_detail: 'Food truck',
+    });
+    await runAfter();
+    const notification = sendEmail.mock.calls.find(([options]) => options.kind === 'lead_notification')?.[0];
+    expect(notification?.content.text).toContain('Business type: Other: Food truck');
+    expect(notification?.content.text).toContain('Phone: +442079460958');
+  });
+
+  it('does not send the detail column for the other business types', async () => {
+    expect(await submitLead(submission({ businessType: 'retail', businessTypeOther: 'ignored' }))).toEqual({
+      status: 'success',
+    });
+    expect(state.inserted[0]).not.toHaveProperty('business_type_detail');
+  });
+
+  it('rejects "other" without a detail under its own key (nothing stored)', async () => {
+    expect(await submitLead(submission({ businessType: 'other', businessTypeOther: ' ' }))).toEqual({
+      status: 'invalid',
+      fields: { businessTypeOther: 'businessTypeOther' },
+    });
+    expect(state.inserted).toHaveLength(0);
+  });
+});
+
 describe('submitLead browser binding cookie (SA-010)', () => {
   const marketing = (value: boolean) =>
     serializeConsent({ analytics: true, marketing: value }, '1.0/1.0');

@@ -250,7 +250,7 @@ Enlace "Saltar al contenido", un solo H1 por página, encabezados en orden, foco
 
 ## Panel admin
 
-Mismo sistema, en modo sobrio: fondo `cream`, barra lateral `forest`, tablas y formularios de shadcn/ui re-estilizados con los tokens, Lato. Sin vidrio ni animaciones decorativas; solo transiciones funcionales. Optimizado para escritorio y usable en tablet y móvil: por debajo de `lg` la barra lateral se convierte en una barra superior fija con un botón «Menú» que abre la navegación en un cajón lateral, para que el contenido empiece en la primera pantalla (D-193).
+Mismo sistema, en modo sobrio: fondo `cream`, barra lateral `forest`, tablas y formularios de shadcn/ui re-estilizados con los tokens, Lato. Sin vidrio ni animaciones decorativas; solo transiciones funcionales. Optimizado para escritorio y usable en tablet y móvil: por debajo de `lg` la barra lateral se convierte en una barra superior fija con un botón «Menú» que abre la navegación en un cajón lateral, para que el contenido empiece en la primera pantalla (D-193). El cajón se desliza solo con `transform` y abre con el foco en el panel, sin anillo visible (D-194). Las secciones con páginas propias (Contenido, Legales, SEO) despliegan sus subpáginas en la barra lateral, y las páginas largas llevan bajo la cabecera una barra fija «Ir a la sección» con un botón por bloque (D-195).
 
 ## Antipatrones (rechazar en revisión)
 

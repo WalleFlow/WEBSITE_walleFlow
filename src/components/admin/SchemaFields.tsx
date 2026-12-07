@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
+import { PhoneInput } from '@/components/admin/PhoneInput';
 import { adminMessages, fmt } from '@/lib/admin/messages';
 import { emptyValue, getAt, setAt, type FieldNode, type Path } from '@/lib/admin/schema-describe';
 import { cn } from '@/lib/cn';
@@ -269,7 +270,9 @@ function LeafRow(props: NodeViewProps & { optional?: boolean; hideLabel?: boolea
             const text = typeof value === 'string' ? value : '';
             const onText = (raw: string) => set(optional && raw === '' ? undefined : raw);
             const type = node.format === 'email' ? 'email' : node.format === 'url' ? 'url' : 'text';
-            control = multiline ? (
+            control = node.format === 'e164' ? (
+              <PhoneInput id={id} value={text} onChange={onText} countryLabel={common.phoneCountry} {...aria} />
+            ) : multiline ? (
               <Textarea id={id} value={text} maxLength={node.max} rows={text.length > 240 ? 5 : 3} onChange={(e) => onText(e.target.value)} {...aria} />
             ) : (
               <Input id={id} type={type} value={text} maxLength={node.max} onChange={(e) => onText(e.target.value)} {...aria} />

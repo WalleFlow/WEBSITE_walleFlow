@@ -154,6 +154,8 @@ export interface LeadNotificationData {
   phone?: string | null;
   company: string;
   businessType: BusinessType;
+  /** What the visitor typed for `other` (visitor text: escaped like every other field). */
+  businessTypeOther?: string | null;
   monthlyVolume: MonthlyVolume;
   message?: string | null;
   consentMarketing: boolean;
@@ -168,7 +170,11 @@ export interface LeadNotificationData {
 
 export function leadNotificationEmail(data: LeadNotificationData): EmailContent {
   const copy = messages.en.email.notification;
-  const businessType = businessTypeLabel(data.businessType);
+  // "Other: <detail>" when the visitor described an unlisted type; the plain label otherwise.
+  const businessType =
+    data.businessType === 'other' && data.businessTypeOther
+      ? fill(copy.otherBusinessType, { detail: headerText(data.businessTypeOther, 80) })
+      : businessTypeLabel(data.businessType);
   const monthlyVolume = monthlyVolumeLabel(data.monthlyVolume);
   const none = copy.none;
 

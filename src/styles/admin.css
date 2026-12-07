@@ -37,12 +37,30 @@ html[data-admin] .admin-sidebar :focus-visible {
   }
 }
 
-/* Mobile drawer (below lg): the sidebar as a modal <dialog> sliding in from the left. */
+/* Pages with the sticky "Ir a la sección" bar: anchors also clear that bar (about 52px). */
+html[data-admin]:has(.admin-jumpnav) {
+  scroll-padding-top: 64px;
+}
+@media (width < 64rem) {
+  html[data-admin]:has(.admin-jumpnav) {
+    scroll-padding-top: 128px;
+  }
+}
+
+/* The jump bar scrolls sideways on narrow screens without showing a scrollbar. */
+.admin-jumpnav ul {
+  scrollbar-width: none;
+}
+.admin-jumpnav ul::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile drawer (below lg): the sidebar as a modal <dialog>. MobileNav animates it. */
 .admin-drawer {
   position: fixed;
   inset: 0 auto 0 0;
   width: min(300px, 86vw);
-  height: 100dvh;
+  height: auto;
   max-width: none;
   max-height: none;
   margin: 0;
@@ -56,19 +74,14 @@ html[data-admin] .admin-sidebar :focus-visible {
   background-color: color-mix(in oklab, var(--color-ink) 45%, transparent);
 }
 
-html[data-admin]:has(.admin-drawer[open]) {
+/* Set by MobileNav while the drawer is open (cheaper than :has() on every style change). */
+html[data-admin][data-drawer='open'] {
   overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .admin-drawer[open] {
-    transition: translate 200ms ease-out;
-  }
-  @starting-style {
-    .admin-drawer[open] {
-      translate: -100% 0;
-    }
-  }
+/* The forest bars give their own pressed state; no grey tap flash on touch screens. */
+html[data-admin] .admin-sidebar {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Chevron for native selects, drawn with the forest token. */

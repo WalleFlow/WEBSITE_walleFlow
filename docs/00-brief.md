@@ -43,6 +43,8 @@ Entidad legal: **Worldwide Asset Liquidity & Ledger Exchange LLC**, Florida limi
 2. **Construcción y servicios para el hogar** — anticipos, trabajos pequeños y facturas por enlace de pago.
 3. **Restaurantes y bares, solo su canal en línea** — pedidos en línea, reservas, entradas a eventos y eventos privados. No se ofrece cobro presencial con datáfono.
 
+El selector «Tipo de negocio» del formulario de contacto tiene más opciones (categorías estándar y no restringidas, más «Otro»), por pedido del propietario (D-197). Esa lista solo clasifica a quien escribe: no amplía los verticales que el sitio promociona ni se usa en otros textos.
+
 ## Mensajes clave
 
 - Pagos con tarjeta en USD → USDC en **su** billetera, **normalmente en minutos** (siempre con nota al pie).

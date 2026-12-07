@@ -81,8 +81,12 @@ export interface FillOptions {
   name?: string;
   email?: string;
   company?: string;
+  /** ISO2 value of the calling-code select (the form defaults to US). */
+  phoneCountry?: string;
   phone?: string;
   businessType?: string;
+  /** Only shown (and required) when businessType is `other`. */
+  businessTypeOther?: string;
   monthlyVolume?: string;
   message?: string;
   consentPrivacy?: boolean;
@@ -95,8 +99,11 @@ export function form(page: Page, locale: Locale) {
     name: page.getByLabel(t.name, { exact: true }),
     email: page.getByLabel(t.email, { exact: true }),
     company: page.getByLabel(t.company, { exact: true }),
+    // The phone is a group: the legend labels the number input, the select has its own name.
+    phoneCountry: page.getByLabel(t.phoneCountry, { exact: true }),
     phone: page.getByLabel(t.phone, { exact: true }),
     businessType: page.getByLabel(t.businessType, { exact: true }),
+    businessTypeOther: page.getByLabel(t.businessTypeOther, { exact: true }),
     monthlyVolume: page.getByLabel(t.monthlyVolume, { exact: true }),
     message: page.getByLabel(t.message, { exact: true }),
     consentPrivacy: page.getByRole('checkbox', {
@@ -114,8 +121,10 @@ export async function fillLead(page: Page, locale: Locale, values: FillOptions) 
   if (values.name !== undefined) await f.name.fill(values.name);
   if (values.email !== undefined) await f.email.fill(values.email);
   if (values.company !== undefined) await f.company.fill(values.company);
+  if (values.phoneCountry !== undefined) await f.phoneCountry.selectOption(values.phoneCountry);
   if (values.phone !== undefined) await f.phone.fill(values.phone);
   if (values.businessType !== undefined) await f.businessType.selectOption(values.businessType);
+  if (values.businessTypeOther !== undefined) await f.businessTypeOther.fill(values.businessTypeOther);
   if (values.monthlyVolume !== undefined) await f.monthlyVolume.selectOption(values.monthlyVolume);
   if (values.message !== undefined) await f.message.fill(values.message);
   if (values.consentPrivacy) await f.consentPrivacy.check();

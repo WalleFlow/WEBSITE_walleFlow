@@ -58,7 +58,7 @@
     "general": "General",
     "privacy": "Privacidad",
     "security": "Seguridad",
-    "whatsapp": "WhatsApp (formato E.164, p. ej. +13055550100)",
+    "whatsapp": "WhatsApp (déjalo vacío si no hay número)",
     "bookingUrl": "Enlace de agenda (https)",
     "socials": "Redes sociales (https; vacío = no se muestra)",
     "linkedin": "LinkedIn",

@@ -56,9 +56,11 @@ export function describeSchema(schema: z.ZodType): FieldNode {
       return { kind: 'array', element: describeSchema(def.element as z.ZodType), min, max };
     }
     case 'union': {
-      // `'' | string-format` (optional URL, phone…): edited as a plain string.
+      // `'' | string-format` (optional URL, phone…): edited as a plain string, except a phone
+      // (`'' | e164`), which keeps its format so it gets the calling-code control.
       const options = (def.options as z.ZodType[]).map(describeSchema);
-      const text = options.find((o) => o.kind === 'string');
+      const text =
+        options.find((o) => o.kind === 'string' && o.format === 'e164') ?? options.find((o) => o.kind === 'string');
       return text ?? { kind: 'unsupported' };
     }
     case 'literal':

@@ -1,8 +1,10 @@
 import { z } from 'zod';
+import { businessTypes, monthlyVolumes } from '@/lib/validation/lead';
+
+// The stored option keys come from the lead form schema (one list for the form and the admin).
+export { businessTypes, monthlyVolumes };
 
 export const leadStatuses = ['new', 'contacted', 'qualified', 'won', 'lost', 'spam'] as const;
-export const businessTypes = ['rentals', 'home_services', 'restaurants', 'other'] as const;
-export const monthlyVolumes = ['lt_10k', '10k_50k', '50k_250k', 'gt_250k', 'unsure'] as const;
 export const DIRECT_SOURCE = '(direct)';
 export const LEADS_PAGE_SIZE = 25;
 export const LEADS_EXPORT_LIMIT = 5000;

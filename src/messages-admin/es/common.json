@@ -35,6 +35,7 @@
   "es": "ES",
   "required": "Obligatorio",
   "optional": "Opcional",
+  "phoneCountry": "Código de país",
   "characters": "{count}/{max}",
   "published": "Publicado",
   "draft": "Borrador",
@@ -49,6 +50,7 @@
   "copied": "Copiado",
   "openInNewTab": "Abrir en una pestaña nueva",
   "skipToContent": "Saltar al contenido",
+  "jumpTo": "Ir a la sección",
   "errors": {
     "generic": "No se pudo completar la acción. Inténtalo de nuevo.",
     "invalid": "Revisa los campos marcados.",

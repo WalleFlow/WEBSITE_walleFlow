@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SectionEditor } from '@/components/admin/content/SectionEditor';
+import { JumpNav } from '@/components/admin/JumpNav';
 import { PageHeader } from '@/components/admin/PageHeader';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
@@ -49,16 +50,13 @@ export default async function ContentPageEditor({ params }: { params: Promise<{ 
           {content.noteSample}
         </Alert>
       ) : null}
-      {Object.keys(sectionSchemas[page]).length > 2 ? (
-        <nav aria-label={content.jumpTo} className="mb-5 flex flex-wrap items-center gap-2 text-[0.8125rem]">
-          <span className="font-bold text-muted">{content.jumpTo}:</span>
-          {Object.keys(sectionSchemas[page]).map((section) => (
-            <a key={section} href={`#seccion-${section}`} className="rounded-full border border-forest/15 bg-white px-3 py-1 font-bold text-forest hover:border-forest/40">
-              {sectionLabels[section] ?? section}
-            </a>
-          ))}
-        </nav>
-      ) : null}
+      <JumpNav
+        label={content.jumpTo}
+        items={Object.keys(sectionSchemas[page]).map((section) => ({
+          id: `seccion-${section}`,
+          label: sectionLabels[section] ?? section,
+        }))}
+      />
       <div className="flex flex-col gap-6">
         {Object.keys(sectionSchemas[page]).map((section) => {
           const initial: Record<string, unknown> = {};

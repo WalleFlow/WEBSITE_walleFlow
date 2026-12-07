@@ -37,7 +37,8 @@ export function LandingFormCard({
         {title}
       </h2>
       <ContactForm
-        strings={strings}
+        // The short form has no phone field: do not ship the calling-code options to the client.
+        strings={variant === 'short' ? { ...strings, phoneCountries: [] } : strings}
         locale={locale}
         variant={variant}
         landingSlug={landingSlug}

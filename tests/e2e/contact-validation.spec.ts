@@ -32,7 +32,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
         email: 'ana@',
         company: 'E2E Boats',
         phone: '12345',
-        businessType: 'other',
+        businessType: 'retail',
         monthlyVolume: 'unsure',
         consentPrivacy: true,
       });
@@ -45,6 +45,59 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       await expect(page.getByText(errors.email, { exact: true })).toHaveCount(0);
       await f.phone.fill('+1 305 555 0100');
       await expect(page.getByText(errors.phone, { exact: true })).toHaveCount(0);
+    });
+
+    test('the phone group: US by default, number checked against the chosen country code', async ({ page }) => {
+      await page.goto(contactPath[locale]);
+      const f = form(page, locale);
+      await expect(f.phoneCountry).toHaveValue('US');
+      await expect(f.phoneCountry.locator('option').first()).toHaveAttribute('value', 'US');
+      await expect(f.phone.locator('xpath=ancestor::fieldset[1]/legend')).toHaveText(messages[locale].form.phone);
+      await fillLead(page, locale, {
+        name: 'Ana Prueba',
+        email: 'ana@example.com',
+        company: 'E2E Boats',
+        phoneCountry: 'GB',
+        phone: '123',
+        businessType: 'retail',
+        monthlyVolume: 'unsure',
+        consentPrivacy: true,
+      });
+      await f.submit.click();
+      await expect(page.getByText(errors.phone, { exact: true })).toBeVisible();
+      await expect(f.phone).toHaveAttribute('aria-invalid', 'true');
+      await expect(f.phone).toBeFocused();
+      await f.phone.fill('20 7946 0958');
+      await expect(page.getByText(errors.phone, { exact: true })).toHaveCount(0);
+    });
+
+    test('"Other" shows a required detail field right below the business type', async ({ page }) => {
+      await page.goto(contactPath[locale]);
+      const f = form(page, locale);
+      await expect(f.businessTypeOther).toHaveCount(0);
+      await fillLead(page, locale, {
+        name: 'Ana Prueba',
+        email: 'ana@example.com',
+        company: 'E2E Boats',
+        businessType: 'other',
+        monthlyVolume: 'unsure',
+        consentPrivacy: true,
+      });
+      await expect(f.businessTypeOther).toBeVisible();
+      // Next in the tab order after the business type select.
+      await f.businessType.focus();
+      await page.keyboard.press('Tab');
+      await expect(f.businessTypeOther).toBeFocused();
+
+      await f.submit.click();
+      await expect(f.businessTypeOther).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.getByText(errors.businessTypeOther, { exact: true })).toBeVisible();
+      await expect(f.businessTypeOther).toBeFocused();
+      await f.businessTypeOther.fill('Food truck');
+      await expect(page.getByText(errors.businessTypeOther, { exact: true })).toHaveCount(0);
+
+      await f.businessType.selectOption('retail');
+      await expect(f.businessTypeOther).toHaveCount(0);
     });
 
     test('short name and company show their messages', async ({ page }) => {
@@ -82,7 +135,7 @@ for (const locale of ['en', 'es'] as const satisfies readonly Locale[]) {
       );
       expect(overflow).toBeLessThanOrEqual(0);
       const f = form(page, locale);
-      for (const control of [f.name, f.email, f.company, f.phone, f.businessType, f.monthlyVolume, f.submit]) {
+      for (const control of [f.name, f.email, f.company, f.phoneCountry, f.phone, f.businessType, f.monthlyVolume, f.submit]) {
         const box = await control.boundingBox();
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
       }

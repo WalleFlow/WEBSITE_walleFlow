@@ -16,10 +16,17 @@ export type NavKey =
   | 'audit'
   | 'system';
 
+export interface NavLink {
+  href: string;
+  label: string;
+}
+
 export interface NavItem {
   key: NavKey;
   href: string;
   role: StaffRole;
+  /** Sub-pages shown under the item in the sidebar (see nav-children.ts). */
+  children?: NavLink[];
 }
 
 /** Admin modules (docs/04) and the minimum role of each. */

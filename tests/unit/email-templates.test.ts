@@ -89,6 +89,25 @@ describe('lead notification email', () => {
     expect(minimal.text).toContain('Attribution: —');
   });
 
+  it('shows the escaped "other" detail in the subject, the summary and the rows', () => {
+    const other = leadNotificationEmail({
+      ...hostile,
+      company: 'Sunset Boats',
+      businessType: 'other',
+      businessTypeOther: `Food truck ${XSS}`,
+    });
+    expectNoRawMarkup(other.html);
+    expect(other.html).toContain(escapeHtml(`Other: Food truck ${XSS}`));
+    expect(other.subject.startsWith('New lead: Sunset Boats · Other: Food truck <script>')).toBe(true);
+    expect(other.subject).not.toMatch(/[\r\n]/);
+    expect(other.text).toContain(`Business type: Other: Food truck ${XSS}`);
+  });
+
+  it('keeps the plain label when "other" has no detail (older leads)', () => {
+    const other = leadNotificationEmail({ ...hostile, businessType: 'other', businessTypeOther: null });
+    expect(other.text).toContain('Business type: Other (please specify)');
+  });
+
   it('never turns a non-http admin URL into a link', () => {
     const email2 = leadNotificationEmail({ ...hostile, adminUrl: 'javascript:alert(1)' });
     expect(email2.html).not.toContain('javascript:');

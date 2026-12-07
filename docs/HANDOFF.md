@@ -195,8 +195,9 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 - El DNS está en Cloudflare en modo solo DNS. El correo de Google Workspace (MX, SPF, DMARC) no se tocó.
 - `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.com` (Production): canonical, `hreflang`, `robots.txt`, las 28 URLs del `sitemap.xml`, Open Graph y datos estructurados usan el dominio nuevo.
 - Supabase Auth: Site URL `https://www.walleflow.com`; Redirect URLs de `www.walleflow.com`, `walleflow.vercel.app` y `localhost` (`/admin/auth/callback` y `/admin/auth/confirm`).
-- El latido diario corre desde Vercel. Aún no hay registros DNS de `send.walleflow.com` ni variable de Resend.
+- El latido diario corre desde Vercel.
 - 6-dic-2026: primer administrador activo con segundo factor (paso A). Turnstile configurado en producción y comprobado en `/contact` y `/admin/login` (paso B). CAPTCHA de Supabase Auth activo con Turnstile.
+- 7-dic-2026: dominio `walleflow.com` verificado en Resend. En Cloudflare están la DKIM (`resend._domainkey`), el subdominio de rebotes `send.walleflow.com` y DMARC (`p=none`); el MX y el SPF de Google Workspace siguen intactos. En Vercel (Production) están `RESEND_API_KEY` y `EMAIL_FROM` = `Walle <hello@walleflow.com>`, y en **Admin → Configuración** hay un destinatario de leads.
 
 ### Pasos que faltan, en orden
 
@@ -219,15 +220,15 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 3. Redespliegue. Compruebe que **Admin → Sistema** muestra Turnstile configurado y que el control aparece en `/contact` y en `/admin/login`.
 4. Solo después, y tras comprobar que puede entrar al panel con el control visible: Supabase → **Authentication → Attack Protection** → activar CAPTCHA con Turnstile y la misma clave secreta. Si se activa antes del paso 3, nadie puede entrar al panel; en ese caso apáguelo.
 
-**C. Correo con Resend (usted, y quien administre Cloudflare para el DNS, 30 min)**
+**C. Correo con Resend (usted, y quien administre Cloudflare para el DNS, 30 min) — pasos 1 a 3 y 5 hechos el 7-dic-2026**
 
-1. Resend → **Domains → Add Domain** → `send.walleflow.com`.
-2. En Cloudflare → DNS cree exactamente los registros que muestre Resend, en modo "DNS only". No toque los MX, SPF ni DMARC del dominio principal.
-3. Con el dominio verificado: **API Keys** → clave de solo envío → variable `RESEND_API_KEY` (Sensitive) en Vercel → redesplegar.
-4. Supabase → **Authentication → Emails → SMTP Settings**: host `smtp.resend.com`, puerto 465, usuario `resend`, contraseña = una clave de Resend, remitente `hello@send.walleflow.com`. Luego ponga en las plantillas los enlaces de la sección 1.3.
+1. Resend → **Domains → Add Domain** → `walleflow.com` (el que quedó verificado).
+2. En Cloudflare → DNS cree exactamente los registros que muestre Resend, en modo "DNS only". No toque el MX ni el SPF de Google Workspace del dominio principal: Resend usa su propio subdominio de rebotes (`send.walleflow.com`).
+3. Con el dominio verificado: **API Keys** → clave de solo envío → variables `RESEND_API_KEY` (Sensitive) y `EMAIL_FROM` en Vercel → redesplegar. `EMAIL_FROM` debe usar el dominio verificado: `Walle <hello@walleflow.com>`. Con otro dominio (por ejemplo `@send.walleflow.com`) Resend rechaza el envío y los registros de Vercel muestran `[email] …: send failed` con el motivo.
+4. Opcional: Supabase → **Authentication → Emails → SMTP Settings**: host `smtp.resend.com`, puerto 465, usuario `resend`, contraseña = una clave de Resend, remitente `hello@walleflow.com`. Luego ponga en las plantillas los enlaces de la sección 1.3. Así los correos de acceso al panel salen del dominio de Walle y se puede invitar a personas que no son miembros de Supabase.
 5. **Admin → Configuración** → correos que reciben los leads.
-6. En Google Workspace cree los alias `hello@`, `privacy@` y `security@walleflow.com`.
-7. Prueba: envíe el formulario de `/contact` con un correo suyo. Deben llegar la notificación interna y la respuesta automática, y el lead debe verse en Admin → Leads.
+6. En Google Workspace (consola de administración) cree los alias `hello@`, `privacy@` y `security@walleflow.com`. Son las direcciones que el sitio muestra y a las que llegan las respuestas de los visitantes.
+7. Prueba: envíe el formulario de `/contact` con un correo suyo. Deben llegar la notificación interna y la respuesta automática, y el lead debe verse en Admin → Leads. Si no llega, revise en Vercel → Logs las líneas `[email]` (dan el código y el motivo de Resend, sin datos del visitante) y en Resend → **Emails** el estado de cada envío.
 
 **D. Indexación (usted)**
 

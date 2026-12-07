@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CircleAlert, LoaderCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useId, useRef, useState, type ReactNode } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { beginLead, submitLead } from '@/app/actions/lead';
 import { Button } from '@/components/site/Button';
 import { cn } from '@/lib/cn';
@@ -25,6 +25,7 @@ import {
 } from '@/lib/validation/lead';
 import { CheckboxField } from './CheckboxField';
 import { dispatchLeadEvent } from './leadEvent';
+import { PhoneField } from './PhoneField';
 import { SelectField } from './SelectField';
 import type { ContactFormStrings } from './strings';
 import { SuccessEntry } from './SuccessEntry';
@@ -55,8 +56,10 @@ const fieldOrder: LeadFieldName[] = [
   'name',
   'email',
   'company',
+  'phoneCountry',
   'phone',
   'businessType',
+  'businessTypeOther',
   'monthlyVolume',
   'message',
   'consentPrivacy',
@@ -137,12 +140,15 @@ export function ContactForm({
     getValues,
     setError,
     setFocus,
+    control,
     formState: { errors },
   } = useForm<LeadFieldsInput, unknown, LeadFields>({
     resolver: zodResolver(leadFieldsSchema),
     defaultValues: emptyLeadFields,
     shouldFocusError: true,
   });
+  const phoneCountry = useWatch({ control, name: 'phoneCountry' });
+  const businessType = useWatch({ control, name: 'businessType' });
 
   const [phase, setPhase] = useState<'idle' | 'pending' | 'success'>('idle');
   const [formError, setFormError] = useState<FormError | null>(null);
@@ -223,7 +229,8 @@ export function ContactForm({
       }
 
       if (result.status === 'success') {
-        // In memory only, for Google enhanced conversions hashed locally (SA-010).
+        // In memory only, for Google enhanced conversions hashed locally (SA-010). `values` is the
+        // parsed output, so the phone is already E.164 (country code applied), never the raw input.
         rememberLeadIdentifiers(eventId.current, { email: values.email, phone: values.phone });
         dispatchLeadEvent({
           eventId: eventId.current,
@@ -264,6 +271,9 @@ export function ContactForm({
 
   const pending = phase === 'pending';
   const short = variant === 'short';
+  // One message for the phone group: the number's, or the country's (tampered value only).
+  const phoneError =
+    errorText(errors.phone?.message, 'phone') ?? errorText(errors.phoneCountry?.message, 'phoneCountry');
 
   const liveMessage =
     phase === 'success' && submitted
@@ -355,26 +365,41 @@ export function ContactForm({
           {...register('company')}
         />
         {short ? null : (
-          <TextField
+          <PhoneField
             id={fieldId('phone')}
             label={strings.labels.phone}
-            error={errorText(errors.phone?.message, 'phone')}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            maxLength={leadLimits.phone.max}
-            {...register('phone')}
+            countryLabel={strings.labels.phoneCountry}
+            countries={strings.phoneCountries}
+            country={phoneCountry}
+            error={phoneError}
+            invalid={{ country: Boolean(errors.phoneCountry), number: Boolean(errors.phone) }}
+            countryProps={register('phoneCountry', { deps: ['phone'] })}
+            numberProps={{ maxLength: leadLimits.phone.max, ...register('phone') }}
           />
         )}
-        <SelectField
-          id={fieldId('businessType')}
-          label={strings.labels.businessType}
-          placeholder={strings.choose}
-          options={strings.businessTypes}
-          error={errorText(errors.businessType?.message, 'businessType')}
-          required
-          {...register('businessType')}
-        />
+        {/* The detail for "Other" sits right under the select, in the same grid cell. */}
+        <div className="grid gap-y-4">
+          <SelectField
+            id={fieldId('businessType')}
+            label={strings.labels.businessType}
+            placeholder={strings.choose}
+            options={strings.businessTypes}
+            error={errorText(errors.businessType?.message, 'businessType')}
+            required
+            {...register('businessType', { deps: ['businessTypeOther'] })}
+          />
+          {businessType === 'other' ? (
+            <TextField
+              id={fieldId('businessTypeOther')}
+              label={strings.labels.businessTypeOther}
+              error={errorText(errors.businessTypeOther?.message, 'businessTypeOther')}
+              autoComplete="off"
+              required
+              maxLength={leadLimits.businessTypeOther.max}
+              {...register('businessTypeOther')}
+            />
+          ) : null}
+        </div>
         <SelectField
           id={fieldId('monthlyVolume')}
           label={strings.labels.monthlyVolume}
