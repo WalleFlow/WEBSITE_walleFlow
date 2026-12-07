@@ -11,4 +11,7 @@ export const controlClass =
   'focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ' +
   'aria-invalid:border-ink aria-invalid:shadow-[inset_0_0_0_1px_var(--color-ink)]';
 
-export const labelClass = 'mb-2.5 block text-ui font-bold text-ink';
+/** Label typography without spacing (a fieldset legend spaces its content from below). */
+export const labelTextClass = 'block text-ui font-bold text-ink';
+
+export const labelClass = `mb-2.5 ${labelTextClass}`;

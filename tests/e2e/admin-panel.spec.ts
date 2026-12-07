@@ -168,6 +168,23 @@ test('below lg the sidebar is a drawer: content first, Menú opens it, it closes
     await expect(drawer).toBeHidden();
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
 
+    // Inside a module with sub-pages its list is open, and the sub-page in view is marked.
+    await menu.click();
+    const subsections = drawer.getByRole('button', { name: 'Subsecciones de Contenido' });
+    await expect(subsections).toHaveAttribute('aria-expanded', 'true');
+    await drawer.getByRole('link', { name: 'Cómo funciona' }).click();
+    await page.waitForURL((u) => u.pathname === '/admin/contenido/how-it-works');
+    await expect(drawer).toBeHidden();
+    await menu.click();
+    await expect(drawer.getByRole('link', { name: 'Cómo funciona' })).toHaveAttribute('aria-current', 'page');
+    await subsections.click();
+    await expect(subsections).toHaveAttribute('aria-expanded', 'false');
+    await expect(drawer.getByRole('link', { name: 'Cómo funciona' })).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    // A long editor page gets the sticky "Ir a la sección" bar.
+    await expect(page.getByRole('navigation', { name: 'Ir a la sección' })).toBeVisible();
+
     // A click on the backdrop (right of the 300px panel) closes it.
     await menu.click();
     await expect(drawer).toBeVisible();

@@ -243,6 +243,7 @@ export type Database = {
         Row: {
           assigned_to: string | null;
           business_type: string;
+          business_type_detail: string | null;
           company: string;
           consent_marketing: boolean;
           consent_privacy: boolean;
@@ -281,6 +282,7 @@ export type Database = {
         Insert: {
           assigned_to?: string | null;
           business_type: string;
+          business_type_detail?: string | null;
           company: string;
           consent_marketing?: boolean;
           consent_privacy: boolean;
@@ -318,6 +320,7 @@ export type Database = {
         Update: {
           assigned_to?: string | null;
           business_type?: string;
+          business_type_detail?: string | null;
           company?: string;
           consent_marketing?: boolean;
           consent_privacy?: boolean;

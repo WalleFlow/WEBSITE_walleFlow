@@ -179,8 +179,9 @@ Cada página de vertical termina con 3 FAQs relevantes y el bloque `home.cta`.
 | name | Full name | Nombre completo | Requerido, 2–100 |
 | email | Work email | Correo de trabajo | Requerido, email válido |
 | company | Company name | Nombre de la empresa | Requerido, 2–120 |
-| phone | Phone (optional) | Teléfono (opcional) | Opcional, E.164 |
-| businessType | Business type | Tipo de negocio | Requerido: Boat or car rentals / Alquiler de botes o autos · Construction or home services / Construcción o servicios para el hogar · Restaurant or bar / Restaurante o bar · Other / Otro |
+| phone | Phone (optional) | Teléfono (opcional) | Opcional. Grupo con una sola etiqueta visible: selector de prefijo (nombre accesible "Country code" / "Código de país"; opciones "<país> (+<código>)" con nombres de `Intl.DisplayNames`, Estados Unidos primero y luego alfabético; valor ISO 3166-1 alfa-2, por defecto US) + número. Se guarda en E.164: con prefijo 1, 10 dígitos (u 11 empezando por 1); con otro prefijo, 4–14 dígitos y ≤ 15 en total; si se escribe con "+", se toma tal cual y se ignora el selector. "00" (o "011" con +1) equivale a "+". Se quita el troncal: "8" con +7 y "0" en los demás, salvo Italia, San Marino, Vaticano y Costa de Marfil. Siempre 7–15 dígitos. Cuba, Irán y Corea del Norte no se ofrecen ni se aceptan (D-197). |
+| businessType | Business type | Tipo de negocio | Requerido: Boat or car rentals / Alquiler de botes o autos · Construction or home services / Construcción o servicios para el hogar · Restaurant or bar / Restaurante o bar · Retail store / Tienda minorista · Online store / Tienda en línea · Professional services / Servicios profesionales · Beauty and personal care / Belleza y cuidado personal · Fitness and sports / Gimnasios y deportes · Education and classes / Educación y clases · Events and venues / Eventos y salones · Auto repair and services / Talleres y servicios automotrices · Other (please specify) / Otro (especifique) |
+| businessTypeOther | What type of business? | ¿Qué tipo de negocio es? | Solo aparece (justo debajo del selector) y es requerido si se elige "Other"; una línea, 2–80. Se guarda en `leads.business_type_detail`; con otro tipo se ignora. |
 | monthlyVolume | Estimated monthly card sales | Ventas mensuales estimadas con tarjeta | Requerido: Under $10,000 / Menos de USD 10.000 · $10,000–$50,000 · $50,000–$250,000 · Over $250,000 / Más de USD 250.000 · Not sure yet / Aún no lo sé |
 | message | How can we help? (optional) | ¿En qué le podemos ayudar? (opcional) | ≤ 2000 |
 | consentPrivacy | I agree to the Privacy Policy. | Acepto la Política de privacidad. | Requerido (enlace a la política) |
@@ -192,7 +193,9 @@ Cada página de vertical termina con 3 FAQs relevantes y el bloque `home.cta`.
   - Enter your full name. / Escriba su nombre completo.
   - Enter a valid email, like name@company.com. / Escriba un correo válido, como nombre@empresa.com.
   - Enter your company name. / Escriba el nombre de su empresa.
+  - Enter a valid phone number for the country code you chose. / Escriba un teléfono válido para el código de país que eligió.
   - Choose your business type. / Elija su tipo de negocio.
+  - Enter your type of business. / Escriba su tipo de negocio.
   - Choose an estimate of your monthly card sales. / Elija un estimado de sus ventas mensuales con tarjeta.
   - Accept the Privacy Policy to continue. / Acepte la Política de privacidad para continuar.
   - We couldn't verify this request. Reload the page and try again. / No pudimos verificar esta solicitud. Recargue la página e intente de nuevo.

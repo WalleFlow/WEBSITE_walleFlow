@@ -22,6 +22,7 @@ describe('settings forms', () => {
     expect(generalSettingsSchema.safeParse({ ...defaultSiteSettings, bookingUrl: 'http://example.com' }).success).toBe(false);
     expect(generalSettingsSchema.safeParse({ ...defaultSiteSettings, bookingUrl: 'javascript:alert(1)' }).success).toBe(false);
     expect(generalSettingsSchema.safeParse({ ...defaultSiteSettings, whatsapp: '305 555 0100' }).success).toBe(false);
+    expect(generalSettingsSchema.safeParse({ ...defaultSiteSettings, whatsapp: '+13055550100' }).success).toBe(true);
     expect(settingsFormSchema.safeParse({ ...defaultSiteSettings, private: { leadRecipients: ['not-an-email'] } }).success).toBe(false);
   });
 
@@ -45,6 +46,9 @@ describe('settings forms', () => {
       const fields = new Map(node.fields);
       expect(fields.has('legalName')).toBe(true);
       expect(fields.get('features')?.kind).toBe('object');
+      // The WhatsApp number keeps its phone format: the form renders the calling-code control.
+      expect(fields.get('whatsapp')).toEqual({ kind: 'string', format: 'e164' });
+      expect(fields.get('bookingUrl')).toEqual({ kind: 'string' });
     }
   });
 });

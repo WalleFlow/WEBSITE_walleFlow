@@ -38,6 +38,14 @@
     "rentals": "Alquileres",
     "home_services": "Construcción y servicios del hogar",
     "restaurants": "Restaurantes y bares",
+    "retail": "Tiendas minoristas",
+    "ecommerce": "Tiendas en línea",
+    "professional_services": "Servicios profesionales",
+    "beauty": "Belleza y cuidado personal",
+    "fitness": "Gimnasios y deportes",
+    "education": "Educación y clases",
+    "events": "Eventos y salones",
+    "auto_services": "Talleres y servicios automotrices",
     "other": "Otro"
   },
   "volume": {
@@ -54,6 +62,7 @@
     "business": "Negocio",
     "message": "Mensaje",
     "noMessage": "Sin mensaje.",
+    "typeWithDetail": "{type}: {detail}",
     "attribution": "Atribución",
     "consent": "Consentimiento",
     "technical": "Datos técnicos",

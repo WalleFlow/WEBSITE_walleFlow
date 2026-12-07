@@ -213,6 +213,8 @@ async function processLead(input: unknown): Promise<SubmitLeadResult> {
     phone: lead.phone ?? null,
     company: lead.company,
     business_type: lead.businessType,
+    // Only "other" carries a detail (column from migration 20261207191740).
+    ...(lead.businessTypeOther ? { business_type_detail: lead.businessTypeOther } : {}),
     monthly_volume: lead.monthlyVolume,
     message: lead.message ?? null,
     locale: meta.locale,

@@ -17,6 +17,7 @@ const columns = [
   'phone',
   'company',
   'business_type',
+  'business_type_detail',
   'monthly_volume',
   'message',
   'locale',

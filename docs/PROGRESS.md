@@ -2,7 +2,7 @@
 
 Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y criterios de aceptación en `docs/08-fases-y-qa.md`.
 
-Última actualización: 2026-12-05
+Última actualización: 2026-12-07
 
 ## Estado actual
 
@@ -17,14 +17,15 @@ Hecho el 5-dic-2026 (dominio): `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.c
 
 Hecho el 6-dic-2026: primer administrador del panel con segundo factor; `.env.vercel-import` borrado; `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive) en Production y redespliegue: el control de Turnstile aparece en `/contact` (al empezar a llenar el formulario) y en `/admin/login`. CAPTCHA de Supabase Auth activado por el propietario. Menú del panel en móvil: por debajo de `lg` la barra lateral pasa a un cajón que se abre desde una barra superior fija (D-193).
 
+Hecho el 7-dic-2026: dominio `walleflow.com` verificado en Resend (DKIM, subdominio de rebotes `send.walleflow.com` y DMARC en Cloudflare; Google Workspace intacto), `RESEND_API_KEY` en Production y `EMAIL_FROM` corregido a `Walle <hello@walleflow.com>` (D-196). Panel: cajón móvil v2 sin anillo de foco ni tirones (D-194), submenús de Contenido, Legales y SEO y barra «Ir a la sección» en páginas largas (D-195). Formulario de contacto: prefijo de país en el teléfono y más tipos de negocio con «Otro» libre (D-197).
+
 Qué falta, y de quién depende (pasos en orden en `docs/HANDOFF.md`, sección 7):
-- **Del propietario**: Resend (cuenta y DNS de `send.walleflow.com`); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
-- **Sin Resend** el formulario guarda el lead pero no sale ningún correo.
+- **Del propietario**: confirmar que llegan los correos del formulario; alias `hello@`, `privacy@` y `security@` en Google Workspace (lo hace quien tenga la consola de administración); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
 
 Infraestructura:
 - GitHub `WalleFlow/WEBSITE_walleFlow` (público por ahora), `gh` con la cuenta `WalleFlow`. CI, CodeQL y Gitleaks en verde sobre `main`. Dependabot activo (PR abiertos de versiones mayores: ESLint 10 y TypeScript 7; no fusionar sin probar).
 - Supabase `WEBSITE_walleFlow` (ref `ymnywmsyeujxyyvfvlla`, `ca-central-1`): RLS en todas las tablas, contenido sembrado.
-- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción; los previews están protegidos con inicio de sesión de Vercel. Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (solo Production, 6-dic). `NEXT_PUBLIC_VERCEL_INSIGHTS=1`. Pendiente: `RESEND_API_KEY`.
+- Vercel: equipo `walle-flow`, proyecto `walle-web` (`prj_xEiRulUDzP4VK6xwq5Y18bGNw1VW`) enlazado al repo; `main` → producción; los previews están protegidos con inicio de sesión de Vercel. Variables ya puestas: `NEXT_PUBLIC_SITE_URL` (producción), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `EMAIL_FROM`. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (solo Production, 6-dic). `NEXT_PUBLIC_VERCEL_INSIGHTS=1`. `RESEND_API_KEY` (7-dic).
 - El conector de Vercel no puede modificar el Firewall (403; la regla se creó desde el panel) ni se usa la CLI local de Vercel (está en otra cuenta).
 
 Forma de trabajo acordada (2026-12-04): la sesión principal (Fable) analiza, diseña y decide; subagentes Opus/Sonnet ejecutan. Las revisiones de seguridad y el QA final los hace un subagente que no escribió el código.

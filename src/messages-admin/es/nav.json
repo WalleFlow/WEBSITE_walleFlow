@@ -2,6 +2,8 @@
   "label": "Secciones del panel",
   "menu": "Menú",
   "closeMenu": "Cerrar menú",
+  "subsections": "Subsecciones de {section}",
+  "seoPages": "Páginas",
   "adminGroup": "Administración",
   "home": "Inicio",
   "leads": "Leads",
@@ -18,6 +20,9 @@
   "audit": "Auditoría",
   "system": "Sistema",
   "viewSite": "Ver el sitio",
-  "roles": { "admin": "Administrador", "editor": "Editor" },
+  "roles": {
+    "admin": "Administrador",
+    "editor": "Editor"
+  },
   "account": "Cuenta"
 }

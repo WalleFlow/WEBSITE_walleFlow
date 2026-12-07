@@ -31,6 +31,20 @@ function resendConfig(): { client: Resend; from: string } | null {
   return { client, from: parsed.data.EMAIL_FROM };
 }
 
+/**
+ * What a provider error says, safe for logs: status, code and message with any email address
+ * masked (Resend's messages can quote one) and the length capped.
+ */
+export function describeSendError(error: unknown): { statusCode: unknown; name: unknown; message: string } {
+  const record = typeof error === 'object' && error !== null ? (error as Record<string, unknown>) : {};
+  const raw = typeof record.message === 'string' ? record.message : String(error);
+  return {
+    statusCode: record.statusCode ?? null,
+    name: record.name ?? null,
+    message: raw.replace(/[^\s@<>"']+@[^\s@<>"']+/g, '[address]').slice(0, 300),
+  };
+}
+
 export function isEmailConfigured(): boolean {
   return resendConfig() !== null;
 }
@@ -71,12 +85,12 @@ export async function sendEmail(options: SendEmailOptions): Promise<SendEmailOut
       { idempotencyKey: options.idempotencyKey },
     );
     if (error) {
-      console.error(`[email] ${options.kind}: send failed`, { name: error.name });
+      console.error(`[email] ${options.kind}: send failed`, describeSendError(error));
       return 'failed';
     }
     return 'sent';
-  } catch {
-    console.error(`[email] ${options.kind}: send threw`);
+  } catch (thrown) {
+    console.error(`[email] ${options.kind}: send threw`, describeSendError(thrown));
     return 'failed';
   }
 }

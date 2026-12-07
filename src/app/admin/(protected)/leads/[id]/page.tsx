@@ -83,7 +83,14 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                 </Row>
                 <Row label={leads.fields.phone}>{lead.phone}</Row>
                 <Row label={leads.fields.company}>{lead.company}</Row>
-                <Row label={leads.fields.businessType}>{typeLabels[lead.business_type] ?? lead.business_type}</Row>
+                <Row label={leads.fields.businessType}>
+                  {lead.business_type_detail
+                    ? fmt(leads.detail.typeWithDetail, {
+                        type: typeLabels[lead.business_type] ?? lead.business_type,
+                        detail: lead.business_type_detail,
+                      })
+                    : (typeLabels[lead.business_type] ?? lead.business_type)}
+                </Row>
                 <Row label={leads.fields.volume}>{volumeLabels[lead.monthly_volume] ?? lead.monthly_volume}</Row>
                 <Row label={leads.fields.locale}>{leads.locales[lead.locale as 'en' | 'es'] ?? lead.locale}</Row>
                 <Row label={leads.fields.createdAt}>{formatDateTime(lead.created_at)}</Row>

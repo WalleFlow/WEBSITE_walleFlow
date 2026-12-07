@@ -35,7 +35,7 @@ export const siteSettingsSchema = z.object({
     security: z.email(),
   }),
   /** E.164 phone number for WhatsApp, or empty. */
-  whatsapp: z.union([z.literal(''), z.string().regex(/^\+[1-9]\d{6,14}$/)]),
+  whatsapp: z.union([z.literal(''), z.e164()]),
   bookingUrl: optionalHttpsUrl,
   socials: z.object({
     linkedin: optionalHttpsUrl,

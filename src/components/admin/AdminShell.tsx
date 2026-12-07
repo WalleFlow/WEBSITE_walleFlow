@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { adminMessages } from '@/lib/admin/messages';
 import { navItems } from '@/lib/admin/nav';
+import { withChildren } from '@/lib/admin/nav-children';
 import type { StaffRole } from '@/lib/auth/roles';
 import { AdminWordmark } from './AdminLogo';
 import { MobileNav } from './MobileNav';
@@ -24,8 +25,8 @@ export function AdminShell({
   name: string | null;
   children: ReactNode;
 }) {
-  const editorItems = navItems.filter((item) => item.role === 'editor');
-  const adminItems = role === 'admin' ? navItems.filter((item) => item.role === 'admin') : [];
+  const editorItems = withChildren(navItems.filter((item) => item.role === 'editor'));
+  const adminItems = role === 'admin' ? withChildren(navItems.filter((item) => item.role === 'admin')) : [];
   const body = <SidebarBody role={role} email={email} name={name} items={editorItems} adminItems={adminItems} />;
 
   return (

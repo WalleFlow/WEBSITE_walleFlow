@@ -48,6 +48,7 @@ El plan Free pausa los proyectos con poca actividad en la base de datos durante 
 
 - Dominio de envío en un **subdominio** (`send.walleflow.com`) para no tocar el SPF ni el MX de Google Workspace del dominio principal. Registros DKIM/SPF/MX del subdominio en el DNS del dominio; DMARC si no existe.
 - Remitente `Walle <hello@send.walleflow.com>`, `reply-to` = `hello@walleflow.com` (o el lead en la notificación interna).
+- **Estado real (D-196):** el equipo verificó en Resend el dominio raíz `walleflow.com`. Resend pone el SPF y el MX de rebotes en su propio subdominio (`send.walleflow.com`), así que el correo de Google Workspace no se toca. El remitente es `Walle <hello@walleflow.com>`.
 - Hasta que el dominio esté verificado, usar el remitente de prueba de Resend solo en desarrollo.
 
 ## Cloudflare Turnstile

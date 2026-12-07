@@ -85,6 +85,11 @@ describe('leadFieldsSchema sanitisation', () => {
     expect(result.success).toBe(false);
   });
 
+  it('cleans the "other" business type detail like the other single-line fields', () => {
+    const data = parse({ businessType: 'other', businessTypeOther: ` ${RLO}Food${NUL} truck\n ` });
+    expect(data.businessTypeOther).toBe('Food truck');
+  });
+
   it('a value made only of controls becomes an empty optional message', () => {
     expect(parse({ message: `${NUL}${RLO}\r` }).message).toBeUndefined();
   });

@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { getSettings } from '@/lib/content';
 import { Link } from '@/lib/i18n/navigation';
 import type { AppLocale } from '@/lib/i18n/routing';
+import { phoneCountryOptions } from '@/lib/phone/countries';
 import { businessTypes, leadErrorKeys, monthlyVolumes, type LeadErrorKey } from '@/lib/validation/lead';
 import type { ContactFormStrings } from './strings';
 
@@ -26,7 +27,9 @@ export async function getContactFormStrings(locale: AppLocale): Promise<ContactF
       email: t('form.email'),
       company: t('form.company'),
       phone: t('form.phone'),
+      phoneCountry: t('form.phoneCountry'),
       businessType: t('form.businessType'),
+      businessTypeOther: t('form.businessTypeOther'),
       monthlyVolume: t('form.monthlyVolume'),
       message: t('form.message'),
       consentMarketing: t('form.consentMarketing'),
@@ -58,6 +61,7 @@ export async function getContactFormStrings(locale: AppLocale): Promise<ContactF
       value,
       label: t(`options.monthlyVolume.${value}`),
     })),
+    phoneCountries: phoneCountryOptions(locale),
     errors,
     contactEmail: settings.emails.general,
   };

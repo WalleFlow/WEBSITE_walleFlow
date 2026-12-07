@@ -1,4 +1,11 @@
 import { z } from 'zod';
+import {
+  blockedCallingCodes,
+  DEFAULT_PHONE_COUNTRY,
+  phoneCountryCodes,
+  phoneDialCodes,
+  type PhoneCountryCode,
+} from '@/lib/phone/countries';
 
 /*
  * Lead form schema shared by the client (React Hook Form) and the `submitLead` Server Action.
@@ -7,8 +14,24 @@ import { z } from 'zod';
  * Lengths: docs/03-contenido.md (Contact form table).
  */
 
-/** Stable keys stored in `leads.business_type`. Labels: `contact.options.businessType.<key>`. */
-export const businessTypes = ['rentals', 'home_services', 'restaurants', 'other'] as const;
+/**
+ * Stable keys stored in `leads.business_type`. Labels: `contact.options.businessType.<key>`.
+ * Standard, non-restricted categories only (docs/00-brief); `other` asks for a short detail.
+ */
+export const businessTypes = [
+  'rentals',
+  'home_services',
+  'restaurants',
+  'retail',
+  'ecommerce',
+  'professional_services',
+  'beauty',
+  'fitness',
+  'education',
+  'events',
+  'auto_services',
+  'other',
+] as const;
 export type BusinessType = (typeof businessTypes)[number];
 
 /** Stable keys stored in `leads.monthly_volume`. Labels: `contact.options.monthlyVolume.<key>`. */
@@ -22,6 +45,7 @@ export const leadErrorKeys = [
   'company',
   'phone',
   'businessType',
+  'businessTypeOther',
   'monthlyVolume',
   'message',
   'consentPrivacy',
@@ -36,27 +60,60 @@ export const leadLimits = {
   email: { max: 254 },
   company: { min: 2, max: 120 },
   phone: { max: 32 },
+  businessTypeOther: { min: 2, max: 80 },
   message: { max: 2000 },
 } as const;
 
+/** Plans whose international numbers keep the national leading "0". */
+const keepsLeadingZero: ReadonlySet<PhoneCountryCode> = new Set(['IT', 'SM', 'VA', 'CI']);
+
 /**
- * Normalizes a phone number to E.164 without a phone library (plan, phase 4):
- * - "+" followed by 7–15 digits (first digit 1–9) is kept as is;
- * - 10 digits, or 11 digits starting with 1, are treated as US/Canada numbers;
- * - anything else is rejected (`null`).
- * Spaces, dots, dashes and parentheses are ignored.
+ * Builds an E.164 number from what was typed and the country chosen in the select, without a
+ * phone library. Spaces, dots, dashes and parentheses are ignored; anything else is rejected.
+ * - A number typed with a leading "+", or with the international prefix of the chosen country
+ *   ("00", or "011" in the +1 plan), is taken as a full international number and the select is
+ *   ignored.
+ * - Calling code 1 (North American Numbering Plan): exactly 10 national digits, or 11 starting
+ *   with the trunk "1".
+ * - Calling code 7 (Russia, Kazakhstan): the trunk "8" before the 10 national digits is dropped.
+ * - Any other code: 4–14 national digits after dropping a trunk "0".
+ * The result has 7–15 digits, the first one 1–9 (E.164), and no blocked calling code.
+ * Returns `null` when the number cannot be valid.
  */
-export function normalizePhone(raw: string): string | null {
+export function normalizePhone(
+  raw: string,
+  country: PhoneCountryCode = DEFAULT_PHONE_COUNTRY,
+): string | null {
   const trimmed = raw.trim();
   if (!/^\+?[\d\s().-]+$/.test(trimmed)) return null;
-  const hasPlus = trimmed.startsWith('+');
   const digits = trimmed.replace(/\D/g, '');
-  if (hasPlus) {
-    return /^[1-9]\d{6,14}$/.test(digits) ? `+${digits}` : null;
+  const dial = phoneDialCodes[country];
+  const exitPrefix = dial === '1' ? '011' : '00';
+  if (trimmed.startsWith('+')) return toE164(digits);
+  if (digits.startsWith(exitPrefix)) return toE164(digits.slice(exitPrefix.length));
+  if (dial === '1') {
+    if (/^\d{10}$/.test(digits)) return toE164(`1${digits}`);
+    if (/^1\d{10}$/.test(digits)) return toE164(digits);
+    return null;
   }
-  if (/^\d{10}$/.test(digits)) return `+1${digits}`;
-  if (/^1\d{10}$/.test(digits)) return `+${digits}`;
-  return null;
+  // A national trunk prefix is not dialled from abroad: "8" in the +7 plan, "0" elsewhere (UK
+  // "020…", Germany "030…"), except in the plans that keep the "0" (Italy, San Marino, Vatican
+  // City, Côte d'Ivoire).
+  let national = digits;
+  if (dial === '7') {
+    if (/^8\d{10}$/.test(digits)) national = digits.slice(1);
+  } else if (digits.startsWith('0') && !keepsLeadingZero.has(country)) {
+    national = digits.slice(1);
+  }
+  if (!/^\d{4,14}$/.test(national)) return null;
+  return toE164(`${dial}${national}`);
+}
+
+/** "+" and the digits when they form an E.164 number outside the blocked calling codes. */
+function toE164(digits: string): string | null {
+  if (!/^[1-9]\d{6,14}$/.test(digits)) return null;
+  if (blockedCallingCodes.some((code) => digits.startsWith(code))) return null;
+  return `+${digits}`;
 }
 
 // C0 controls except TAB/LF, DEL, and the bidi embedding/override/isolate controls
@@ -80,8 +137,14 @@ export function stripControlChars(value: string, options: { multiline?: boolean 
 const singleLine = (value: string) => stripControlChars(value);
 const multiLine = (value: string) => stripControlChars(value, { multiline: true });
 
-/** Visible fields of the form (input = what the browser holds, output = normalized values). */
-export const leadFieldsSchema = z.object({
+/** A cross-field rule runs only when the fields it reads parsed cleanly on their own. */
+function fieldsParsed(...names: string[]) {
+  return (payload: z.core.ParsePayload) =>
+    !payload.issues.some((issue) => names.includes(String(issue.path?.[0])));
+}
+
+/** Field-by-field rules. Cross-field rules and the normalized output: `leadFieldsSchema`. */
+const leadFieldsObject = z.object({
   name: z
     .string()
     .overwrite(singleLine)
@@ -100,20 +163,14 @@ export const leadFieldsSchema = z.object({
     .trim()
     .min(leadLimits.company.min, { error: 'company' })
     .max(leadLimits.company.max, { error: 'company' }),
-  phone: z
-    .string()
-    .max(leadLimits.phone.max, { error: 'phone' })
-    .transform((value, ctx) => {
-      if (value.trim() === '') return undefined;
-      const normalized = normalizePhone(value);
-      if (!normalized) {
-        ctx.issues.push({ code: 'custom', message: 'phone', input: value });
-        return z.NEVER;
-      }
-      return normalized;
-    }),
+  // ISO2 of the calling-code select. A client without the select gets the US default.
+  phoneCountry: z.enum(phoneCountryCodes, { error: 'phone' }).default(DEFAULT_PHONE_COUNTRY),
+  // As typed; validated and turned into E.164 together with `phoneCountry` (empty = no phone).
+  phone: z.string().max(leadLimits.phone.max, { error: 'phone' }),
   // Inputs are plain strings so the selects can start on the empty "Choose one" option.
   businessType: z.string().pipe(z.enum(businessTypes, { error: 'businessType' })),
+  // Read only when `businessType` is `other` (the field is not shown otherwise).
+  businessTypeOther: z.string().overwrite(singleLine).trim().optional(),
   monthlyVolume: z.string().pipe(z.enum(monthlyVolumes, { error: 'monthlyVolume' })),
   message: z
     .string()
@@ -125,6 +182,42 @@ export const leadFieldsSchema = z.object({
   consentMarketing: z.boolean(),
 });
 
+/**
+ * Visible fields of the form (input = what the browser holds, output = normalized values).
+ * The output keeps the shape the database, admin, CSV and emails expect: `phone` is E.164 or
+ * undefined, `businessTypeOther` is set only for `other`, and the select's country is dropped.
+ */
+export const leadFieldsSchema = leadFieldsObject
+  .superRefine(
+    (fields, ctx) => {
+      if (fields.phone.trim() !== '' && !normalizePhone(fields.phone, fields.phoneCountry)) {
+        ctx.addIssue({ code: 'custom', message: 'phone', path: ['phone'], input: fields.phone });
+      }
+    },
+    { when: fieldsParsed('phone', 'phoneCountry') },
+  )
+  .superRefine(
+    (fields, ctx) => {
+      if (fields.businessType !== 'other') return;
+      const detail = fields.businessTypeOther ?? '';
+      const { min, max } = leadLimits.businessTypeOther;
+      if (detail.length < min || detail.length > max) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'businessTypeOther',
+          path: ['businessTypeOther'],
+          input: fields.businessTypeOther,
+        });
+      }
+    },
+    { when: fieldsParsed('businessType', 'businessTypeOther') },
+  )
+  .transform(({ phone, phoneCountry, businessTypeOther, ...fields }) => ({
+    ...fields,
+    phone: phone.trim() === '' ? undefined : (normalizePhone(phone, phoneCountry) ?? undefined),
+    businessTypeOther: fields.businessType === 'other' ? businessTypeOther : undefined,
+  }));
+
 export type LeadFieldsInput = z.input<typeof leadFieldsSchema>;
 export type LeadFields = z.output<typeof leadFieldsSchema>;
 export type LeadFieldName = keyof LeadFieldsInput;
@@ -134,8 +227,10 @@ export const emptyLeadFields: LeadFieldsInput = {
   name: '',
   email: '',
   company: '',
+  phoneCountry: DEFAULT_PHONE_COUNTRY,
   phone: '',
   businessType: '',
+  businessTypeOther: '',
   monthlyVolume: '',
   message: '',
   consentPrivacy: false,
@@ -204,14 +299,16 @@ export function fieldErrorKeys(
   const result: Partial<Record<LeadFieldName, LeadErrorKey>> = {};
   for (const issue of error.issues) {
     const field = issue.path[0];
-    if (typeof field !== 'string' || !(field in leadFieldsSchema.shape)) continue;
+    if (typeof field !== 'string' || !(field in leadFieldsObject.shape)) continue;
     const name = field as LeadFieldName;
     if (result[name]) continue;
     const key = (leadErrorKeys as readonly string[]).includes(issue.message)
       ? (issue.message as LeadErrorKey)
       : name === 'consentMarketing'
         ? 'generic'
-        : (name as LeadErrorKey);
+        : name === 'phoneCountry'
+          ? 'phone'
+          : name;
     result[name] = key;
   }
   return result;
