@@ -1,5 +1,51 @@
 # 02 · Diseño, movimiento y experiencia
 
+## Revisión v3 (18-dic-2026) · Superficies invertidas
+
+**Esta sección manda sobre la v2 y sobre el resto del documento en todo lo que toca a fondos y color.** Nace de un pedido de los socios: donde el sitio era verde ahora es claro, y donde era claro ahora es verde. Todo lo demás de la v2 sigue vigente (logotipo, lenguaje gráfico, escenas, movimiento, móvil primero, control de pausa).
+
+### La regla
+
+Las cuatro superficies se intercambian por parejas, en todo el sitio público y en las landings de campaña:
+
+| Antes | Ahora |
+|---|---|
+| `forest` | `cream` |
+| `cream` | `forest` |
+| `deep` | `white` |
+| `white` | `deep` |
+
+Los tokens de cada superficie (`--surface`, `--fg`, `--fg-strong`, `--fg-muted`, `--hairline`, `--ring`, botón primario) **no cambian**: cambia qué superficie usa cada sección. El fondo de la página (`html`, `body`) y el `theme-color` pasan a `cream` con `color-scheme: light`.
+
+Ritmo del Home: hero `cream` → la espera `forest` → formas de cobrar `forest` → recorrido `cream` → verticales `forest` → custodia `white` → preguntas `forest` → cierre `cream` → pie `white`. Páginas interiores: cabecera `cream`, cuerpo `forest`, secciones especiales `white`.
+
+### Lo que no se invierte (cromo y objetos)
+
+- **Navegación**: la píldora sigue siendo de vidrio verde con texto claro, sobre cualquier fondo. Es el ancla de marca sobre la cabecera clara. Lo mismo el menú móvil, el aviso de cookies, la hoja de preferencias, la barra de CTA fija y la franja de vista previa.
+- **Objetos de producto**: la tarjeta del cliente sigue clara; las billeteras, el registro de pago y la hoja de checkout siguen oscuros. Son objetos, no fondos.
+- **Panel administrativo**, correos e imágenes para redes (`/og`): sin cambios.
+- **Dorado**: solo en el instante de la liquidación y nunca como texto sobre superficies claras (no alcanza contraste). Sobre claro, lo que antes era texto dorado pasa a `forest`.
+
+### Baldosas: cómo conviven las piezas gráficas con el fondo nuevo
+
+Cada pieza gráfica fue dibujada para una superficie. Al invertir el fondo hay dos caminos, en este orden de preferencia:
+
+1. **Sin marco**, si la pieza ya se pinta con los tokens de superficie (o tiene un tono `on-forest` / `on-cream`) y se lee bien sobre el fondo nuevo: trazos de la W, corrientes, diagrama de flujo, línea del libro mayor, acordeones, listas.
+2. **En baldosa** (`SurfaceTile`), si la pieza depende de su superficie original (vidrio, objetos oscuros, texto claro fijo): la pieza conserva su paleta dentro de un panel de la superficie original, con radio `--radius-glass`, borde fino y relleno generoso, apoyado sobre el fondo invertido. La escena del hero vive en una baldosa `deep` sobre el hero `cream`; el escenario del recorrido, igual. Una pieza clara sobre sección verde va en baldosa `white`.
+
+Reglas de las baldosas: una por pieza, nunca anidadas; ancho completo de su columna; en móvil respetan el borde de la línea del libro mayor; no llevan sombra dura (como mucho una sombra ambiental muy suave sobre claro); el contenido no se recorta ni produce scroll horizontal a 360 px. El resultado debe leerse como viñetas de producto enmarcadas, ordenadas sobre un fondo limpio.
+
+### Texto y contraste
+
+- Titulares sobre claro: `ink` (`text-fg-strong`). Texto secundario sobre claro: `muted`, nunca `sage`.
+- Sobre verde: blanco, `mist` y `sage` (este último solo a 16 px o más), como antes.
+- Ningún color fijo de texto (`text-white`, `mist`, `sage`, `ink`) fuera de una baldosa o de un objeto: fuera de ellos, solo tokens de superficie.
+- WCAG 2.2 AA en todo: las pruebas de axe a 390 y 1440 px deben pasar sin excepciones nuevas.
+
+### Fundido del Home
+
+Se conserva (D-175): cada sección declara su base nueva en `data-surface-base` y el fondo cambia al cruzar la costura. El hero sigue fuera del fundido (D-182), ahora con su base `cream`.
+
 ## Revisión v2 (4-dic-2026) · "Liquidez en movimiento"
 
 **Esta sección manda sobre el resto del documento cuando haya contradicción.** Nace de la revisión del dueño: el sitio se sentía plano y con pocos elementos gráficos, y el logotipo junto a la marca "W" parecía una W repetida. Se conserva lo que funciona (paleta, Lato, la línea del libro mayor y la gota que sigue el scroll, el vidrio del cromo) y se cambia la regla de fondo: **cada sección lleva al menos una pieza gráfica construida en código, y el movimiento cuenta la historia del producto**.

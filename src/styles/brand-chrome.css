@@ -322,3 +322,23 @@
     animation-delay: calc(160ms + var(--i, 0) * 190ms);
   }
 }
+
+/* ---- Surface tiles (docs/02-diseno.md, "Revisión v3") ---------------------------------------
+   A graphic keeps the surface it was drawn for inside a framed panel; the section around it uses
+   the inverted surface. The frame is a hairline of the tile's own surface. */
+
+.surface-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius-glass);
+  border: 1px solid var(--hairline);
+}
+
+/* A light tile on green needs no shadow; a dark tile on a light section gets a soft ambient one. */
+[data-surface='cream'] > .surface-tile:is([data-surface='deep'], [data-surface='forest']),
+[data-surface='white'] > .surface-tile:is([data-surface='deep'], [data-surface='forest']),
+:is([data-surface='cream'], [data-surface='white']) .surface-tile:is([data-surface='deep'], [data-surface='forest']) {
+  border-color: transparent;
+  box-shadow: 0 40px 80px -56px color-mix(in oklab, var(--color-forest-abyss) 70%, transparent);
+}
