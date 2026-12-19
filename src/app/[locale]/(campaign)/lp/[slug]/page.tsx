@@ -163,7 +163,7 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
         <div className="absolute inset-x-0 top-0 z-10">
           <CampaignHeader
             siteName={common('siteName')}
-            logotype={common('logotype')}
+            logotypeTail={common('logotypeTail')}
             ctaLabel={content.ctaLabel}
             formAnchor={FORM_ID}
           />
