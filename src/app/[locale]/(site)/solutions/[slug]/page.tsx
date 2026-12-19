@@ -89,7 +89,7 @@ export default async function Page({ params }: PageProps) {
         ) : null}
       </PageHero>
 
-      <section data-surface="cream" aria-label={name} className="relative">
+      <section data-surface="forest" aria-label={name} className="relative">
         <div className="container-site section-y">
           <div className="grid-site">
             <div className={`${bodyColumn} lg:col-span-10 lg:col-start-2`}>

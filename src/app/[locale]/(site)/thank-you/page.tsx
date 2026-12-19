@@ -26,7 +26,7 @@ export default async function Page({ params }: PageProps) {
   const href = contentHref(hero.link);
 
   return (
-    <div className="flex min-h-[min(88svh,880px)] flex-col justify-center">
+    <div data-surface="cream" className="flex min-h-[min(88svh,880px)] flex-col justify-center">
       <PageHero title={hero.title} lead={hero.body} node="filled">
         {href ? (
           <div className="mt-8">

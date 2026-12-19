@@ -13,7 +13,11 @@ interface LandingFormCardProps {
   turnstileSiteKey: string | null;
 }
 
-/** The lead form on a white card (same material as /contact), with an anchor for the CTAs. */
+/**
+ * The lead form on a white card (same material as /contact), with an anchor for the CTAs. On the
+ * cream hero and closing section a hairline and a soft ambient shadow lift it; on forest the white
+ * card stands out by itself (docs/02, "Revisión v3").
+ */
 export function LandingFormCard({
   id,
   title,
@@ -31,7 +35,7 @@ export function LandingFormCard({
       data-lp-form=""
       data-surface="white"
       aria-labelledby={titleId}
-      className="rounded-card border border-[color-mix(in_oklab,var(--color-forest)_8%,transparent)] p-5 shadow-[0_1px_0_rgb(255_255_255)_inset,0_40px_80px_-48px_rgb(0_0_0/0.55)] min-[400px]:p-6 sm:p-8"
+      className="rounded-card border border-hairline p-5 shadow-[0_1px_0_rgb(255_255_255)_inset,0_40px_80px_-48px_color-mix(in_oklab,var(--color-forest-abyss)_55%,transparent)] min-[400px]:p-6 sm:p-8"
     >
       <h2 id={titleId} className="mb-6 text-h3 text-fg-strong">
         {title}
