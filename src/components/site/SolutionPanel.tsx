@@ -7,14 +7,19 @@ import { VerticalPanelArt } from './graphics/VerticalPanelArt';
 import { SettlementText } from './SettlementText';
 import { SolutionMockup, type SolutionMockupData } from './mockups/SolutionMockup';
 
+export type PanelTone = 'white' | 'cream' | 'forest' | 'deep';
+
+/** Light panels: white and cream. */
+export const isLightTone = (tone: PanelTone) => tone === 'white' || tone === 'cream';
+
 interface SolutionPanelProps {
   slug: SolutionSlug;
   title: string;
   body: string;
   linkLabel: string;
   mockup: SolutionMockupData;
-  /** Surface of the panel: white or forest (alternating on cream). */
-  tone: 'white' | 'forest';
+  /** Surface of the panel. Home (forest section): deep / cream / deep (docs/02-diseno.md "Revisión v3"). */
+  tone: PanelTone;
   /** 9 of 12 columns, offset left (2–10) or right (4–12). */
   offset: 'left' | 'right';
   /** h3 under a section H2 (Home); h2 on the Solutions page. */
@@ -52,7 +57,7 @@ export function SolutionPanel({
         surface={tone}
         className={cn(
           'squircle relative grid gap-x-10 gap-y-10 rounded-card p-[clamp(28px,4.5vw,64px)] md:grid-cols-[minmax(0,1fr)_auto]',
-          tone === 'white'
+          isLightTone(tone)
             ? 'shadow-[0_1px_0_rgb(255_255_255),0_40px_80px_-56px_color-mix(in_oklab,var(--color-forest)_40%,transparent)]'
             : 'shadow-[0_40px_80px_-48px_color-mix(in_oklab,var(--color-forest-abyss)_80%,transparent)]',
         )}

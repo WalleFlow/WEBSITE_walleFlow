@@ -15,7 +15,7 @@ interface CustodySectionProps {
 }
 
 /**
- * The Statement on forest-deep, full bleed with 200px of air: "Your money never / sits with us."
+ * The Statement on white (the v3 inversion of forest-deep), full bleed with 200px of air: "Your money never / sits with us."
  * in display type, revealed line by line behind a mask the first time it enters (HomeMotion). The
  * body is followed by the flow diagram (where the money goes, with Walle beside the flow), then
  * the four principles as a 2 × 2 of ruled entries with an icon each, never cards.
@@ -27,8 +27,8 @@ export function CustodySection({ custody }: CustodySectionProps) {
     <section
       data-home-section=""
       data-defer=""
-      data-surface="deep"
-      data-surface-base="deep"
+      data-surface="white"
+      data-surface-base="white"
       aria-labelledby="home-custody-title"
       className="relative"
     >
@@ -52,7 +52,7 @@ export function CustodySection({ custody }: CustodySectionProps) {
             data-rise-from="scale"
             className="col-span-4 ledger-pad md:col-span-11 lg:col-span-10 md:col-start-2 lg:col-start-2"
           >
-            <FlowDiagram tone="on-forest" />
+            <FlowDiagram tone="on-cream" />
           </div>
 
           <div className="col-span-4 ledger-pad md:col-span-11 lg:col-span-10 md:col-start-2 lg:col-start-2">
@@ -66,7 +66,7 @@ export function CustodySection({ custody }: CustodySectionProps) {
                     className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 border-t border-hairline pt-6"
                     style={{ '--rise-i': index } as React.CSSProperties}
                   >
-                    <Icon aria-hidden="true" strokeWidth={1.5} className="mt-0.5 size-7 text-teal" />
+                    <Icon aria-hidden="true" strokeWidth={1.5} className="mt-0.5 size-7 text-ring" />
                     <div>
                       <h3 className="text-[1.25rem] leading-snug font-bold text-fg-strong">{point.title}</h3>
                       <p className="mt-2 max-w-[44ch] text-fg">{point.body}</p>

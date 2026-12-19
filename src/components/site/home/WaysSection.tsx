@@ -12,7 +12,7 @@ interface WaysSectionProps {
 }
 
 /**
- * "One checkout, three ways to get paid" on cream. Each way is an animated piece: a browser where
+ * "One checkout, three ways to get paid" on forest; each piece plays in a white tile. Each way is an animated piece: a browser where
  * a cursor presses "Pay", a message thread where the payment link arrives and is tapped, and an
  * invoice QR scanned by a phone. Phones: stacked blocks, piece above text. Desktop: the list on
  * the left advances by itself and one big stage on the right plays the active piece (WaysStage).
@@ -29,8 +29,8 @@ export function WaysSection({ ways, amount }: WaysSectionProps) {
     <section
       data-home-section=""
       data-defer=""
-      data-surface="cream"
-      data-surface-base="cream"
+      data-surface="forest"
+      data-surface-base="forest"
       aria-labelledby="home-ways-title"
       className="relative"
     >

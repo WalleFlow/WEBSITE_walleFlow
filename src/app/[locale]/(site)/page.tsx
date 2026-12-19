@@ -46,8 +46,9 @@ export default async function Page({ params }: PageProps) {
   return (
     <>
       <div data-home="" data-step="1" data-lit={NODE_KEYS.join(' ')} className="relative isolate">
-        <div aria-hidden="true" data-blend-layer="cream" className="bg-cream" />
-        <div aria-hidden="true" data-blend-layer="deep" className="bg-forest-deep" />
+        {/* Over the cream page: forest under white (HomeMotion stacks them). */}
+        <div aria-hidden="true" data-blend-layer="forest" className="bg-forest" />
+        <div aria-hidden="true" data-blend-layer="white" className="bg-white" />
 
         <HomeHero hero={home.hero} betaNote={global.betaNote.text} />
         <WaitSection wait={home.wait} footnote={global.settlementFootnote.text} />

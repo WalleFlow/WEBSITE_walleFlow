@@ -12,6 +12,55 @@
 
 .wait-race {
   --race-period: 10s;
+  /* Tone: drawn on cream, re-toned for forest (docs/02-diseno.md, "Revisión v3"). */
+  --race-node-bg: var(--color-cream);
+  --race-start-border: color-mix(in oklab, var(--color-forest) 45%, transparent);
+  --race-cell-border: color-mix(in oklab, var(--color-forest) 30%, transparent);
+  --race-tick-bg: var(--color-forest);
+  --race-tick-fg: var(--color-white);
+  --race-slow-fill: color-mix(in oklab, var(--color-forest) 45%, transparent);
+  --race-bank-bg: var(--color-white);
+  --race-bank-border: color-mix(in oklab, var(--color-forest) 20%, transparent);
+  --race-bank-fg: var(--color-muted);
+  --race-wallet-bg: var(--color-forest);
+  --race-wallet-border: var(--color-forest);
+  --race-label: var(--fg-muted);
+}
+
+.wait-race[data-race-tone='on-forest'] {
+  --race-node-bg: var(--color-forest);
+  --race-start-border: color-mix(in oklab, var(--color-sage) 75%, transparent);
+  --race-cell-border: color-mix(in oklab, var(--color-sage) 50%, transparent);
+  --race-tick-bg: var(--color-mist);
+  --race-tick-fg: var(--color-forest);
+  --race-slow-fill: color-mix(in oklab, var(--color-sage) 60%, transparent);
+  --race-bank-bg: var(--color-forest-deep);
+  --race-bank-border: color-mix(in oklab, var(--color-sage) 45%, transparent);
+  --race-bank-fg: var(--color-sage);
+  --race-wallet-bg: var(--color-forest-abyss);
+  --race-wallet-border: color-mix(in oklab, var(--color-sage) 40%, transparent);
+  /* 13px labels: mist, never sage, on forest. */
+  --race-label: var(--fg);
+}
+
+.race-fill-slow {
+  background-color: var(--race-slow-fill);
+}
+
+.race-fill-fast {
+  background-color: var(--color-teal);
+}
+
+.race-cap-bank {
+  border-color: var(--race-bank-border);
+  background-color: var(--race-bank-bg);
+  color: var(--race-bank-fg);
+}
+
+.race-cap-wallet {
+  border-color: var(--race-wallet-border);
+  background-color: var(--race-wallet-bg);
+  color: var(--color-mist);
 }
 
 /* A lane: start dot, track, day cells, the drop and the end cap. Its width is the query
@@ -50,8 +99,8 @@
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  border: 1.5px solid color-mix(in oklab, var(--color-forest) 45%, transparent);
-  background-color: var(--color-cream);
+  border: 1.5px solid var(--race-start-border);
+  background-color: var(--race-node-bg);
 }
 
 /* Five day cells, evenly spaced along the track (illustrative, no scale). */
@@ -65,8 +114,8 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  border: 1.5px solid color-mix(in oklab, var(--color-forest) 30%, transparent);
-  background-color: var(--color-cream);
+  border: 1.5px solid var(--race-cell-border);
+  background-color: var(--race-node-bg);
 }
 
 .race-tick {
@@ -75,8 +124,8 @@
   position: absolute;
   inset: -1.5px;
   border-radius: inherit;
-  background-color: var(--color-forest);
-  color: var(--color-white);
+  background-color: var(--race-tick-bg);
+  color: var(--race-tick-fg);
 }
 
 .race-drop {
@@ -111,7 +160,7 @@
   font-size: 0.8125rem;
   line-height: 1.2;
   white-space: nowrap;
-  color: var(--fg-muted);
+  color: var(--race-label);
 }
 
 .race-flash {
@@ -458,14 +507,13 @@
   gap: clamp(56px, 9vw, 80px);
 }
 
+/* The stage is a white surface tile (WaysStage, docs/02-diseno.md "Revisión v3"): the pieces were
+   drawn for a light surface. A faint forest tint keeps the white objects apart from the tile. */
 .ways-stage {
   display: grid;
   place-items: center;
   height: 288px;
-  overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid color-mix(in oklab, var(--color-forest) 8%, transparent);
-  background-color: color-mix(in oklab, var(--color-forest) 5%, transparent);
+  background-color: color-mix(in oklab, var(--color-forest) 5%, var(--color-white));
 }
 
 /* Every piece is drawn on a fixed 272 × 224 artboard (no layout shift, legible at 360px). */
@@ -622,7 +670,8 @@
   .ways-bar {
     display: block;
     height: 100%;
-    background-color: var(--color-forest);
+    /* Teal on forest, forest on light surfaces. */
+    background-color: var(--ring);
     transform-origin: left center;
     scale: 0 1;
   }
@@ -1429,4 +1478,58 @@
   [data-tilt][data-tilting] .vertical-art > svg {
     transition-duration: 180ms;
   }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Revisión v3 · Inverted surfaces (docs/02-diseno.md). Shared rules of the inversion that are not
+ * the existing component rules of brand-chrome.css / globals.css.
+ * ---------------------------------------------------------------------------------------------- */
+
+/* Step numbers: gold on dark surfaces only; gold is never text on a light surface (2.04:1 on
+   cream), so it becomes forest there. A variable resolves against the nearest surface, so a dark
+   tile inside a light section keeps its gold. Beats the `step-number` utility (unlayered). */
+[data-surface] {
+  --step-fg: var(--color-gold);
+}
+
+[data-surface='cream'],
+[data-surface='white'] {
+  --step-fg: var(--color-forest);
+}
+
+.step-number {
+  color: var(--step-fg, var(--color-gold));
+}
+
+/* Currents on a light surface: forest hairlines instead of sage (CtaBand on cream). */
+.currents[data-current-tone='on-cream'] .current-line {
+  stroke: color-mix(in oklab, var(--color-forest) 20%, transparent);
+}
+
+/* The journey's deep tiles (JourneySection). In the sequence each visual has its own tile; while
+   the panel is pinned, one shared stage tile sits behind the three visuals and their own tiles
+   turn transparent (same query as the `pinned` variant in globals.css). */
+.journey-tile {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(20px, 5vw, 40px);
+}
+
+@media (width >= 64rem) and (height >= 43.75rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-journey-panel] [data-stage] > .surface-tile.journey-tile {
+    padding: 0;
+    overflow: visible;
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* Pinned journey on cream: the inactive steps stay at 72%, not 60%, so their ink text keeps
+   4.5:1 on cream (60% would be 4.25:1). */
+[data-home][data-phase='pin'][data-step='1'] [data-surface='cream'] [data-step-item]:not([data-step-item='1']),
+[data-home][data-phase='pin'][data-step='2'] [data-surface='cream'] [data-step-item]:not([data-step-item='2']),
+[data-home][data-phase='pin'][data-step='3'] [data-surface='cream'] [data-step-item]:not([data-step-item='3']) {
+  opacity: 0.72;
 }

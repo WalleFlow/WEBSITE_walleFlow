@@ -54,7 +54,14 @@ export function WaysStage({ items, idPrefix }: WaysStageProps) {
               className="ways-item"
             >
               <div data-scene="" className="ways-piece">
-                <div data-rise="" data-rise-from="scale" className="ways-stage">
+                {/* A white surface tile: the pieces were drawn for a light surface. */}
+                <div
+                  data-rise=""
+                  data-rise-from="scale"
+                  data-surface="white"
+                  data-surface-tile=""
+                  className="surface-tile ways-stage"
+                >
                   {item.piece}
                 </div>
               </div>

@@ -213,7 +213,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    background-color: var(--color-forest);
+    background-color: var(--color-cream);
+    color-scheme: light;
     scroll-padding-top: var(--nav-offset);
   }
 
