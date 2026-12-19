@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0B4740',
-  colorScheme: 'dark',
+  themeColor: '#F5F2EA',
+  colorScheme: 'light',
 };
 
 export default async function RootLayout({ children, params }: LocaleLayoutProps) {
@@ -38,7 +38,7 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
 
   return (
     <html lang={locale} className={`${lato.variable} ${latoItalic.variable}`}>
-      <body data-surface="forest">
+      <body data-surface="cream">
         {/* Client islands receive their strings as props, so no message catalog is shipped to
             the browser. A client component that needs useTranslations gets its own provider
             with only its namespace (see docs/DECISIONS.md). zod's jitless setting (D-134) is

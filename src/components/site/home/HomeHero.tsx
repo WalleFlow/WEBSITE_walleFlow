@@ -9,6 +9,7 @@ import { Lines } from '../Lines';
 import { Magnetic } from '../Magnetic';
 import { MotionControl } from '../MotionControl';
 import { SettlementText } from '../SettlementText';
+import { SurfaceTile } from '../SurfaceTile';
 import { PaymentScene } from '../scene/PaymentScene';
 import { longestLine } from './longestLine';
 
@@ -18,8 +19,9 @@ interface HomeHeroProps {
 }
 
 /**
- * Home hero on forest. The H1 (LCP) is static from the first frame. Beside it (below it on phones)
- * the PaymentScene loops the product story, and on load a drop leaves the bottom of the stage,
+ * Home hero on cream. The H1 (LCP) is static from the first frame. Beside it (below it on phones)
+ * the PaymentScene loops the product story inside a deep tile (it was drawn for the dark surface:
+ * docs/02-diseno.md, "Revisión v3"), and on load a drop leaves the bottom of the tile,
  * runs down the fine rule, turns under the hero and lands on the ledger line — all in CSS
  * (hero-scene.css, globals.css), so it plays before hydration and never blocks clicks or
  * scrolling. Reduced motion: the scene shows its final composition, no drop.
@@ -32,12 +34,12 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
     <section
       data-home-section=""
       data-home-hero=""
-      data-surface="forest"
-      data-surface-base="forest"
+      data-surface="cream"
+      data-surface-base="cream"
       aria-labelledby="home-title"
       className="relative isolate"
     >
-      <WStrokes tone="on-forest" align="right" drift />
+      <WStrokes tone="on-cream" align="right" drift />
       <LedgerRail lineClassName="bg-[linear-gradient(to_bottom,transparent_8%,var(--hairline)_42%)]" />
       <div className="container-site">
         <div className="grid-site min-h-svh content-center pt-[clamp(108px,14vh,144px)]">
@@ -88,7 +90,7 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
           </div>
 
           <div className="relative z-10 col-span-4 mt-12 ledger-pad md:col-span-11 md:col-start-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 lg:self-end lg:pl-0">
-            <div className="relative max-w-[480px]">
+            <SurfaceTile surface="deep" className="hero-tile max-w-[480px]">
               <PaymentScene
                 note={hero.mockup.note}
                 concept={hero.mockup.concept}
@@ -96,14 +98,15 @@ export function HomeHero({ hero, betaNote }: HomeHeroProps) {
                 payLabel={hero.mockup.payLabel}
               />
               {/* Level with the step indicator, at the right edge of the stage. */}
-              <MotionControl className="absolute right-0 -bottom-1.5" />
-            </div>
+              <MotionControl className="absolute right-(--tile-pad) bottom-[calc(var(--tile-pad)-6px)]" />
+            </SurfaceTile>
           </div>
 
-          {/* The drop's path: from the bottom of the stage (under the business wallet, at 80% of the
-              stage width, past the step indicator), down, under the hero and into the ledger line.
-              The stage is at most 480px wide; from 1024px it sits at the left edge of column 8, so
-              its x is 6 of the 11 columns of this box plus 80% of the stage. */}
+          {/* The drop's path: from under the scene's tile (at 80% of its width, past the step
+              indicator), down, under the hero and into the ledger line. Its first 36px run behind
+              the opaque tile, so the drop seems to leave the tile's base. The tile is at most 480px
+              wide; from 1024px it sits at the left edge of column 8, so its x is 6 of the 11
+              columns of this box plus 80% of the tile. */}
           <div
             aria-hidden="true"
             className="relative col-span-4 h-14 md:col-span-11 md:col-start-2 lg:row-start-2"

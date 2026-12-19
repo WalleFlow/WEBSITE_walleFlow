@@ -5,7 +5,8 @@ import { NODE_KEYS, PINNED_QUERY, REST } from './journey';
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
-type Surface = 'forest' | 'cream' | 'deep';
+/** Surfaces of the Home sections (docs/02-diseno.md, "Revisión v3"); the page itself is cream. */
+type Surface = 'cream' | 'forest' | 'white';
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
@@ -48,7 +49,7 @@ function restoreStatic(root: HTMLElement) {
   root.dataset.lit = NODE_KEYS.join(' ');
   root.dataset.step = '1';
   root.querySelectorAll<HTMLElement>('[data-home-section]').forEach((section) => {
-    section.dataset.surface = section.dataset.surfaceBase ?? 'forest';
+    section.dataset.surface = section.dataset.surfaceBase ?? 'cream';
   });
   root.querySelectorAll<HTMLElement>('[data-wallet-value]').forEach((node) => {
     if (node.dataset.target) node.textContent = node.dataset.target;
@@ -65,9 +66,9 @@ function start(root: HTMLElement): () => void {
   const qa = (selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector));
 
   const sections = qa('[data-home-section]');
-  const bases = sections.map((section) => (section.dataset.surfaceBase ?? 'forest') as Surface);
-  const creamLayer = q('[data-blend-layer="cream"]');
-  const deepLayer = q('[data-blend-layer="deep"]');
+  const bases = sections.map((section) => (section.dataset.surfaceBase ?? 'cream') as Surface);
+  const forestLayer = q('[data-blend-layer="forest"]');
+  const whiteLayer = q('[data-blend-layer="white"]');
   const tracks = qa('[data-track]');
   const junction = q('[data-junction]');
   const pin = q('[data-journey-pin]');
@@ -170,17 +171,18 @@ function start(root: HTMLElement): () => void {
     //    viewport. Layer opacities are 0 or 1 here; the short fade is a CSS transition.
     let index = 0;
     for (let i = 0; i < tops.length; i += 1) if (tops[i]! - y <= vh * SEAM_AT) index = i;
-    const to = bases[index] ?? 'forest';
-    const weight = { forest: 0, cream: 0, deep: 0 };
+    const to = bases[index] ?? 'cream';
+    const weight = { cream: 0, forest: 0, white: 0 };
     weight[to] = 1;
-    // Layers stack forest < cream < deep: an opaque lower layer makes the upper one's opacity a
-    // straight mix between the two surfaces.
-    if (deepLayer) deepLayer.style.opacity = String(weight.deep);
-    if (creamLayer) creamLayer.style.opacity = String(weight.deep > 0 ? (weight.cream > 0 ? 1 : 0) : weight.cream);
+    // Layers stack cream (the page) < forest < white. White only ever sits between forest
+    // sections, so forest stays opaque under it: the white layer's opacity is then a straight mix
+    // between the two surfaces, never a flash of cream.
+    if (whiteLayer) whiteLayer.style.opacity = String(weight.white);
+    if (forestLayer) forestLayer.style.opacity = String(weight.white > 0 ? 1 : weight.forest);
     const surface = to;
     if (surface !== lastSurface) {
       lastSurface = surface;
-      // The hero keeps its own forest (hero-scene.css): its scene never sits on another surface.
+      // The hero keeps its own cream (hero-scene.css): its copy never sits on another surface.
       for (const section of sections) {
         if (section.dataset.homeHero === undefined) section.dataset.surface = surface;
       }

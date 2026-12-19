@@ -21,7 +21,7 @@ const linkClass =
   'inline-flex min-h-11 items-center text-base text-fg transition-colors duration-200 hover:text-fg-strong';
 
 /**
- * Footer on the deep surface: large lockup (the mark as the initial of "Walle") and tagline over
+ * Footer on the white surface (deep before the v3 inversion, docs/02-diseno.md): large lockup (the mark as the initial of "Walle") and tagline over
  * the W strokes, link columns, contact email, socials
  * (only those with a URL), the legal disclosure and the exact legal name. The Legal column ends
  * with "Cookie settings" (always) and "Your privacy choices" (US opt-out mode); Insights joins
@@ -75,8 +75,8 @@ export async function Footer() {
   );
 
   return (
-    <footer data-surface="deep" className="relative isolate overflow-clip">
-      <WStrokes tone="on-forest" align="right" />
+    <footer data-surface="white" className="relative isolate overflow-clip border-t border-hairline">
+      <WStrokes tone="on-cream" align="right" />
       <div className="container-site pt-[clamp(80px,11vw,168px)] pb-[clamp(36px,5vw,64px)]">
         <div className="grid-site gap-y-16">
           <div data-rise="" className="col-span-4 md:col-span-12 lg:col-span-5">

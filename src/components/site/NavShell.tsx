@@ -12,7 +12,7 @@ const HIDE_AFTER = 320;
 const HIDE_VELOCITY = 900; // px/s, smoothed
 
 /**
- * Floating glass pill. Compacts past 80px; hides on a fast downward scroll past 320px; shows
+ * Floating glass pill (forest tokens on any page surface). Compacts past 80px; hides on a fast downward scroll past 320px; shows
  * again on any upward scroll, at the top, or when focus enters it. No React state: the scroll
  * handler writes data attributes, CSS does the motion. Reduced motion: never compacts or hides.
  */
@@ -75,6 +75,9 @@ export function NavShell({ children }: NavShellProps) {
       <div
         ref={pillRef}
         data-nav-pill=""
+        // Chrome stays dark green glass on every surface (docs/02-diseno.md, "Revisión v3"): its
+        // tokens resolve for forest, not for the cream page. `glass` paints the background.
+        data-surface="forest"
         className={
           'glass pointer-events-auto flex h-15 w-full max-w-full origin-top items-center rounded-pill ' +
           'pr-2 pl-5 lg:w-auto ' +

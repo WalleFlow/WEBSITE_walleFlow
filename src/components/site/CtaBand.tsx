@@ -33,8 +33,9 @@ interface CtaBandProps {
 }
 
 /**
- * The closing band of every page (`home.cta`): the only centred composition of the site. Behind the
- * copy the "W" assembles stroke by stroke; 1px currents converge on the button with teal drops.
+ * The closing band of every page (`home.cta`), on cream since the v3 inversion (docs/02-diseno.md):
+ * the only centred composition of the site. Behind the copy the "W" assembles stroke by stroke in
+ * forest at ~5%; 1px currents converge on the button with teal drops.
  */
 export async function CtaBand({ locale, elbow = false, homeSection = false }: CtaBandProps) {
   const [cta, beta] = await Promise.all([
@@ -45,15 +46,15 @@ export async function CtaBand({ locale, elbow = false, homeSection = false }: Ct
 
   return (
     <section
-      data-surface="forest"
-      data-surface-base={homeSection ? 'forest' : undefined}
+      data-surface="cream"
+      data-surface-base={homeSection ? 'cream' : undefined}
       data-home-section={homeSection ? '' : undefined}
       data-defer={homeSection ? '' : undefined}
       aria-labelledby="cta-title"
       className="relative isolate overflow-clip"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 grid place-items-center">
-        <WAssemble className="w-[min(108vw,860px)] text-white/[0.055]" />
+        <WAssemble className="w-[min(108vw,860px)] text-forest/[0.055]" />
       </div>
       {elbow ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -84,8 +85,8 @@ export async function CtaBand({ locale, elbow = false, homeSection = false }: Ct
         {href ? (
           <div className="relative isolate mt-10 flex justify-center">
             <div aria-hidden="true" className="cta-currents">
-              <Currents viewBox="0 0 400 300" paths={NARROW_CURRENTS} className="size-full md:hidden" />
-              <Currents viewBox="0 0 1600 300" paths={WIDE_CURRENTS} className="hidden size-full md:block" />
+              <Currents tone="on-cream" viewBox="0 0 400 300" paths={NARROW_CURRENTS} className="size-full md:hidden" />
+              <Currents tone="on-cream" viewBox="0 0 1600 300" paths={WIDE_CURRENTS} className="hidden size-full md:block" />
             </div>
             <Button href={href} {...ctaAttributes('request_access', 'cta_band')}>
               {cta.cta.label}
