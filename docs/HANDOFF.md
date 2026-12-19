@@ -109,6 +109,7 @@ El dominio ya está en producción. El estado y los pasos que faltan, en orden, 
 
 - **Sitio público bilingüe**: Home, How it works, Solutions y tres verticales (alquiler de botes y autos, construcción y servicios del hogar, restaurantes y bares), Security, About, Contact, Thank you, seis páginas legales y página 404.
 - **Diseño v2, «Liquidez en movimiento»** (4-dic-2026): logotipo con la marca W como primera letra, escena animada del pago en el hero del Home, una pieza gráfica por sección y animaciones que se pausan fuera de pantalla y respetan la preferencia de menos movimiento. Reglas en `docs/02-diseno.md`, sección «Revisión v2».
+- **Diseño v3, superficies invertidas** (18-dic-2026, pedido de los socios): donde el sitio era verde ahora es claro y viceversa. Las cabeceras y el cierre van en crema, los cuerpos en verde, y las piezas de producto (la escena del pago, el recorrido) viven en paneles verdes enmarcados. La navegación, el aviso de cookies, el panel administrativo y los correos no cambiaron. Reglas en `docs/02-diseno.md`, «Revisión v3».
 - **Formulario de contacto** con validación, defensas anti-spam, guardado en Supabase y correos (cuando haya Resend).
 - **Panel administrativo** con segundo factor obligatorio y 14 módulos (sección 3).
 - **Consentimiento de cookies, medición y landings de campaña** (`/lp/...`): nada de terceros se carga sin consentimiento.

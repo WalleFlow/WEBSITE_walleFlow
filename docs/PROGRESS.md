@@ -2,11 +2,11 @@
 
 Memoria entre sesiones. Se actualiza al cerrar cada tarea. Plan completo y criterios de aceptación en `docs/08-fases-y-qa.md`.
 
-Última actualización: 2026-12-07
+Última actualización: 2026-12-18
 
 ## Estado actual
 
-**Fases 0 a 11 cerradas y fusionadas a `main`** (2026-12-04). **Producción: https://www.walleflow.com** (EN) y `/es` (ES); `walleflow.com` y `walleflow.vercel.app` redirigen ahí (dominio conectado el 2026-12-05, D-191 y D-192). La fase 11 es el rediseño v2, «Liquidez en movimiento» (`docs/02-diseno.md`, sección «Revisión v2»; D-178 a D-183). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`.
+**Fases 0 a 12 cerradas y fusionadas a `main`** (fase 12 el 2026-12-18: política de reembolsos y superficies invertidas, ver abajo). **Producción: https://www.walleflow.com** (EN) y `/es` (ES); `walleflow.com` y `walleflow.vercel.app` redirigen ahí (dominio conectado el 2026-12-05, D-191 y D-192). La fase 11 es el rediseño v2, «Liquidez en movimiento» (`docs/02-diseno.md`, sección «Revisión v2»; D-178 a D-183). QA final independiente en `docs/QA_FINAL.md`, auditoría en `docs/SECURITY_AUDIT.md`, entrega en `docs/HANDOFF.md`.
 
 Hecho el 4-dic-2026 además del rediseño:
 - El propietario importó en Vercel `SUPABASE_SECRET_KEY`, `CRON_SECRET` e `IP_HASH_SALT` (Production y Preview, tipo Sensitive) y se redesplegó: el latido responde 401 sin credenciales (antes 503) y el formulario ya puede guardar leads.
@@ -18,6 +18,8 @@ Hecho el 5-dic-2026 (dominio): `NEXT_PUBLIC_SITE_URL` = `https://www.walleflow.c
 Hecho el 6-dic-2026: primer administrador del panel con segundo factor; `.env.vercel-import` borrado; `NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (Sensitive) en Production y redespliegue: el control de Turnstile aparece en `/contact` (al empezar a llenar el formulario) y en `/admin/login`. CAPTCHA de Supabase Auth activado por el propietario. Menú del panel en móvil: por debajo de `lg` la barra lateral pasa a un cajón que se abre desde una barra superior fija (D-193).
 
 Hecho el 7-dic-2026: dominio `walleflow.com` verificado en Resend (DKIM, subdominio de rebotes `send.walleflow.com` y DMARC en Cloudflare; Google Workspace intacto), `RESEND_API_KEY` en Production y `EMAIL_FROM` corregido a `Walle <hello@walleflow.com>` (D-196). Panel: cajón móvil v2 sin anillo de foco ni tirones (D-194), submenús de Contenido, Legales y SEO y barra «Ir a la sección» en páginas largas (D-195). Formulario de contacto: prefijo de país en el teléfono y más tipos de negocio con «Otro» libre (D-197).
+
+Hecho el 18-dic-2026 (fase 12): sexto documento legal, **Política de reembolsos** (`/legal/refunds`, `/es/legal/reembolsos`, v1.0, editable en Admin → Legales, enlazada en el pie; migración `legal_refunds` aplicada y filas EN/ES sembradas, también las de SEO), y **diseño v3 con las superficies invertidas** (`forest` ↔ `cream`, `deep` ↔ `white`) en todo el sitio público y las landings. Pendiente del abogado: revisar la política (lista en `docs/HANDOFF.md`, sección del abogado, punto 13).
 
 Qué falta, y de quién depende (pasos en orden en `docs/HANDOFF.md`, sección 7):
 - **Del propietario**: confirmar que llegan los correos del formulario; alias `hello@`, `privacy@` y `security@` en Google Workspace (lo hace quien tenga la consola de administración); plan de Vercel (Hobby no admite uso comercial) y Supabase Pro (protección de contraseñas filtradas, SA-027); repositorio privado (SA-001); indexación en Google Search Console y Bing; decisiones de negocio; revisión legal.
@@ -143,3 +145,14 @@ Pendiente menor: TBT móvil de Contacto (~245 ms) y How it works (~212 ms) por e
 Observaciones menores abiertas del rediseño: los dígitos del saldo se ven mezclados a mitad del giro; las piezas de «formas de cobrar» pueden quedar un instante vacías al reiniciar el bucle; en la primera visita en móvil el aviso de cookies tapa el borde superior de la escena del hero; el logotipo del admin lleva «alle» fijo en el código.
 
 Para retomar: leer `docs/HANDOFF.md` sección 1 (pasos del propietario) y `docs/QA_FINAL.md`. Cuando las variables secretas estén en Vercel, repetir en producción: envío del formulario, latido (`/api/cron/heartbeat` con `CRON_SECRET`), inicio de sesión del admin con MFA y exportación de leads.
+
+### Fase 12 · Política de reembolsos y diseño v3, superficies invertidas (rama `phase/12-refunds-surfaces`)
+
+Cerrada el 2026-12-18. Decisiones D-198 a D-206.
+
+- **Política de reembolsos** (`refunds`): textos EN/ES en `src/content/defaults/legal/`, clave añadida a esquemas, rutas, SEO, sitemap, imagen para redes, pie, panel (Legales, SEO) y seed. `legal/index.json` admite versión y fecha por documento (D-204). Migración `20261218120000_legal_refunds.sql` aplicada al proyecto de Walle; filas iniciales insertadas con los textos por defecto. Los otros cinco documentos no cambiaron.
+- **Superficies invertidas** (`docs/02-diseno.md`, «Revisión v3»): página y cabeceras en crema, cuerpos en verde, secciones especiales en blanco; la escena del hero y el escenario del recorrido viven en baldosas `deep` (`SurfaceTile`); las tres formas de cobrar, en baldosas blancas; el resto de piezas se re-entonó sin marco. Navegación, menú móvil, aviso de cookies, CTA fija, panel y correos no se invierten (D-199). Contacto: formulario en panel blanco sobre verde. Legales: cabecera crema y cuerpo blanco de lectura.
+- **Trabajo en paralelo**: tres agentes en worktrees aislados (reembolsos, Home y cromo, páginas interiores y landings), integrados en la rama de la fase; revisión independiente por un cuarto agente que no escribió el código.
+- **Revisión independiente**: sin hallazgos críticos. Un alto corregido (enlace «saltar al contenido» ilegible sobre la navegación con la página en crema) y medios corregidos (contraste del menú flotante de contacto sobre fondos claros; la política ya no dice que «forma parte» de los Términos, que no rigen los servicios de pago; orden de secciones en el documento de diseño). Bajos corregidos: botón secundario y baldosas atados a la superficie más cercana, colores del manifiesto, costura crema/blanco en la landing.
+- **Verificación**: `npm run check` en verde (433 pruebas unitarias, 0 errores de lint); `npm run build` correcto; e2e con 2 trabajadores: 396 pasan en la corrida completa y, tras las correcciones, las 177 de accesibilidad, cromo, desbordamiento, Home, movimiento, sin JavaScript y SEO pasan (la prueba «the trail follows the drop» falló una vez por carga de la máquina y pasa 3 de 3 a solas). `admin-panel.spec.ts` no corre contra el proyecto real desde que el CAPTCHA de Supabase Auth está activo (ya anotado en `docs/HANDOFF.md`). Capturas a 390 px (ES) y 1440 px (EN) de todas las páginas revisadas.
+- **Sin verificar localmente**: las landings de campaña (no hay ninguna publicada ni contenido por defecto); se revisaron por código.

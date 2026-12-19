@@ -178,6 +178,8 @@ for (const locale of routing.locales) {
 }
 
 test('titles and descriptions are unique; hreflang is reciprocal', async ({ page }) => {
+  // Visits every indexable page in both locales: more than the default budget on a busy machine.
+  test.setTimeout(90_000);
   const titles = new Map<string, string>();
   const descriptions = new Map<string, string>();
   const alternatesByCanonical = new Map<string, Record<string, string>>();
