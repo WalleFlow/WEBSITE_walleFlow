@@ -136,7 +136,7 @@ async function seedSeo(): Promise<number> {
 interface LegalIndex {
   version: string;
   effectiveDate: string;
-  documents: { key: string }[];
+  documents: { key: string; version?: string; effectiveDate?: string }[];
 }
 
 async function seedLegal(): Promise<number> {
@@ -148,9 +148,12 @@ async function seedLegal(): Promise<number> {
     .select('doc_key, locale, version')
     .eq('is_current', true);
   if (readError) fail(`legal_documents (${readError.code ?? 'error'}): ${readError.message}`);
+  // A document may override the index's version and date (one added after the first five).
+  const versionOf = (key: string) =>
+    index.documents.find((doc) => doc.key === key)?.version ?? index.version;
   const replaced = new Set(
     current
-      .filter((row) => row.version !== index.version)
+      .filter((row) => row.version !== versionOf(row.doc_key))
       .map((row) => `${row.doc_key}:${row.locale}`),
   );
 
@@ -160,8 +163,8 @@ async function seedLegal(): Promise<number> {
       .map((locale) => ({
         doc_key: doc.key,
         locale,
-        version: index.version,
-        effective_date: index.effectiveDate,
+        version: doc.version ?? index.version,
+        effective_date: doc.effectiveDate ?? index.effectiveDate,
         body_md: readText(`legal/${locale}/${doc.key}.md`),
         is_current: true,
       })),

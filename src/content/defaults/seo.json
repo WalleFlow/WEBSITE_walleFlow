@@ -104,6 +104,13 @@
       "noindex": false,
       "canonical": null,
       "ogImagePath": null
+    },
+    "refunds": {
+      "title": "Refund Policy",
+      "description": "Refund Policy of Walle, operated by Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
     }
   },
   "es": {
@@ -208,6 +215,13 @@
     "disclosures": {
       "title": "Divulgaciones",
       "description": "Divulgaciones de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
+      "noindex": false,
+      "canonical": null,
+      "ogImagePath": null
+    },
+    "refunds": {
+      "title": "Política de reembolsos",
+      "description": "Política de reembolsos de Walle, operado por Worldwide Asset Liquidity & Ledger Exchange LLC.",
       "noindex": false,
       "canonical": null,
       "ogImagePath": null

@@ -30,7 +30,8 @@
     "privacy": "Privacidad",
     "cookies": "Cookies",
     "acceptable-use": "Uso aceptable",
-    "disclosures": "Divulgaciones"
+    "disclosures": "Divulgaciones",
+    "refunds": "Reembolsos"
   },
   "redirectsTitle": "Redirecciones",
   "redirectsDescription": "Redirige rutas antiguas a nuevas. Se aplican en todo el sitio público.",

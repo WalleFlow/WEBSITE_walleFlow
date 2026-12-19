@@ -1,6 +1,6 @@
 {
   "title": "Legales",
-  "description": "Los cinco documentos legales por idioma. Cada publicación crea una versión nueva y conserva el historial.",
+  "description": "Los seis documentos legales por idioma. Cada publicación crea una versión nueva y conserva el historial.",
   "columns": { "doc": "Documento", "en": "Inglés (vigente)", "es": "Español (vigente)" },
   "versionDate": "v{version} · desde {date}",
   "none": "Sin versión publicada (se usa el texto por defecto)",
@@ -10,7 +10,8 @@
     "privacy": "Política de privacidad",
     "cookies": "Política de cookies",
     "acceptable-use": "Política de uso aceptable",
-    "disclosures": "Divulgaciones"
+    "disclosures": "Divulgaciones",
+    "refunds": "Política de reembolsos"
   },
   "editing": "Editando: {language}",
   "switchTo": "Editar en {language}",

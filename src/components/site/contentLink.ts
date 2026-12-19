@@ -22,6 +22,7 @@ const routeTable: Record<RouteKey, AppPathname | null> = {
   cookies: '/legal/cookies',
   'acceptable-use': '/legal/acceptable-use',
   disclosures: '/legal/disclosures',
+  refunds: '/legal/refunds',
 };
 
 export type ContentHref = AppPathname | { pathname: AppPathname; hash: string };

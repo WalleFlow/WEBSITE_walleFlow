@@ -14,6 +14,7 @@ const legalFiles: Record<ContentLocale, Record<LegalDocKey, string>> = {
     cookies: path.join(process.cwd(), 'src/content/defaults/legal/en/cookies.md'),
     'acceptable-use': path.join(process.cwd(), 'src/content/defaults/legal/en/acceptable-use.md'),
     disclosures: path.join(process.cwd(), 'src/content/defaults/legal/en/disclosures.md'),
+    refunds: path.join(process.cwd(), 'src/content/defaults/legal/en/refunds.md'),
   },
   es: {
     terms: path.join(process.cwd(), 'src/content/defaults/legal/es/terms.md'),
@@ -21,10 +22,11 @@ const legalFiles: Record<ContentLocale, Record<LegalDocKey, string>> = {
     cookies: path.join(process.cwd(), 'src/content/defaults/legal/es/cookies.md'),
     'acceptable-use': path.join(process.cwd(), 'src/content/defaults/legal/es/acceptable-use.md'),
     disclosures: path.join(process.cwd(), 'src/content/defaults/legal/es/disclosures.md'),
+    refunds: path.join(process.cwd(), 'src/content/defaults/legal/es/refunds.md'),
   },
 };
 
-/** Markdown body of the default (version 1.0) legal document. */
+/** Markdown body of the default legal document (version and date in `legal/index.json`). */
 export async function readDefaultLegalMarkdown(
   doc: LegalDocKey,
   locale: ContentLocale,

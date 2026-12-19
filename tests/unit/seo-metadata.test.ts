@@ -47,7 +47,7 @@ describe('site helpers', () => {
 
 describe('page URLs and hreflang', () => {
   it('covers every SEO route key', () => {
-    expect(Object.keys(seoRoutePaths)).toHaveLength(15);
+    expect(Object.keys(seoRoutePaths)).toHaveLength(16);
   });
 
   it('builds reciprocal alternates with x-default to English', () => {
