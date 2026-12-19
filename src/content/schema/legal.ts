@@ -7,6 +7,7 @@ export const legalDocKeys = [
   'cookies',
   'acceptable-use',
   'disclosures',
+  'refunds',
 ] as const;
 export const legalDocKeySchema = z.enum(legalDocKeys);
 export type LegalDocKey = z.infer<typeof legalDocKeySchema>;
@@ -34,6 +35,10 @@ export const legalIndexSchema = z.object({
         key: legalDocKeySchema,
         title: z.object({ en: text(120), es: text(120) }),
         summary: z.object({ en: text(400), es: text(400) }),
+        /** Per-document override of the top-level version (a document added later). */
+        version: text(20).optional(),
+        /** Per-document override of the top-level effective date. */
+        effectiveDate: isoDate.optional(),
       }),
     )
     .length(legalDocKeys.length),

@@ -8,13 +8,15 @@ describe('sitemap', () => {
   const entries = buildSitemap({}, origin);
   const urls = entries.map((entry) => entry.url);
 
-  it('lists the 14 indexable pages in both languages', () => {
-    expect(entries).toHaveLength(28);
-    expect(new Set(urls).size).toBe(28);
+  it('lists the 15 indexable pages in both languages', () => {
+    expect(entries).toHaveLength(30);
+    expect(new Set(urls).size).toBe(30);
     expect(urls).toContain(`${origin}/`);
     expect(urls).toContain(`${origin}/es`);
     expect(urls).toContain(`${origin}/es/soluciones/restaurantes-y-bares`);
     expect(urls).toContain(`${origin}/es/legal/uso-aceptable`);
+    expect(urls).toContain(`${origin}/legal/refunds`);
+    expect(urls).toContain(`${origin}/es/legal/reembolsos`);
   });
 
   it('excludes thank-you, landings, admin and api', () => {
@@ -38,6 +40,10 @@ describe('sitemap', () => {
     expect(withState.find((e) => e.url === `${origin}/about`)?.lastModified).toEqual(date);
     expect(withState.find((e) => e.url === `${origin}/legal/terms`)?.lastModified).toEqual(
       new Date('2026-12-04'),
+    );
+    // A document added later carries its own effective date in legal/index.json.
+    expect(withState.find((e) => e.url === `${origin}/legal/refunds`)?.lastModified).toEqual(
+      new Date('2026-12-18'),
     );
   });
 

@@ -26,6 +26,7 @@ export const pathnames = {
   '/legal/cookies': { en: '/legal/cookies', es: '/legal/cookies' },
   '/legal/acceptable-use': { en: '/legal/acceptable-use', es: '/legal/uso-aceptable' },
   '/legal/disclosures': { en: '/legal/disclosures', es: '/legal/divulgaciones' },
+  '/legal/refunds': { en: '/legal/refunds', es: '/legal/reembolsos' },
   '/thank-you': { en: '/thank-you', es: '/gracias' },
 } as const;
 

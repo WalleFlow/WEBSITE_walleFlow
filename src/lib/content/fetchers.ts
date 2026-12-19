@@ -17,8 +17,8 @@ import {
   getDefaultPageContent,
   getDefaultSection,
   getDefaultSeo,
+  getLegalDefaultMeta,
   getLegalTitle,
-  legalIndex,
 } from '@/content/defaults/content';
 import { readDefaultLegalMarkdown } from '@/content/defaults/legal';
 import { defaultSiteSettings } from '@/content/defaults/settings';
@@ -250,8 +250,7 @@ async function defaultLegalDocument(
     docKey: doc,
     locale,
     title: getLegalTitle(doc, locale),
-    version: legalIndex.version,
-    effectiveDate: legalIndex.effectiveDate,
+    ...getLegalDefaultMeta(doc),
     bodyMd: await readDefaultLegalMarkdown(doc, locale),
   };
 }

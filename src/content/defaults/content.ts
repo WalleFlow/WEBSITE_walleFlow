@@ -127,3 +127,12 @@ export function getLegalTitle(doc: LegalDocKey, locale: ContentLocale): string {
   const entry = legalIndex.documents.find((d) => d.key === doc);
   return entry ? entry.title[locale] : doc;
 }
+
+/** Version and effective date of a default legal document (per-document override or the index's). */
+export function getLegalDefaultMeta(doc: LegalDocKey): { version: string; effectiveDate: string } {
+  const entry = legalIndex.documents.find((d) => d.key === doc);
+  return {
+    version: entry?.version ?? legalIndex.version,
+    effectiveDate: entry?.effectiveDate ?? legalIndex.effectiveDate,
+  };
+}

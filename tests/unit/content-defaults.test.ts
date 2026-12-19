@@ -5,6 +5,7 @@ import {
   defaultFaqEntries,
   defaultSeo,
   getDefaultFaqs,
+  getLegalDefaultMeta,
   legalIndex,
   rawDefaultPages,
 } from '@/content/defaults/content';
@@ -98,7 +99,7 @@ describe('settings defaults', () => {
 });
 
 describe('legal and post defaults', () => {
-  it('has the five legal documents in both languages', async () => {
+  it('has the six legal documents in both languages', async () => {
     expect(legalIndex.documents.map((d) => d.key).sort()).toEqual([...legalDocKeys].sort());
     for (const locale of contentLocales) {
       for (const doc of legalDocKeys) {
@@ -106,6 +107,14 @@ describe('legal and post defaults', () => {
         expect(body.length).toBeGreaterThan(100);
       }
     }
+  });
+
+  it('gives the refund policy its own version and date; the first five keep the shared ones', () => {
+    expect(getLegalDefaultMeta('refunds')).toEqual({ version: '1.0', effectiveDate: '2026-12-18' });
+    expect(getLegalDefaultMeta('terms')).toEqual({
+      version: legalIndex.version,
+      effectiveDate: legalIndex.effectiveDate,
+    });
   });
 
   it('lists draft articles whose Markdown files exist', () => {

@@ -97,7 +97,7 @@ Todas se cambian desde el panel, sin código:
 
 ### 1.9 Revisión legal
 
-Los cinco documentos (Términos, Privacidad, Cookies, Uso aceptable, Divulgaciones) están publicados como versión 1.0 en inglés y español. **Deben ser revisados por un abogado de EE. UU.** Puntos concretos para esa revisión en la sección 6. Consulte también si conviene registrar "Walle" como nombre ficticio en Sunbiz.
+Los seis documentos (Términos, Privacidad, Cookies, Uso aceptable, Reembolsos, Divulgaciones) están publicados como versión 1.0 en inglés y español (la Política de reembolsos se añadió el 18-dic-2026 con fecha de vigencia propia). **Deben ser revisados por un abogado de EE. UU.** Puntos concretos para esa revisión en la sección 6. Consulte también si conviene registrar "Walle" como nombre ficticio en Sunbiz.
 
 ### 1.10 Dominio `walleflow.com` — conectado el 5-dic-2026
 
@@ -107,7 +107,7 @@ El dominio ya está en producción. El estado y los pasos que faltan, en orden, 
 
 ## 2. Qué quedó construido
 
-- **Sitio público bilingüe**: Home, How it works, Solutions y tres verticales (alquiler de botes y autos, construcción y servicios del hogar, restaurantes y bares), Security, About, Contact, Thank you, cinco páginas legales y página 404.
+- **Sitio público bilingüe**: Home, How it works, Solutions y tres verticales (alquiler de botes y autos, construcción y servicios del hogar, restaurantes y bares), Security, About, Contact, Thank you, seis páginas legales y página 404.
 - **Diseño v2, «Liquidez en movimiento»** (4-dic-2026): logotipo con la marca W como primera letra, escena animada del pago en el hero del Home, una pieza gráfica por sección y animaciones que se pausan fuera de pantalla y respetan la preferencia de menos movimiento. Reglas en `docs/02-diseno.md`, sección «Revisión v2».
 - **Formulario de contacto** con validación, defensas anti-spam, guardado en Supabase y correos (cuando haya Resend).
 - **Panel administrativo** con segundo factor obligatorio y 14 módulos (sección 3).
@@ -182,6 +182,14 @@ Textos que se añadieron porque la especificación no los traía (formulario): e
 10. **"Emitido por un tercero regulado"** (sobre el USDC): texto aprobado en la especificación; el abogado puede querer suavizarlo.
 11. **Dirección**: algunos documentos dicen "Nuestra ubicación es …" con el valor de Configuración.
 12. **Términos jurídicos en español**: "Acuerdo de comercio", "sociedad de responsabilidad limitada (LLC) de Florida", "fiscal general (*attorney general*)".
+13. **Política de reembolsos** (`refunds`, v1.0, vigente desde 2026-12-18). Validar:
+    - **Merchant of record.** El texto dice que Walle no es el vendedor ni el *merchant of record* de los bienes o servicios y no es parte de la venta. Confirmar con los contratos de cada socio de pago quién figura como *merchant of record* del cargo con tarjeta (el negocio, el socio o ninguno de los dos para la conversión) y ajustar si hace falta.
+    - **Mecánica del reembolso a la tarjeta.** Dice que, cuando es posible, lo procesa el socio que gestionó el pago con sus términos y tiempos; que el reembolso es un pago nuevo financiado por el negocio (la liquidación en USDC no se revierte); que nunca supera la compra original y se expresa en dólares por el importe original. Confirmar con cada socio si admite reembolsos a la tarjeta, cómo los financia el negocio (en USDC o en dólares) y quién asume la diferencia de conversión.
+    - **Comisiones no reembolsables.** Las de Walle, las de procesamiento y conversión de los socios y las de red no se devuelven en un pago completado, aunque el negocio reembolse o pierda una disputa, "salvo que el acuerdo de comercio diga otra cosa o la ley lo exija". Comprobar que coincide con el acuerdo de comercio y con lo que cobran los socios.
+    - **Contracargos.** Se atribuyen al negocio (contracargos, reversiones, comisiones, penalizaciones y pérdidas) "según su acuerdo de comercio y los términos de los socios". Confirmar que el acuerdo de comercio lo recoge y si Walle puede quedar expuesto frente a un socio.
+    - **Avisos de consumo por estado.** Algunos estados exigen avisos concretos sobre políticas de devolución (p. ej., mostrar la política antes de la compra o un reembolso por defecto si no se publica). La política exige al negocio publicar la suya antes de la compra y cumplir la ley; valorar si hace falta algo más, en especial para Florida.
+    - **Incorporación en los Términos.** La política dice que forma parte de los Términos y de cada acuerdo de comercio, pero los Términos (que no se tocaron: siguen en v1.0 del 4-dic-2026) no la citan. Valorar si se añade una referencia en los Términos con una versión nueva.
+    - Español: "comerciante registrado (*merchant of record*)", "contracargos", "emisor de la tarjeta".
 
 El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se añade desde el panel.
 
@@ -247,7 +255,7 @@ El sitio no afirma ningún estatus regulatorio. Si el abogado valida alguno, se 
 
 **F. Negocio y legal**
 
-1. Revisión de los cinco documentos legales por un abogado de EE. UU. (sección 6).
+1. Revisión de los seis documentos legales por un abogado de EE. UU. (sección 6).
 2. Textos [CONFIRMAR] (sección 4) y decisiones de la sección 1.8.
 3. Con todo lo anterior listo, envíe `www.walleflow.com` a la revisión de los socios de pago.
 

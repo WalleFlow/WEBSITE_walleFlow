@@ -30,6 +30,7 @@ export const routeKeys = [
   'cookies',
   'acceptable-use',
   'disclosures',
+  'refunds',
 ] as const;
 export const routeKeySchema = z.enum(routeKeys);
 export type RouteKey = z.infer<typeof routeKeySchema>;

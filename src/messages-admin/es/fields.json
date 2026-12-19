@@ -120,7 +120,8 @@
     "privacy": "Privacidad",
     "cookies": "Cookies",
     "acceptable-use": "Uso aceptable",
-    "disclosures": "Divulgaciones"
+    "disclosures": "Divulgaciones",
+    "refunds": "Reembolsos"
   },
   "enums": {
     "opt-in": "Opt-in global (nada se carga sin aceptar)",

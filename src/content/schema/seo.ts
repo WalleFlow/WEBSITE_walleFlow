@@ -18,6 +18,7 @@ export const seoRouteKeys = [
   'cookies',
   'acceptable-use',
   'disclosures',
+  'refunds',
 ] as const;
 export const seoRouteKeySchema = z.enum(seoRouteKeys);
 export type SeoRouteKey = z.infer<typeof seoRouteKeySchema>;

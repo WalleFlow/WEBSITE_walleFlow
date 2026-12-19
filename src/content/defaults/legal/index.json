@@ -41,6 +41,16 @@
         "en": "How Walle's non-custodial model works and the key risks of receiving payments in USDC, in plain language.",
         "es": "Cómo funciona el modelo no custodio de Walle y los principales riesgos de recibir pagos en USDC, en lenguaje claro."
       }
+    },
+    {
+      "key": "refunds",
+      "title": { "en": "Refund Policy", "es": "Política de reembolsos" },
+      "summary": {
+        "en": "Who decides and pays for refunds when a business uses Walle, how card refunds and chargebacks work, and why settled USDC cannot be reversed.",
+        "es": "Quién decide y paga los reembolsos cuando un negocio usa Walle, cómo funcionan los reembolsos a la tarjeta y los contracargos, y por qué el USDC liquidado no puede revertirse."
+      },
+      "version": "1.0",
+      "effectiveDate": "2026-12-18"
     }
   ]
 }

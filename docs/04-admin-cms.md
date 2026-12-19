@@ -50,7 +50,7 @@ posts               translation_key · locale · slug · title · excerpt · bod
 landing_pages       translation_key · locale · slug · internal_name · vertical · content jsonb
                     · headline_variants jsonb · form_variant · is_published · noindex default true
                     · unique (locale, slug)
-legal_documents     doc_key ('terms'|'privacy'|'cookies'|'acceptable-use'|'disclosures') · locale
+legal_documents     doc_key ('terms'|'privacy'|'cookies'|'acceptable-use'|'disclosures'|'refunds') · locale
                     · version · effective_date · body_md · is_current
 seo_pages           route_key · locale · title · description · og_image_path · noindex · canonical
                     · unique (route_key, locale)
@@ -92,4 +92,4 @@ Al terminar las migraciones, ejecutar los **advisors de seguridad y rendimiento*
 
 ## Seed
 
-`supabase/seed.sql` (o un script `npm run db:seed` idempotente) carga desde `src/content/defaults/` todo el contenido de `docs/03-contenido.md` como `published` en EN y ES, las FAQs, los SEO por página, los cinco documentos legales (versión 1.0) y `site_settings` con los valores por defecto. Dos artículos educativos de Recursos se crean como **borrador** (no publicados) para que el equipo los revise: "What is stablecoin settlement?" y "Non-custodial payments, explained", con sus versiones en español; sin cifras ni afirmaciones que requieran fuente.
+`supabase/seed.sql` (o un script `npm run db:seed` idempotente) carga desde `src/content/defaults/` todo el contenido de `docs/03-contenido.md` como `published` en EN y ES, las FAQs, los SEO por página, los seis documentos legales (versión y fecha de `legal/index.json`, con anulación por documento) y `site_settings` con los valores por defecto. Dos artículos educativos de Recursos se crean como **borrador** (no publicados) para que el equipo los revise: "What is stablecoin settlement?" y "Non-custodial payments, explained", con sus versiones en español; sin cifras ni afirmaciones que requieran fuente.

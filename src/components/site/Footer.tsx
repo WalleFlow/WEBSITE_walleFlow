@@ -63,6 +63,7 @@ export async function Footer() {
         { href: '/legal/privacy', label: t('privacy') },
         { href: '/legal/cookies', label: t('cookies') },
         { href: '/legal/acceptable-use', label: t('acceptableUse') },
+        { href: '/legal/refunds', label: t('refunds') },
         { href: '/legal/disclosures', label: t('disclosures') },
       ],
       consent: true,

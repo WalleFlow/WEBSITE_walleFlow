@@ -83,6 +83,9 @@ describe('without Supabase env vars', () => {
     expect(legal.version).toBe('1.0');
     expect(legal.title).toBe('Privacy Policy');
     expect(legal.bodyMd.length).toBeGreaterThan(100);
+    const refunds = await getLegalDocument('refunds', 'es');
+    expect(refunds.title).toBe('Política de reembolsos');
+    expect(refunds.effectiveDate).toBe('2026-12-18');
     expect(spy).not.toHaveBeenCalled();
   });
 });
