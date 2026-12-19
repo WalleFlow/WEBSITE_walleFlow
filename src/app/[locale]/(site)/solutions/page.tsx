@@ -51,7 +51,7 @@ export default async function Page({ params }: PageProps) {
                 body={item.body}
                 linkLabel={solutions.linkLabel}
                 mockup={mockups[item.route]}
-                tone={index === 1 ? 'forest' : 'white'}
+                tone={index === 1 ? 'cream' : 'deep'}
                 offset={index === 1 ? 'right' : 'left'}
                 headingLevel={2}
               />

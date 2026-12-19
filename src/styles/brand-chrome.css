@@ -349,7 +349,7 @@
   box-shadow: 0 40px 80px -56px color-mix(in oklab, var(--color-forest-abyss) 70%, transparent);
 }
 
-/* Gold is never text on a light surface: there the step numbers turn forest (docs/02, "Revisión v3"). */
-:is([data-surface='cream'], [data-surface='white']) [data-step-number] {
-  color: var(--color-forest);
+/* On white the forest strokes read heavier than on cream: the footer keeps them as a whisper. */
+[data-surface='white'] .w-strokes[data-tone='on-cream'] {
+  opacity: 0.03;
 }
