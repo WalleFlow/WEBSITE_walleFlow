@@ -38,12 +38,12 @@ export default async function Page({ params }: PageProps) {
       <PageHero title={how.hero.title} lead={how.hero.lead} tall />
 
       {/* Where the money goes, right under the header: the same diagram as the Home custody section. */}
-      <div className="relative pb-[clamp(72px,10vw,128px)]">
+      <div data-surface="cream" className="relative pb-[clamp(72px,10vw,128px)]">
         <LedgerRail />
         <div className="container-site">
           <div className="grid-site">
             <div data-rise="" className="col-span-4 ledger-pad md:col-span-11 md:col-start-2">
-              <FlowDiagram tone="on-forest" />
+              <FlowDiagram tone="on-cream" />
             </div>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default async function Page({ params }: PageProps) {
         </div>
       </PageSection>
 
-      <PageSection titleId="how-start-title" title={how.start.title} surface="forest">
+      <PageSection titleId="how-start-title" title={how.start.title} surface="cream">
         <div className={bodyColumnFlush}>
           <StartSteps steps={how.start.steps} />
         </div>

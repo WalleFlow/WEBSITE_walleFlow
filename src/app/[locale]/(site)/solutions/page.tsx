@@ -40,7 +40,7 @@ export default async function Page({ params }: PageProps) {
   return (
     <>
       <PageHero title={hero.title} lead={hero.lead} graphic={<VerticalsGraphic />} tall />
-      <section data-surface="cream" className="relative">
+      <section data-surface="forest" className="relative">
         <div className="container-site section-y">
           <div className="grid-site gap-y-[clamp(80px,10vw,144px)]">
             {solutions.items.map((item, index) => (

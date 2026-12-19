@@ -13,10 +13,10 @@ export function whatsappUrl(phone: string): string {
   return `https://wa.me/${phone.replace(/\D/g, '')}`;
 }
 
+/* Surface-aware (docs/02, "Revisión v3"): hairline outline, text and hover wash from the surface. */
 const pillClass =
-  'inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-[color-mix(in_oklab,var(--color-forest)_16%,transparent)] ' +
-  'bg-[rgb(255_255_255/0.55)] px-5 text-ui font-bold text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] ' +
-  'transition-[background-color,border-color] duration-200 hover:border-[color-mix(in_oklab,var(--color-forest)_32%,transparent)] hover:bg-white';
+  'inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-hairline px-5 text-ui font-bold text-fg-strong ' +
+  'transition-[background-color,border-color] duration-200 hover:border-fg-muted hover:bg-fg-strong/8';
 
 /**
  * Contact channels column: email always (settings), WhatsApp and "Book a call" only when set,
@@ -38,7 +38,7 @@ export function ContactChannels({ settings, emailPrompt, betaNote, labels }: Con
     <a
       href={`mailto:${email}`}
       data-contact-channel="email"
-      className="link-underline mt-2 inline-block font-bold break-all text-forest"
+      className="link-underline mt-2 inline-block font-bold break-all text-fg-strong"
     >
       {email}
     </a>

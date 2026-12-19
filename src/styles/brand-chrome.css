@@ -170,6 +170,12 @@
     color: var(--color-white);
   }
 
+  /* Rings and currents of the inner-hero graphics take their stroke from the surface: sage on
+     forest (as drawn), muted on cream (docs/02, "Revisión v3"). */
+  .hero-graphic .current-line {
+    stroke: color-mix(in oklab, var(--fg-muted, var(--color-sage)) 35%, transparent);
+  }
+
   .v-node > svg {
     width: 54%;
     height: auto;
@@ -341,4 +347,9 @@
 :is([data-surface='cream'], [data-surface='white']) .surface-tile:is([data-surface='deep'], [data-surface='forest']) {
   border-color: transparent;
   box-shadow: 0 40px 80px -56px color-mix(in oklab, var(--color-forest-abyss) 70%, transparent);
+}
+
+/* Gold is never text on a light surface: there the step numbers turn forest (docs/02, "Revisión v3"). */
+:is([data-surface='cream'], [data-surface='white']) [data-step-number] {
+  color: var(--color-forest);
 }

@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 /**
- * Contact (plan phase 4): short forest hero, then cream. Columns 2–5: channels and the beta
- * note; columns 6–12: the lead form on a white card. Statically rendered; the form is the only
+ * Contact (plan phase 4, surfaces per docs/02 "Revisión v3"): short cream header, then forest.
+ * Columns 2–5: channels and the beta note; columns 6–12: the lead form on a white panel. Statically rendered; the form is the only
  * client island.
  */
 export default async function Page({ params }: PageProps) {
@@ -39,7 +39,7 @@ export default async function Page({ params }: PageProps) {
   return (
     <>
       <PageHero title={hero.title} lead={hero.lead} />
-      <section data-surface="cream" aria-label={strings.formLabel}>
+      <section data-surface="forest" aria-label={strings.formLabel}>
         <div className="container-site py-[clamp(56px,9vw,144px)]">
           <div className="grid-site gap-y-12 lg:gap-y-0">
             <div className="col-span-4 ledger-pad md:col-span-10 lg:col-span-4 md:col-start-2 lg:col-start-2">
@@ -55,7 +55,10 @@ export default async function Page({ params }: PageProps) {
               />
             </div>
             <div className="col-span-4 md:col-span-12 lg:col-span-7 lg:col-start-6">
-              <div className="rounded-card border border-[color-mix(in_oklab,var(--color-forest)_8%,transparent)] bg-white p-5 shadow-[0_1px_0_rgb(255_255_255)_inset,0_40px_80px_-48px_color-mix(in_oklab,var(--color-forest)_45%,transparent)] min-[400px]:p-6 sm:p-10 xl:p-12">
+              <div
+                data-surface="white"
+                className="rounded-card p-5 shadow-[0_1px_0_rgb(255_255_255)_inset,0_40px_80px_-48px_rgb(0_0_0/0.55)] min-[400px]:p-6 sm:p-10 xl:p-12"
+              >
                 <ContactForm
                   strings={strings}
                   locale={locale}

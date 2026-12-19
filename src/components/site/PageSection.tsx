@@ -5,7 +5,8 @@ interface PageSectionProps {
   /** Id of the H2, used for aria-labelledby. */
   titleId: string;
   title?: React.ReactNode;
-  surface?: 'cream' | 'forest' | 'deep';
+  /** Body sections are forest since the v3 inversion (docs/02); special sections use `white`. */
+  surface?: 'forest' | 'cream' | 'white' | 'deep';
   /** Anchor of the section (e.g. "faq"). */
   id?: string;
   /** Follows a section on the same surface: no top padding, the rhythm stays single. */
@@ -24,7 +25,7 @@ interface PageSectionProps {
 export function PageSection({
   titleId,
   title,
-  surface = 'cream',
+  surface = 'forest',
   id,
   continued = false,
   titleClassName,
