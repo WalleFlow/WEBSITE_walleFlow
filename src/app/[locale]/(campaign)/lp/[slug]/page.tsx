@@ -159,11 +159,11 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
   return (
     <>
       <SkipLink />
-      <div data-surface="forest" className="relative">
+      <div data-surface="cream" className="relative">
         <div className="absolute inset-x-0 top-0 z-10">
           <CampaignHeader
             siteName={common('siteName')}
-            logotype={common('logotype')}
+            logotypeTail={common('logotypeTail')}
             ctaLabel={content.ctaLabel}
             formAnchor={FORM_ID}
           />
@@ -188,7 +188,7 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
             </p>
           </PageHero>
 
-          <PageSection titleId="lp-benefits" surface="cream">
+          <PageSection titleId="lp-benefits" surface="forest">
             <div className={`${bodyColumn} lg:col-span-7 lg:col-start-2`}>
               <h2 className="sr-only" id="lp-benefits">
                 {t('benefitsLabel')}
@@ -212,7 +212,7 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
             </div>
           </PageSection>
 
-          <PageSection titleId="lp-steps" surface="forest" title={<Lines text={home.how.title} />}>
+          <PageSection titleId="lp-steps" surface="cream" title={<Lines text={home.how.title} />}>
             <div className={`${bodyColumn} lg:col-span-10 lg:col-start-2`}>
               <RuledRows
                 headingLevel={3}
@@ -225,7 +225,7 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
             </div>
           </PageSection>
 
-          <PageSection titleId="lp-trust" surface="deep">
+          <PageSection titleId="lp-trust" surface="white" className="border-t border-hairline">
             <h2 className="sr-only" id="lp-trust">
               {t('trustLabel')}
             </h2>
@@ -248,14 +248,14 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
           </PageSection>
 
           {faqs.length > 0 ? (
-            <PageSection titleId="lp-faq" surface="cream" title={<Lines text={home.faq.title} />}>
+            <PageSection titleId="lp-faq" surface="forest" title={<Lines text={home.faq.title} />}>
               <div className={`${bodyColumn} lg:col-span-9 lg:col-start-2`}>
                 <FaqList faqs={faqs} locale={locale} name="lp-faq" />
               </div>
             </PageSection>
           ) : null}
 
-          <PageSection titleId="lp-final" surface="forest" title={<Lines text={home.cta.title} />}>
+          <PageSection titleId="lp-final" surface="cream" title={<Lines text={home.cta.title} />}>
             <p
               className={`${bodyColumn} max-w-lead text-lead text-fg lg:col-span-8 lg:col-start-2`}
             >

@@ -6,8 +6,9 @@ interface StartStepsProps {
 }
 
 /**
- * "Getting started" on forest: a real sequence, so numbered. Gold step numbers sit on a
- * horizontal ledger line with a node per step (a vertical line on phones).
+ * "Getting started": a real sequence, so numbered. The step numbers (gold on forest, forest on the
+ * light surfaces, docs/02 "Revisión v3") sit on a horizontal ledger line with a node per step (a
+ * vertical line on phones).
  */
 export function StartSteps({ steps }: StartStepsProps) {
   return (

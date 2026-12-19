@@ -9,6 +9,7 @@ import { keepOpening, RevealLines } from '../Lines';
 import { CheckoutSheet } from '../mockups/CheckoutSheet';
 import { LedgerRecord } from '../mockups/LedgerRecord';
 import { WalletCard } from '../mockups/WalletCard';
+import { SurfaceTile } from '../SurfaceTile';
 import { NODE_KEYS, STEP_NODE } from './journey';
 
 interface JourneySectionProps {
@@ -34,6 +35,10 @@ const DEFAULT_NODE_TOP = ['20%', '45%', '57%', '70%'] as const;
  * wallet. At Settled the drop turns gold, the wallet flashes once and its balance counts up.
  * Elsewhere (phones, tablets, reduced motion) the steps are a simple vertical sequence with the
  * node of each step on the ledger line and its visual under or beside it.
+ *
+ * The section is cream; the visuals were drawn for the dark surface, so they live in deep tiles
+ * (docs/02-diseno.md, "Revisión v3"): one per visual in the sequence, and one shared stage tile
+ * behind the three visuals while pinned (their own tiles turn transparent, home-graphics.css).
  */
 export function JourneySection({ how, mockup }: JourneySectionProps) {
   const link = contentHref(how.link);
@@ -53,8 +58,8 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
   return (
     <section
       data-home-section=""
-      data-surface="forest"
-      data-surface-base="forest"
+      data-surface="cream"
+      data-surface-base="cream"
       aria-labelledby="home-how-title"
       className="relative"
     >
@@ -100,7 +105,18 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
             </div>
           </div>
 
-          <div className="container-site h-full">
+          {/* Pinned only: the deep stage tile behind the three visuals (same cell as the stage). */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden pinned:block">
+            <div className="container-site h-full">
+              <div className="grid-site h-full pt-[18vh] pb-[8vh]">
+                <SurfaceTile surface="deep" className="col-span-5 col-start-8 h-full">
+                  {null}
+                </SurfaceTile>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative container-site h-full">
             <ol className="grid-site gap-y-[clamp(40px,6vw,72px)] lg:gap-y-[clamp(72px,9vw,128px)] pinned:h-full pinned:grid-rows-[repeat(3,auto)] pinned:content-between pinned:gap-y-0 pinned:pt-[18vh] pinned:pb-[8vh]">
               {how.steps.map((step, index) => {
                 const nodeKey = STEP_NODE[index] ?? 'tap';
@@ -131,11 +147,13 @@ export function JourneySection({ how, mockup }: JourneySectionProps) {
                     <div
                       data-stage={index + 1}
                       className={cn(
-                        'col-span-4 -mt-[clamp(8px,2vw,24px)] flex ledger-pad max-lg:*:max-w-95 md:col-span-9 lg:col-span-5 lg:mt-0 lg:items-center lg:justify-end lg:pl-0 md:col-start-2 lg:col-start-8',
+                        'col-span-4 -mt-[clamp(8px,2vw,24px)] flex ledger-pad md:col-span-9 lg:col-span-5 lg:mt-0 lg:items-center lg:pl-0 md:col-start-2 lg:col-start-8',
                         stageRow[index],
                       )}
                     >
-                      {visuals[index]}
+                      <SurfaceTile surface="deep" className="journey-tile max-lg:*:max-w-95">
+                        {visuals[index]}
+                      </SurfaceTile>
                     </div>
                   </li>
                 );

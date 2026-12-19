@@ -19,6 +19,7 @@ export const seoRoutePaths = {
   cookies: '/legal/cookies',
   'acceptable-use': '/legal/acceptable-use',
   disclosures: '/legal/disclosures',
+  refunds: '/legal/refunds',
 } as const satisfies Record<SeoRouteKey, AppPathname>;
 
 /** Pages that are never indexed, whatever `seo_pages.noindex` says (docs/01). */
@@ -35,6 +36,7 @@ export const legalRouteKeys = [
   'cookies',
   'acceptable-use',
   'disclosures',
+  'refunds',
 ] as const;
 export const solutionRouteKeys = [
   'rentals',

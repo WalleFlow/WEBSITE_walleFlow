@@ -26,10 +26,10 @@ export function SecurityGraphic({ className }: SecurityGraphicProps) {
           strokeDasharray="1 10"
           data-g-spin=""
           style={{ '--g-spin': '140s' } as React.CSSProperties}
-          className="stroke-sage/60"
+          className="stroke-fg-muted/60"
         />
         {/* Orbit of the drops. */}
-        <circle cx="200" cy="200" r="150" strokeWidth="1" className="stroke-sage/35" />
+        <circle cx="200" cy="200" r="150" strokeWidth="1" className="stroke-fg-muted/35" />
         <g data-g-spin="" style={{ '--g-spin': '26s' } as React.CSSProperties}>
           {ORBIT_DROPS.map((angle) => (
             <g key={angle} transform={`rotate(${angle} 200 200)`}>

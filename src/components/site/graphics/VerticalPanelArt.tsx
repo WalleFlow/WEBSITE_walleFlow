@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn';
 interface VerticalPanelArtProps {
   slug: SolutionSlug;
   /** Surface of the panel the art sits on. */
-  tone: 'white' | 'forest';
+  tone: 'white' | 'cream' | 'forest' | 'deep';
   className?: string;
 }
 
@@ -37,7 +37,7 @@ export function VerticalPanelArt({ slug, tone, className }: VerticalPanelArtProp
       aria-hidden="true"
       className={cn(
         'vertical-art pointer-events-none absolute inset-0 overflow-hidden rounded-card',
-        tone === 'white' ? 'text-forest/12' : 'text-white/10',
+        tone === 'white' || tone === 'cream' ? 'text-forest/12' : 'text-white/10',
         className,
       )}
     >

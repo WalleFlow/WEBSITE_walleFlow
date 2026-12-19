@@ -131,7 +131,7 @@ export function MobileMenu({ items, labels, langLabels, className }: MobileMenuP
       ref={sheetRef}
       className={
         'glass squircle absolute inset-x-0 bottom-0 mx-auto flex h-[92dvh] max-w-160 flex-col rounded-t-glass border-b-0 ' +
-        'pb-[max(env(safe-area-inset-bottom),24px)] [--glass-alpha:72%] [--glass-blur:28px]'
+        'pb-[max(env(safe-area-inset-bottom),24px)] [--glass-alpha:94%] [--glass-blur:28px]'
       }
       initial={reduced ? { opacity: 0 } : { y: offscreen }}
       animate={

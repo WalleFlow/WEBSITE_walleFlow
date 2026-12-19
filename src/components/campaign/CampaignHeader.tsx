@@ -1,9 +1,10 @@
-import { LogoMark } from '@/components/site/LogoMark';
+import { Wordmark } from '@/components/site/graphics/Wordmark';
 import { ctaAttributes } from '@/lib/tracking/cta';
 
 interface CampaignHeaderProps {
   siteName: string;
-  logotype: string;
+  /** The letters that follow the mark ("alle", `common.logotypeTail`): the W is the initial of the name. */
+  logotypeTail: string;
   ctaLabel: string;
   /** In-page anchor of the first form. */
   formAnchor: string;
@@ -13,15 +14,12 @@ interface CampaignHeaderProps {
  * Minimal landing header (docs/05): the logotype and one CTA that scrolls to the form. No menu and
  * no outbound link: the page has a single goal.
  */
-export function CampaignHeader({ siteName, logotype, ctaLabel, formAnchor }: CampaignHeaderProps) {
+export function CampaignHeader({ siteName, logotypeTail, ctaLabel, formAnchor }: CampaignHeaderProps) {
   return (
     <header className="container-site flex items-center justify-between gap-4 pt-5 md:pt-7">
-      <p className="inline-flex min-h-11 items-center gap-[0.32em] text-[1.75rem] text-fg-strong">
-        <LogoMark className="h-[0.7em] w-auto shrink-0 translate-y-[0.03em]" />
-        <span aria-hidden="true" translate="no" className="logotype">
-          {logotype}
-        </span>
+      <p className="inline-flex min-h-11 items-center text-[1.75rem] text-fg-strong">
         <span className="sr-only">{siteName}</span>
+        <Wordmark tail={logotypeTail} />
       </p>
       <a
         href={`#${formAnchor}`}

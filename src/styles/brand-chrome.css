@@ -170,6 +170,12 @@
     color: var(--color-white);
   }
 
+  /* Rings and currents of the inner-hero graphics take their stroke from the surface: sage on
+     forest (as drawn), muted on cream (docs/02, "Revisión v3"). */
+  .hero-graphic .current-line {
+    stroke: color-mix(in oklab, var(--fg-muted, var(--color-sage)) 35%, transparent);
+  }
+
   .v-node > svg {
     width: 54%;
     height: auto;
@@ -321,4 +327,55 @@
     animation: w-stroke-in 1150ms var(--ease-ios) both;
     animation-delay: calc(160ms + var(--i, 0) * 190ms);
   }
+}
+
+/* ---- Surface tiles (docs/02-diseno.md, "Revisión v3") ---------------------------------------
+   A graphic keeps the surface it was drawn for inside a framed panel; the section around it uses
+   the inverted surface. The frame is a hairline of the tile's own surface. */
+
+.surface-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius-glass);
+  border: 1px solid var(--hairline);
+}
+
+/* A light tile on green needs no shadow; a dark tile on a light section gets a soft ambient one. */
+/* Set by the surface around the tile (the nearest one that is not itself a tile), never by a far
+   ancestor: the page is cream, so an ancestor selector would match every tile. */
+:is([data-surface='cream'], [data-surface='white']):not(.surface-tile) {
+  --tile-dark-border: transparent;
+  --tile-dark-shadow: 0 40px 80px -56px color-mix(in oklab, var(--color-forest-abyss) 70%, transparent);
+}
+
+:is([data-surface='forest'], [data-surface='deep']):not(.surface-tile) {
+  --tile-dark-border: initial;
+  --tile-dark-shadow: initial;
+}
+
+.surface-tile:is([data-surface='deep'], [data-surface='forest']) {
+  border-color: var(--tile-dark-border, var(--hairline));
+  box-shadow: var(--tile-dark-shadow, none);
+}
+
+/* Secondary button: glass of the nearest surface. */
+[data-surface] {
+  --btn-secondary-bg: rgb(255 255 255 / 0.06);
+  --btn-secondary-bg-hover: rgb(255 255 255 / 0.1);
+  --btn-secondary-border: rgb(255 255 255 / 0.16);
+  --btn-secondary-edge: rgb(255 255 255 / 0.16);
+}
+
+[data-surface='cream'],
+[data-surface='white'] {
+  --btn-secondary-bg: rgb(255 255 255 / 0.55);
+  --btn-secondary-bg-hover: rgb(255 255 255 / 0.8);
+  --btn-secondary-border: color-mix(in oklab, var(--color-forest) 14%, transparent);
+  --btn-secondary-edge: rgb(255 255 255 / 0.9);
+}
+
+/* On white the forest strokes read heavier than on cream: the footer keeps them as a whisper. */
+[data-surface='white'] .w-strokes[data-tone='on-cream'] {
+  opacity: 0.03;
 }

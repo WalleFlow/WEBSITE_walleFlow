@@ -6,6 +6,8 @@ interface CurrentsProps {
   viewBox: string;
   /** Defaults to `xMidYMid slice`: uniform scale, cropped, so 1px lines stay 1px. */
   preserveAspectRatio?: string;
+  /** `on-forest`: sage lines (default). `on-cream`: forest hairlines (home-graphics.css). */
+  tone?: 'on-forest' | 'on-cream';
   className?: string;
 }
 
@@ -14,7 +16,13 @@ interface CurrentsProps {
  * (`stroke-dashoffset` on a dash normalised by `pathLength`). A `data-scene`, paused off screen;
  * with reduced motion the drops rest part-way along their lines. Decorative.
  */
-export function Currents({ paths, viewBox, preserveAspectRatio = 'xMidYMid slice', className }: CurrentsProps) {
+export function Currents({
+  paths,
+  viewBox,
+  preserveAspectRatio = 'xMidYMid slice',
+  tone = 'on-forest',
+  className,
+}: CurrentsProps) {
   return (
     <svg
       viewBox={viewBox}
@@ -23,6 +31,7 @@ export function Currents({ paths, viewBox, preserveAspectRatio = 'xMidYMid slice
       aria-hidden="true"
       focusable="false"
       data-scene=""
+      data-current-tone={tone}
       className={cn('currents', className)}
     >
       {paths.map((d) => (

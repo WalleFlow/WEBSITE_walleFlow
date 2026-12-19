@@ -55,7 +55,7 @@ export function FloatingContactMenu({ items, openLabel, closeLabel }: FloatingCo
       <ul
         id={listId}
         hidden={!open}
-        className="glass flex flex-col gap-1 rounded-glass p-2 text-mist squircle"
+        className="glass flex flex-col gap-1 rounded-glass p-2 text-mist squircle [--glass-alpha:92%]"
       >
         {items.map(({ key, href, label, external }) => {
           const Icon = icons[key] ?? Mail;
@@ -83,7 +83,7 @@ export function FloatingContactMenu({ items, openLabel, closeLabel }: FloatingCo
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          'glass grid size-14 place-items-center rounded-full text-white',
+          'glass grid size-14 place-items-center rounded-full text-white [--glass-alpha:92%]',
           'transition-[scale] duration-(--duration-spring-ui) ease-(--ease-spring-ui) active:scale-95',
         )}
       >

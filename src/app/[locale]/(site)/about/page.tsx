@@ -44,7 +44,7 @@ export default async function Page({ params }: PageProps) {
     <>
       <PageHero title={about.hero.title} lead={about.hero.lead} graphic={<AboutGraphic />} tall />
 
-      <section data-surface="cream" className="relative">
+      <section data-surface="forest" className="relative">
         <div className="container-site section-y">
           <div className="grid-site gap-y-[clamp(72px,9vw,128px)]">
             <p

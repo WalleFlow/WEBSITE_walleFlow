@@ -91,9 +91,9 @@ export function VerticalsGraphic({ active, className }: VerticalsGraphicProps) {
             strokeDasharray="1 10"
             data-g-spin=""
             style={{ '--g-spin': '120s' } as React.CSSProperties}
-            className="stroke-sage/60"
+            className="stroke-fg-muted/60"
           />
-          <circle cx="200" cy="200" r="160" strokeWidth="1" className="stroke-sage/30" />
+          <circle cx="200" cy="200" r="160" strokeWidth="1" className="stroke-fg-muted/30" />
           <g data-g-spin="" style={{ '--g-spin': '28s' } as React.CSSProperties}>
             <circle cx="360" cy="200" r="11" className="fill-teal/20" />
             <circle cx="360" cy="200" r="5" className="fill-teal" />

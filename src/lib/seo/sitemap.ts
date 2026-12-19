@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import type { SeoRouteKey } from '@/content/schema/seo';
 import { contentPages, type ContentPage } from '@/content/schema/sections';
-import { legalIndex } from '@/content/defaults/content';
+import { getLegalDefaultMeta } from '@/content/defaults/content';
 import { cacheTags } from '@/lib/content';
 import { routing, type AppLocale } from '@/lib/i18n/routing';
 import { isLegalDoc, legalDocs } from '@/lib/routes';
@@ -42,7 +42,7 @@ export function buildSitemap(
     for (const locale of routing.locales) {
       const state = states[`${key}:${locale}`];
       if (state?.noindex) continue;
-      const fallback = isLegalDoc(key) ? toDate(legalIndex.effectiveDate) : undefined;
+      const fallback = isLegalDoc(key) ? toDate(getLegalDefaultMeta(key).effectiveDate) : undefined;
       const lastModified = state?.lastModified ?? fallback;
       entries.push({
         url: pageUrl(key, locale, origin),

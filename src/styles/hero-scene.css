@@ -1209,8 +1209,27 @@
   }
 }
 
-/* The hero keeps its own forest while the page background blends (HomeMotion): the scene and its
-   step labels must never sit on cream when the next section takes over the background. */
+/* The hero keeps its own cream while the page background blends (HomeMotion): its copy must never
+   sit on the next section's surface when that one takes over the background. */
 [data-blend] [data-home-section][data-home-hero] {
-  background-color: var(--color-forest);
+  background-color: var(--color-cream);
+}
+
+/* The scene's deep tile on the cream hero (docs/02-diseno.md, "Revisión v3"): the stage keeps the
+   dark surface it was drawn for. --tile-pad also places the pause control (HomeHero). */
+.hero-tile {
+  --tile-pad: 14px;
+  padding: var(--tile-pad);
+}
+
+@media (width >= 30rem) {
+  .hero-tile {
+    --tile-pad: 22px;
+  }
+}
+
+@media (width >= 64rem) {
+  .hero-tile {
+    --tile-pad: 28px;
+  }
 }

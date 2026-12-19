@@ -10,16 +10,17 @@ interface SolutionsSectionProps {
 }
 
 /**
- * Three SolutionPanels, staggered (2–10, 4–12, 2–10), alternating white / forest / white, each
- * entering from its own side with the line icons of its vertical behind the mockup.
+ * Three SolutionPanels on forest, staggered (2–10, 4–12, 2–10), alternating deep / cream / deep
+ * (the v3 inversion of white / forest / white), each entering from its own side with the line
+ * icons of its vertical behind the mockup.
  */
 export function SolutionsSection({ solutions, mockups }: SolutionsSectionProps) {
   return (
     <section
       data-home-section=""
       data-defer=""
-      data-surface="cream"
-      data-surface-base="cream"
+      data-surface="forest"
+      data-surface-base="forest"
       aria-labelledby="home-solutions-title"
       className="relative"
     >
@@ -42,7 +43,7 @@ export function SolutionsSection({ solutions, mockups }: SolutionsSectionProps) 
               body={item.body}
               linkLabel={solutions.linkLabel}
               mockup={mockups[item.route]}
-              tone={index === 1 ? 'forest' : 'white'}
+              tone={index === 1 ? 'cream' : 'deep'}
               offset={index === 1 ? 'right' : 'left'}
             />
           ))}

@@ -80,11 +80,12 @@ for (const locale of ['en', 'es'] as const) {
       }, progress);
       await expect(page.locator('[data-home]')).toHaveAttribute('data-phase', 'pin');
       await page.waitForTimeout(800);
-      // Inactive steps really are at 0.6 and still pass contrast (axe composites opacity).
+      // Inactive steps really are dimmed (0.72 on the cream section: 0.6 ink falls to 4.25:1) and still
+      // pass contrast (axe composites opacity).
       const opacities = await page
         .locator('[data-step-item]')
         .evaluateAll((items) => items.map((item) => getComputedStyle(item).opacity));
-      expect(opacities.filter((o) => o === '0.6')).toHaveLength(2);
+      expect(opacities.filter((o) => o === '0.72')).toHaveLength(2);
       expect(await axe(page, '[data-journey-pin]')).toEqual([]);
     });
   }

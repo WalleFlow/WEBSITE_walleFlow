@@ -5,13 +5,16 @@ interface PageSectionProps {
   /** Id of the H2, used for aria-labelledby. */
   titleId: string;
   title?: React.ReactNode;
-  surface?: 'cream' | 'forest' | 'deep';
+  /** Body sections are forest since the v3 inversion (docs/02); special sections use `white`. */
+  surface?: 'forest' | 'cream' | 'white' | 'deep';
   /** Anchor of the section (e.g. "faq"). */
   id?: string;
   /** Follows a section on the same surface: no top padding, the rhythm stays single. */
   continued?: boolean;
   /** Width of the title column. */
   titleClassName?: string;
+  /** Extra classes of the section itself (e.g. a hairline on a seam between two light surfaces). */
+  className?: string;
   children: React.ReactNode;
 }
 
@@ -24,10 +27,11 @@ interface PageSectionProps {
 export function PageSection({
   titleId,
   title,
-  surface = 'cream',
+  surface = 'forest',
   id,
   continued = false,
   titleClassName,
+  className,
   children,
 }: PageSectionProps) {
   return (
@@ -35,7 +39,7 @@ export function PageSection({
       id={id}
       data-surface={surface}
       aria-labelledby={title ? titleId : undefined}
-      className="relative"
+      className={cn('relative', className)}
     >
       <div className={cn('container-site section-y', continued && 'pt-0!')}>
         <div className="grid-site gap-y-[clamp(40px,5vw,72px)]">

@@ -43,7 +43,7 @@ export function AboutGraphic({ className }: AboutGraphicProps) {
           strokeDasharray="1 9"
           data-g-spin=""
           style={{ '--g-spin': '120s' } as React.CSSProperties}
-          className="stroke-sage/70"
+          className="stroke-fg-muted/70"
         />
         <circle cx="200" cy="200" r="112" strokeWidth="1" className="fill-forest-deep stroke-white/10" />
       </svg>

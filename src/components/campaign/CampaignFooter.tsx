@@ -31,7 +31,7 @@ export function CampaignFooter({
     { href: externalPath('/legal/cookies', locale), label: labels.cookies },
   ];
   return (
-    <footer data-surface="deep" className="pb-[calc(env(safe-area-inset-bottom)+96px)] md:pb-0">
+    <footer data-surface="white" className="border-t border-hairline pb-[calc(env(safe-area-inset-bottom)+96px)] md:pb-0">
       <div className="container-site flex flex-col gap-6 py-12 md:py-16">
         <p className="max-w-prose text-small text-fg-muted">
           <span aria-hidden="true">* </span>

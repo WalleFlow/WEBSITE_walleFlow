@@ -29,9 +29,9 @@ interface PageHeroProps {
 }
 
 /**
- * Header of an inner page on forest: the W strokes drifting far behind, a fine ledger line on the
- * left with a node at the height of the H1, the page's single H1 and its lead, and optionally a
- * graphic on the right. The H1 is the LCP element and is never animated.
+ * Header of an inner page on cream (docs/02, "Revisión v3"): the W strokes drifting far behind, a
+ * fine ledger line on the left with a node at the height of the H1, the page's single H1 and its
+ * lead, and optionally a graphic on the right. The H1 is the LCP element and is never animated.
  */
 export function PageHero({
   title,
@@ -46,8 +46,8 @@ export function PageHero({
   const side = aside ?? graphic;
   const hasGraphic = !aside && graphic != null;
   return (
-    <header className="relative isolate overflow-clip">
-      <WStrokes tone="on-forest" align="right" drift />
+    <header data-surface="cream" className="relative isolate overflow-clip">
+      <WStrokes tone="on-cream" align="right" drift />
       <LedgerRail lineClassName="bg-[linear-gradient(to_bottom,transparent,var(--hairline)_30%,var(--hairline)_72%,transparent)]" />
       <div className="container-site">
         <div

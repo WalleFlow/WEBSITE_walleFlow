@@ -65,7 +65,7 @@ test.describe('skip link', () => {
 });
 
 test.describe('footer', () => {
-  test('shows the exact legal name and links to the five legal pages', async ({ page }) => {
+  test('shows the exact legal name and links to the six legal pages', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('footer');
     await expect(footer).toContainText('Worldwide Asset Liquidity & Ledger Exchange LLC');
@@ -74,6 +74,7 @@ test.describe('footer', () => {
       '/legal/privacy',
       '/legal/cookies',
       '/legal/acceptable-use',
+      '/legal/refunds',
       '/legal/disclosures',
     ]) {
       await expect(footer.locator(`a[href="${path}"]`)).toHaveCount(1);

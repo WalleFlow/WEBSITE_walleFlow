@@ -18,7 +18,7 @@ Se eligió multipágina porque: (a) los revisores de KYB esperan páginas separa
 | about | `/about` | `/es/nosotros` | Sí |
 | contact | `/contact` | `/es/contacto` | Sí |
 | insights | `/insights`, `/insights/[slug]` | `/es/recursos`, `/es/recursos/[slug]` | Sí (oculto del menú y del sitemap mientras no haya artículos publicados en ese idioma) |
-| legal | `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/acceptable-use`, `/legal/disclosures` | `/es/legal/terminos`, `/es/legal/privacidad`, `/es/legal/cookies`, `/es/legal/uso-aceptable`, `/es/legal/divulgaciones` | Sí |
+| legal | `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/acceptable-use`, `/legal/refunds`, `/legal/disclosures` | `/es/legal/terminos`, `/es/legal/privacidad`, `/es/legal/cookies`, `/es/legal/uso-aceptable`, `/es/legal/reembolsos`, `/es/legal/divulgaciones` | Sí |
 | thank-you | `/thank-you` | `/es/gracias` | No |
 | campaign | `/lp/[slug]` | `/es/lp/[slug]` | No por defecto |
 | admin | `/admin/**` (sin idioma; interfaz en español) | — | No |

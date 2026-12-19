@@ -19,11 +19,13 @@ interface FaqSectionProps {
   id?: string;
   /** Show the "All questions" link (not on the page it points to). */
   showAllLink?: boolean;
-  /** Follows a cream section: no top padding. */
+  /** Follows a section of the same surface: no top padding. */
   continued?: boolean;
+  /** Surface of the section. Forest since the v3 inversion (docs/02-diseno.md); was cream. */
+  surface?: 'forest' | 'cream';
 }
 
-/** FAQ on cream: H2 and "All questions" on the left (2–5), the accordion on the right (6–12). */
+/** FAQ on forest (cream before the v3 inversion): H2 and "All questions" on the left (2–5), the accordion on the right (6–12). */
 export function FaqSection({
   faq,
   faqs,
@@ -32,6 +34,7 @@ export function FaqSection({
   id,
   showAllLink = true,
   continued = false,
+  surface = 'forest',
 }: FaqSectionProps) {
   if (faqs.length === 0) return null;
   const all = showAllLink ? contentHref(faq.allLink) : null;
@@ -44,8 +47,8 @@ export function FaqSection({
       id={id}
       data-home-section={home ? '' : undefined}
       data-defer={home ? '' : undefined}
-      data-surface="cream"
-      data-surface-base={home ? 'cream' : undefined}
+      data-surface={surface}
+      data-surface-base={home ? surface : undefined}
       aria-labelledby={titleId}
       className="relative"
     >

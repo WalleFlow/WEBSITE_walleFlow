@@ -28,7 +28,7 @@ const mailLink =
   'font-bold text-fg-strong underline decoration-current/40 underline-offset-[0.2em] transition-[text-decoration-color] hover:decoration-current';
 
 /**
- * Security: the non-custody point as a reduced Statement on forest-deep, then the rest as ruled
+ * Security: the non-custody point as a reduced Statement on white, then the rest as ruled
  * two-column rows. Real links to the Acceptable use policy and to the security mailbox.
  */
 export default async function Page({ params }: PageProps) {
@@ -50,7 +50,7 @@ export default async function Page({ params }: PageProps) {
       />
 
       {statement ? (
-        <section data-surface="deep" aria-labelledby="security-custody-title" className="relative">
+        <section data-surface="white" aria-labelledby="security-custody-title" className="relative border-t border-hairline">
           <div className="container-site py-[clamp(88px,12vw,168px)]">
             <div className="grid-site gap-y-8">
               <h2
@@ -72,7 +72,7 @@ export default async function Page({ params }: PageProps) {
         </section>
       ) : null}
 
-      <section data-surface="cream" className="relative">
+      <section data-surface="forest" className="relative">
         <div className="container-site section-y">
           <div className="grid-site">
             <div className={`${bodyColumn} lg:col-span-10 lg:col-start-2`}>
