@@ -1,6 +1,6 @@
 *Esta es una traducción al español que se ofrece para su conveniencia. En caso de discrepancia entre esta versión y la versión en inglés, prevalece la versión en inglés.*
 
-Esta Política de reembolsos explica cómo funcionan los reembolsos, las devoluciones, las cancelaciones, los contracargos y los errores de pago cuando un negocio acepta pagos a través de Walle. Se aplica a los negocios que usan los servicios de Walle y a los clientes que les pagan. Forma parte de nuestros [Términos del servicio](/es/legal/terminos) y de cada acuerdo de comercio. Si el acuerdo de comercio de un negocio, o los términos de un socio de pago licenciado que se apliquen a ese negocio, dicen algo distinto sobre un punto concreto, ese acuerdo o esos términos prevalecen para ese negocio.
+Esta Política de reembolsos explica cómo funcionan los reembolsos, las devoluciones, las cancelaciones, los contracargos y los errores de pago cuando un negocio acepta pagos a través de Walle. Se aplica a los negocios que usan los servicios de Walle y a los clientes que les pagan. Debe leerse junto con nuestros [Términos del servicio](/es/legal/terminos) y con el acuerdo de comercio de cada negocio. Si el acuerdo de comercio de un negocio, o los términos de un socio de pago licenciado que se apliquen a ese negocio, dicen algo distinto sobre un punto concreto, ese acuerdo o esos términos prevalecen para ese negocio.
 
 ## El papel de Walle
 
@@ -46,7 +46,7 @@ Para los negocios que usan Walle:
 - El negocio es responsable de los contracargos, las reversiones y las disputas de sus ventas, y de las comisiones, penalizaciones y pérdidas relacionadas, según lo establecido en su acuerdo de comercio y en los términos de nuestros socios de pago.
 - El negocio debe responder de forma completa y a tiempo a las solicitudes de información sobre una disputa que le hagan Walle o nuestros socios de pago.
 - Walle puede compartir con nuestros socios de pago registros de transacciones, detalles del pedido proporcionados por el negocio y comunicaciones relacionadas para ayudar a resolver una disputa.
-- Un número excesivo de disputas o reembolsos, o la sospecha de fraude, puede llevarnos a nosotros o a nuestros socios de pago a pedir más información, añadir condiciones, o suspender o terminar el acceso del negocio, como se describe en nuestra [Política de uso aceptable](/es/legal/uso-aceptable).
+- Un número excesivo de disputas o reembolsos, o la sospecha de fraude, puede llevarnos a nosotros o a nuestros socios de pago a pedir más información, añadir condiciones, o suspender o terminar el acceso del negocio. Esto se suma a nuestra [Política de uso aceptable](/es/legal/uso-aceptable).
 
 ## Lo que deben hacer los negocios
 
@@ -82,7 +82,7 @@ Una vez que el USDC se ha liquidado en la billetera de un negocio, Walle no pued
 
 ## Límites de nuestra responsabilidad
 
-Walle no es responsable de los bienes o servicios que vende un negocio, de las decisiones de un negocio sobre reembolsos, devoluciones o cancelaciones, ni de que un negocio no pague un reembolso que deba. Las exclusiones de garantías, la limitación de responsabilidad y las demás disposiciones de nuestros [Términos del servicio](/es/legal/terminos), incluidas la ley aplicable y la jurisdicción, se aplican a esta política. Nada de esta política limita derechos que la ley no permite limitar.
+Walle no es responsable de los bienes o servicios que vende un negocio, de las decisiones de un negocio sobre reembolsos, devoluciones o cancelaciones, ni de que un negocio no pague un reembolso que deba. En la máxima medida que la ley permita, las exclusiones de garantías, la limitación de responsabilidad y las demás disposiciones de nuestros [Términos del servicio](/es/legal/terminos), incluidas la ley aplicable y la jurisdicción, se aplican también a esta política. Para los negocios que usan Walle se aplica además su acuerdo de comercio. Nada de esta política limita derechos que la ley no permite limitar.
 
 ## Cambios a esta política
 

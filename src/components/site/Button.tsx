@@ -33,9 +33,10 @@ const variants: Record<ButtonVariant, string> = {
     'shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_28px_-14px_var(--btn-primary-shadow)] ' +
     'hover:brightness-[1.06]',
   secondary:
-    'border border-[rgb(255_255_255/0.16)] bg-[rgb(255_255_255/0.06)] text-fg-strong backdrop-blur-[24px] backdrop-saturate-[1.7] ' +
-    'shadow-[inset_0_1px_0_rgb(255_255_255/0.16)] hover:bg-[rgb(255_255_255/0.1)] ' +
-    'in-data-[surface=cream]:border-[color-mix(in_oklab,var(--color-forest)_14%,transparent)] in-data-[surface=cream]:bg-[rgb(255_255_255/0.55)] in-data-[surface=cream]:shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]',
+    // Glass of the nearest surface (variables in brand-chrome.css): the page itself is a surface, so an
+    // ancestor variant would match everywhere.
+    'border border-(--btn-secondary-border) bg-(--btn-secondary-bg) text-fg-strong backdrop-blur-[24px] backdrop-saturate-[1.7] ' +
+    'shadow-[inset_0_1px_0_var(--btn-secondary-edge)] hover:bg-(--btn-secondary-bg-hover)',
   tertiary: 'text-fg-strong',
 };
 

@@ -342,11 +342,37 @@
 }
 
 /* A light tile on green needs no shadow; a dark tile on a light section gets a soft ambient one. */
-[data-surface='cream'] > .surface-tile:is([data-surface='deep'], [data-surface='forest']),
-[data-surface='white'] > .surface-tile:is([data-surface='deep'], [data-surface='forest']),
-:is([data-surface='cream'], [data-surface='white']) .surface-tile:is([data-surface='deep'], [data-surface='forest']) {
-  border-color: transparent;
-  box-shadow: 0 40px 80px -56px color-mix(in oklab, var(--color-forest-abyss) 70%, transparent);
+/* Set by the surface around the tile (the nearest one that is not itself a tile), never by a far
+   ancestor: the page is cream, so an ancestor selector would match every tile. */
+:is([data-surface='cream'], [data-surface='white']):not(.surface-tile) {
+  --tile-dark-border: transparent;
+  --tile-dark-shadow: 0 40px 80px -56px color-mix(in oklab, var(--color-forest-abyss) 70%, transparent);
+}
+
+:is([data-surface='forest'], [data-surface='deep']):not(.surface-tile) {
+  --tile-dark-border: initial;
+  --tile-dark-shadow: initial;
+}
+
+.surface-tile:is([data-surface='deep'], [data-surface='forest']) {
+  border-color: var(--tile-dark-border, var(--hairline));
+  box-shadow: var(--tile-dark-shadow, none);
+}
+
+/* Secondary button: glass of the nearest surface. */
+[data-surface] {
+  --btn-secondary-bg: rgb(255 255 255 / 0.06);
+  --btn-secondary-bg-hover: rgb(255 255 255 / 0.1);
+  --btn-secondary-border: rgb(255 255 255 / 0.16);
+  --btn-secondary-edge: rgb(255 255 255 / 0.16);
+}
+
+[data-surface='cream'],
+[data-surface='white'] {
+  --btn-secondary-bg: rgb(255 255 255 / 0.55);
+  --btn-secondary-bg-hover: rgb(255 255 255 / 0.8);
+  --btn-secondary-border: color-mix(in oklab, var(--color-forest) 14%, transparent);
+  --btn-secondary-edge: rgb(255 255 255 / 0.9);
 }
 
 /* On white the forest strokes read heavier than on cream: the footer keeps them as a whisper. */

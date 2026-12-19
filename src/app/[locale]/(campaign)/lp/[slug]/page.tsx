@@ -225,7 +225,7 @@ export default async function LandingPage({ params, searchParams }: PageProps) {
             </div>
           </PageSection>
 
-          <PageSection titleId="lp-trust" surface="white">
+          <PageSection titleId="lp-trust" surface="white" className="border-t border-hairline">
             <h2 className="sr-only" id="lp-trust">
               {t('trustLabel')}
             </h2>

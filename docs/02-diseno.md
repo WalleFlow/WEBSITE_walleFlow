@@ -17,7 +17,7 @@ Las cuatro superficies se intercambian por parejas, en todo el sitio público y 
 
 Los tokens de cada superficie (`--surface`, `--fg`, `--fg-strong`, `--fg-muted`, `--hairline`, `--ring`, botón primario) **no cambian**: cambia qué superficie usa cada sección. El fondo de la página (`html`, `body`) y el `theme-color` pasan a `cream` con `color-scheme: light`.
 
-Ritmo del Home: hero `cream` → la espera `forest` → formas de cobrar `forest` → recorrido `cream` → verticales `forest` → custodia `white` → preguntas `forest` → cierre `cream` → pie `white`. Páginas interiores: cabecera `cream`, cuerpo `forest`, secciones especiales `white`.
+Ritmo del Home: hero `cream` → la espera `forest` → recorrido `cream` → formas de cobrar `forest` → custodia `white` → verticales `forest` → preguntas `forest` → cierre `cream` → pie `white`. Páginas interiores: cabecera `cream`, cuerpo `forest`, secciones especiales `white`.
 
 ### Lo que no se invierte (cromo y objetos)
 

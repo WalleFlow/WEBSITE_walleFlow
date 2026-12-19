@@ -1,4 +1,4 @@
-This Refund Policy explains how refunds, returns, cancellations, chargebacks and payment errors work when a business accepts payments through Walle. It applies to the businesses that use Walle's services and to the customers who pay them. It forms part of our [Terms of Service](/legal/terms) and of each merchant agreement. If a business's merchant agreement, or the terms of a licensed payment partner that apply to that business, say something different on a specific point, that agreement or those terms prevail for that business.
+This Refund Policy explains how refunds, returns, cancellations, chargebacks and payment errors work when a business accepts payments through Walle. It applies to the businesses that use Walle's services and to the customers who pay them. It should be read together with our [Terms of Service](/legal/terms) and with the merchant agreement of each business. If a business's merchant agreement, or the terms of a licensed payment partner that apply to that business, say something different on a specific point, that agreement or those terms prevail for that business.
 
 ## Walle's role
 
@@ -44,7 +44,7 @@ For businesses that use Walle:
 - The business is responsible for chargebacks, reversals and disputes on its sales, and for the related fees, penalties and losses, as set out in its merchant agreement and in the terms of our payment partners.
 - The business must answer information requests about a dispute from Walle or our payment partners completely and on time.
 - Walle may share transaction records, order details provided by the business, and related communications with our payment partners to help resolve a dispute.
-- Excessive disputes or refunds, or suspected fraud, may lead us or our payment partners to request more information, add conditions, or suspend or terminate the business's access, as described in our [Acceptable Use Policy](/legal/acceptable-use).
+- Excessive disputes or refunds, or suspected fraud, may lead us or our payment partners to request more information, add conditions, or suspend or terminate the business's access. This is in addition to our [Acceptable Use Policy](/legal/acceptable-use).
 
 ## What businesses must do
 
@@ -80,7 +80,7 @@ Once USDC has settled to a business's wallet, Walle cannot reverse, freeze, reco
 
 ## Limits of our responsibility
 
-Walle is not responsible for the goods or services sold by a business, for a business's refund, return or cancellation decisions, or for a business's failure to pay a refund it owes. The disclaimers, the limitation of liability and the other provisions of our [Terms of Service](/legal/terms), including governing law and venue, apply to this policy. Nothing in this policy limits rights that cannot be limited by law.
+Walle is not responsible for the goods or services sold by a business, for a business's refund, return or cancellation decisions, or for a business's failure to pay a refund it owes. To the fullest extent the law allows, the disclaimers, the limitation of liability and the other provisions of our [Terms of Service](/legal/terms), including governing law and venue, also apply to this policy. For businesses that use Walle, the merchant agreement applies as well. Nothing in this policy limits rights that cannot be limited by law.
 
 ## Changes to this policy
 

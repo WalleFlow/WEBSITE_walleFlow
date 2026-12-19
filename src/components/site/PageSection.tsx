@@ -13,6 +13,8 @@ interface PageSectionProps {
   continued?: boolean;
   /** Width of the title column. */
   titleClassName?: string;
+  /** Extra classes of the section itself (e.g. a hairline on a seam between two light surfaces). */
+  className?: string;
   children: React.ReactNode;
 }
 
@@ -29,6 +31,7 @@ export function PageSection({
   id,
   continued = false,
   titleClassName,
+  className,
   children,
 }: PageSectionProps) {
   return (
@@ -36,7 +39,7 @@ export function PageSection({
       id={id}
       data-surface={surface}
       aria-labelledby={title ? titleId : undefined}
-      className="relative"
+      className={cn('relative', className)}
     >
       <div className={cn('container-site section-y', continued && 'pt-0!')}>
         <div className="grid-site gap-y-[clamp(40px,5vw,72px)]">
